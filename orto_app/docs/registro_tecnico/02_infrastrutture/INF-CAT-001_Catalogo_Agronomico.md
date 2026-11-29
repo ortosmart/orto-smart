@@ -375,24 +375,88 @@ Il processo rappresenta l'architettura approvata.
 La completezza delle singole integrazioni
 deve essere verificata separatamente.
 
-## 5. Resolver
+## 5. Resolver e acquisizione conoscenza — RC12, S049
 
-RPC:
+Verifiche del 29/11/2026 sulla baseline
+`becb08a92420551efe487839b436e263f6d850b2`.
 
-resolve_agronomic_knowledge
+### 5.1. Contratto e integrazione Flutter
 
-Componente Flutter:
+**RIUTILIZZARE (E4).** La RPC `resolve_agronomic_knowledge` cerca
+un’asserzione approvata per la chiave esatta composta da parametro,
+coltura, eventuale cultivar e quattro contesti. Il valore a livello
+coltura non viene restituito per una richiesta a livello cultivar.
+In locale la RPC è `STABLE SECURITY DEFINER` ed è eseguibile dal ruolo
+`authenticated`. Il ruolo `anon` è privo del privilegio.
 
-AgronomicKnowledgeRepository
+Il repository Flutter `AgronomicKnowledgeRepository` invia i sette
+identificativi e verifica la corrispondenza della risposta quando
+prevista dal contratto. I 69/69 test mirati di modello e repository
+sono passati con risposte simulate. Gli esiti tipizzati sono:
 
-Cinque esiti tipizzati rilevati.
+| Esito | Interpretazione |
+|---|---|
+| `RESOLVED` | Asserzione approvata con valore numerico singolo, intervallo, booleano o enumerato. |
+| `NO_APPROVED_VALUE` | Nessuna asserzione approvata per la chiave richiesta. |
+| `NOT_APPLICABLE` | Asserzione approvata di non applicabilità, con metadati e senza valore. |
+| `RESOLUTION_CONFLICT` | Incoerenza individuata dal Resolver. Ramo verificato con payload simulati, esecuzione SQL NV. |
+| `AgronomicResolverFailure` | Tipo Flutter per gli errori di contratto restituiti dalla RPC, come `invalid_input` e `parameter_not_found`. |
 
-Le denominazioni e i contratti esatti
-degli esiti saranno consolidati in RC12.
+**INTEGRARE.** Dai sorgenti della baseline non risultano chiamate al
+repository da motori agronomici o pagine. L’integrazione nei motori
+rientra nelle valutazioni RC13.
 
-Il Resolver risulta disponibile ma non ancora
-integrato nei motori agronomici e nelle pagine
-esaminate durante la ricognizione.
+### 5.2. Collaudo SQL locale e remoto
+
+**RIUTILIZZARE (E4).** 40/40 verifiche in ciascun ambiente, con ruolo
+`authenticated` e identità simulata di Catalog Authority. Il percorso
+copre fonte, documento, acquisizione manuale e revisione della fonte,
+osservazione, normalizzazione, candidato, evidenza, invio, revisione
+editoriale e pubblicazione. Sono state create un’asserzione booleana
+per una coltura e un’asserzione di non applicabilità per una cultivar.
+
+Sono passati i controlli su assenza del valore prima della pubblicazione,
+risoluzione esatta, input non valido, parametro assente, evidenza di
+supporto obbligatoria, idempotenza della pubblicazione e rifiuto di una
+seconda pubblicazione per la stessa chiave. L’indice locale sulle
+asserzioni approvate è univoco e valido, con `NULLS NOT DISTINCT`.
+Entrambe le prove si sono concluse con rollback e controllo separato
+di zero record marcati residui.
+
+Le prove con rollback verificano gli esiti delle RPC durante la
+transazione. Il comportamento al commit è stato esercitato nell’istanza
+locale isolata descritta al §5.3.
+
+### 5.3. Data API e controlli al commit
+
+**RIUTILIZZARE (E4).** I dati di prova sono stati preparati in un’istanza
+Supabase locale isolata, con migrazioni della baseline. Un unico commit
+dopo invio, revisione e pubblicazione è stato respinto dal controllo
+differito `private.check_candidate_submission_complete`, che ha
+trovato il candidato in stato `PUBLISHED` mentre attendeva `ACCEPTED`.
+La riesecuzione con commit distinti per operazione ha completato il
+flusso. Questo è il perimetro del comportamento verificato al commit.
+
+Con una sessione Auth di prova, la Data API ha restituito
+`RESOLVED`, `NOT_APPLICABLE`, `NO_APPROVED_VALUE` e `invalid_input`
+nei casi attesi. La chiamata anonima è stata respinta con HTTP 401
+e codice PostgreSQL `42501`, per un totale di 5/5 controlli.
+Al termine sono stati rimossi e verificati container, volumi, rete e
+directory dell’istanza isolata.
+
+Sul remoto la Data API ha respinto la chiamata anonima con HTTP 401
+e `42501`. Il controllo in sola lettura ha rilevato una coltura attiva,
+zero parametri attivi e zero asserzioni approvate.
+
+### 5.4. Esito e verifiche residue
+
+RC12 conclusa tecnicamente nel perimetro documentato in S049 e
+approvata dal titolare nella conversazione del 29/11/2026.
+**VERIFICARE (NV).** Restano da verificare a runtime i rami
+`RESOLUTION_CONFLICT` e gli esiti funzionali via Data API autenticata
+sul remoto. L’acquisizione da sistemi esterni e il percorso Flutter
+integrato nei motori richiedono verifiche dedicate. Accettazione
+operativa e riconciliazione quantitativa restano aperte.
 
 ## 6. Registri, unità e parametri — RC11, S049
 

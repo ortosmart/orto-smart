@@ -159,9 +159,9 @@ RC01: riconciliazione tecnica approvata.
 RC02.01–RC02.10: conclusi (10/10).
 RC02.07: concluso, 10/10 sottoblocchi completati.
 RC02: ricognizione tecnica conclusa.
-DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è RC12 — Resolver e acquisizione conoscenza, dopo il consolidamento di RC11.
+DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è RC13 — Motori agronomici, dopo il consolidamento di RC12.
 
-RC03–RC11: concluse tecnicamente. RC12–RC18: da eseguire.
+RC03–RC12: concluse tecnicamente. RC13–RC18: da eseguire.
 
 ### 8.2. Consistenza del Registro
 
@@ -233,15 +233,21 @@ protocollo AGENTS.md in `0f2fb65`. La rettifica RC06 in Coordinamento
 resta pendente.
 
 RC11 è conclusa tecnicamente e approvata in S049. Le evidenze e
-l’integrazione Flutter sono consolidate in locale. Pubblicazione e
-sincronizzazione restano pendenti. [Evidenze RC11](02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md#6-registri-unità-e-parametri--rc11-s049)
+l’integrazione Flutter sono pubblicate in `becb08a` e la voce RC11
+è stata riletta in Coordinamento con lo stesso commit.
+[Evidenze RC11](02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md#6-registri-unità-e-parametri--rc11-s049)
+
+RC12 è conclusa tecnicamente e approvata nel perimetro verificato in S049. Le
+evidenze sono consolidate in locale. Pubblicazione e sincronizzazione
+restano pendenti.
+[Evidenze RC12](02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md#5-resolver-e-acquisizione-conoscenza--rc12-s049)
 
 Per lo stato operativo aggiornato
 consultare STATO_CORRENTE.
 
 ### 8.5. Stato quantitativo
 
-- Riconciliazioni tecniche concluse: 11/18 (61,11%).
+- Riconciliazioni tecniche concluse: 12/18 (66,67%).
 - Riconciliazioni quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.

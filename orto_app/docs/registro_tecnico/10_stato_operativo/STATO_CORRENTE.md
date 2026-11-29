@@ -197,8 +197,9 @@ Riferimenti:
 - RC02: conclusa tecnicamente e approvata.
 - RC03–RC09: concluse tecnicamente e approvate. RC10: conclusa
   tecnicamente. RC11: conclusa tecnicamente e approvata in S049.
-  RC12–RC18: da eseguire.
-- Riconciliazioni tecniche concluse: 11/18 (61,11%).
+  RC12: conclusa tecnicamente e approvata nel perimetro verificato.
+  RC13–RC18: da eseguire.
+- Riconciliazioni tecniche concluse: 12/18 (66,67%).
 - Riconciliazioni quantitative concluse: 0/18.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -450,6 +451,24 @@ Restano aperte le verifiche del §7, comprese NC-RC01-001 P1,
 l’osservazione Aiuole e ACC-A03. STEP 275 resta al 50%. Le stime A/B
 e i consuntivi confermati fino a S048 conservano i valori del checkpoint.
 
+#### Stato aggiornato al 29/11/2026 — S049 · RC12
+
+La rilevazione RC11 precedente descrive lo stato prima del commit.
+La pubblicazione dei sei file RC11 è stata verificata su GitHub nel
+commit `becb08a92420551efe487839b436e263f6d850b2`.
+La voce RC11 e l’indicatore 11/18 sono stati riletti in Coordinamento
+con lo stesso commit. Quest’ultimo è il conteggio sincronizzato a
+chiusura di RC11.
+
+| Riferimento e stato | Documenti, Git e Coordinamento | Prossima azione e responsabile | Condizione e criterio di verifica |
+|---|---|---|---|
+| S049 · RC12. Conclusa tecnicamente e approvata il 29/11/2026 nel perimetro verificato. | Evidenze in INF-CAT-001 §5. Modifiche locali nei quattro file del Registro, con staging vuoto. HEAD e `origin/main` a `becb08a` nella verifica locale. Commit, pubblicazione e sincronizzazione RC12 pendenti. | Titolare e Codex. Acquisire le autorizzazioni distinte per consolidamento Git e Coordinamento. | Verificare i file nel commit e sul riferimento GitHub effettivo. Rileggere la voce RC12 e l’indicatore aggiornato in Coordinamento. |
+| S049 · RC12. Accettazione operativa e riconciliazione quantitativa aperte. | Ramo `RESOLUTION_CONFLICT` a runtime e Data API autenticata sul remoto NV. Integrazione nei motori da valutare in RC13. | Titolare e Codex. Valutare le verifiche residue e l’accettazione. | Registrare le evidenze applicabili e l’eventuale approvazione operativa o quantitativa. |
+| S048 · RC06. Rettifica in Coordinamento pendente. | L’ultima rilettura in S049 ha confermato la fonte precedente e il campo commit vuoto. | Codex. Presentare la rettifica verso DB-MIG-001 §§3.1–3.3 e `79c6d03`. | Dopo autorizzazione, rileggere la voce verificando fonte e commit. |
+
+Restano aperti il consuntivo S049, NC-RC01-001 P1, l’osservazione Aiuole
+e ACC-A03. Il quadro quantitativo resta a 0/18 e STEP 275 al 50%.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -477,9 +496,9 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa operativo S049: consolidamento RC11, §7.1.
-La prossima riconciliazione tecnica è RC12 — Resolver e acquisizione
-conoscenza (V1-08), da INF-CAT-001 §5.
+Punto di ripresa operativo S049: consolidamento RC12, §7.1.
+La prossima riconciliazione tecnica è RC13 — Motori agronomici
+(V1-09), da [INF-AGR-001](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md).
 
 Riferimenti delle ricognizioni precedenti:
 
