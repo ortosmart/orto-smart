@@ -18,7 +18,7 @@ registri tecnici e conoscenza agronomica approvata.
 Separare i dati candidati provenienti dalle fonti
 esterne dai dati ufficialmente approvati.
 
-## 2. Consistenza acquisita
+## 2. Consistenza acquisita nella ricognizione S046
 
 | Elemento | Quantita |
 |---|---:|
@@ -394,21 +394,79 @@ Il Resolver risulta disponibile ma non ancora
 integrato nei motori agronomici e nelle pagine
 esaminate durante la ricognizione.
 
-## 6. Registri Flutter
+## 6. Registri, unità e parametri — RC11, S049
 
-Componenti individuati per:
+Verifiche del 29/11/2026 sulla baseline Git `647f8c9bc55683b41cee52074fbd61e591f96861`.
+I collaudi delle nuove voci di navigazione includono le modifiche locali
+ad `agronomic_catalog_page.dart` e `agronomic_catalog_page_test.dart`.
 
-- HarvestPurpose.
-- MeasurementUnit.
-- AgronomicParameter.
+| Registro | Tabella PostgreSQL | Integrazione Flutter verificata |
+|---|---|---|
+| Unità di misura | `measurement_units` | Modello, repository e pagina. Accesso dal Catalogo aggiunto in S049. |
+| Parametri agronomici | `agronomic_parameters` | Modello, repository e pagina. Accesso dal Catalogo aggiunto in S049. |
+| Valori enumerati | `parameter_enum_values` | Modello e repository dedicati assenti nell’inventario Flutter. |
+| Contesti di produzione | `production_contexts` | Modello e repository. |
+| Contesti di protezione | `protection_contexts` | Modello e repository. |
+| Contesti di allevamento | `training_contexts` | Modello e repository. |
+| Finalità di raccolta | `harvest_purposes` | Modello, repository e pagina accessibile dal Catalogo. |
 
-HarvestPurpose raggiungibile dalla navigazione.
+Totale verificato nei sorgenti S049: sei registri con modello e repository,
+tre con pagina e tre raggiungibili dal Catalogo dopo l’integrazione locale.
 
-Le pagine MeasurementUnit e AgronomicParameter
-non risultavano raggiungibili nella ricognizione.
+### 6.1. Schema installato e contratti SQL
 
-Non ricreare questi componenti:
-completare le integrazioni necessarie.
+**RIUTILIZZARE (E4).** Nei cataloghi locale e remoto sono presenti
+7/7 tabelle con RLS attiva, 7/7 policy coincidenti e 21/21 RPC pubbliche
+di scrittura. Le RPC sono definite nella migrazione `20260922165844`,
+con aggiornamenti per il congelamento semantico nella `20261014200459`.
+Il confronto di `pg_get_functiondef` ha rilevato 18 definizioni identiche
+e una riga vuota con spazi in più in ciascuna delle tre definizioni locali
+di `update_measurement_unit`, `update_agronomic_parameter` e
+`update_parameter_enum_value`.
+
+**RIUTILIZZARE (E4).** Con ruolo `authenticated` e identità simulata
+di Catalog Authority, sono passate 35/35 prove SQL in locale e 35/35 sul
+remoto. Per ognuno dei sette registri sono stati verificati creazione,
+modifica, conflitto con versione obsoleta, disattivazione e riattivazione.
+Le mutazioni successive alla creazione hanno incrementato la versione.
+Entrambe le esecuzioni sono terminate con rollback e controllo separato
+di zero righe residue.
+
+**RIUTILIZZARE (E4).** Lo script
+[`s036_catalog_registry_55000.sql`](../../../supabase/tests/s036_catalog_registry_55000.sql)
+ha superato 6/6 prove in locale. Ciascuna delle tre RPC di aggiornamento
+interessate ha restituito `semantics_frozen` per l’errore atteso e ha propagato
+l’altro errore `55000`. Il controllo dopo il rollback ha rilevato zero
+righe e trigger di prova e l’assenza della funzione temporanea. La prova
+specifica sul congelamento semantico remoto resta **NV**.
+
+### 6.2. Flutter e Data API locale
+
+**RIUTILIZZARE (E4).** I 48/48 test mirati con repository simulati
+comprendono la navigazione dal Catalogo verso entrambe le nuove voci e
+la presenza o assenza dei comandi di creazione secondo
+`canManageIdentity`. I collaudi dei repository S048 restano consultabili
+in TST-RC02-003 §8.1.
+
+**RIUTILIZZARE (E4).** Flutter Web release su `127.0.0.1:54110`
+e Supabase locale su `127.0.0.1:54321`, con sessione autenticata e
+Catalog Authority attiva. Verificati accesso dal Catalogo e caricamento
+degli elenchi per Finalità di raccolta, Unità di misura e Parametri
+agronomici. Per ciascuna pagina sono passate creazione, modifica,
+disattivazione e riattivazione, per un totale di 12/12 operazioni.
+Per unità e parametro, PostgreSQL ha confermato il legame canonico,
+le descrizioni aggiornate e lo stato attivo alla versione 4.
+Le tre righe di prova sono state rimosse per identificativo e i
+controlli successivi hanno restituito zero residui.
+
+### 6.3. Esito e verifiche residue
+
+RC11 conclusa tecnicamente nel perimetro verificato, con approvazione
+del titolare in S049 nella conversazione del 29/11/2026.
+**VERIFICARE (NV).** Restano aperti il percorso Flutter–Supabase remoto
+e l’accettazione operativa. Restano da valutare le ulteriori integrazioni
+Flutter dei registri senza pagina e l’uso nei domini. La riconciliazione
+quantitativa rimane aperta.
 
 ## 7. Popolamento
 

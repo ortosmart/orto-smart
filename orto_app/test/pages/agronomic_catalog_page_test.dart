@@ -2,15 +2,19 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:orto_app/data/repositories/agronomic_parameter_repository.dart';
 import 'package:orto_app/data/repositories/catalog_authority_repository.dart';
 import 'package:orto_app/data/repositories/botanical_taxon_repository.dart';
 import 'package:orto_app/data/repositories/crop_repository.dart';
 import 'package:orto_app/data/repositories/crop_cultivar_repository.dart';
 import 'package:orto_app/data/repositories/harvest_purpose_repository.dart';
+import 'package:orto_app/data/repositories/measurement_unit_repository.dart';
 import 'package:orto_app/pages/agronomic_catalog_page.dart';
+import 'package:orto_app/pages/agronomic_parameters_page.dart';
 import 'package:orto_app/pages/botanical_classification_page.dart';
 import 'package:orto_app/pages/crops_and_cultivars_page.dart';
 import 'package:orto_app/pages/harvest_purpose_page.dart';
+import 'package:orto_app/pages/measurement_units_page.dart';
 
 Widget _testApp({
   required CatalogAuthorityRepository repository,
@@ -49,11 +53,57 @@ Widget _testApp({
       cropRepository: effectiveCropRepository,
       cultivarRepository: effectiveCultivarRepository,
       harvestPurposeRepository: effectiveHarvestPurposeRepository,
+      measurementUnitRepository: MeasurementUnitRepository.withLoader(
+        ({bool activeOnly = true}) async => [],
+      ),
+      agronomicParameterRepository: AgronomicParameterRepository.withLoader(
+        ({bool activeOnly = true}) async => [],
+      ),
     ),
   );
 }
 
 void main() {
+  for (final canManageIdentity in [true, false]) {
+    testWidgets(
+      'opens both registries with canManageIdentity=$canManageIdentity',
+      (tester) async {
+        final repository = CatalogAuthorityRepository.withInvoker((_, _) async {
+          return {
+            'status': 'ok',
+            'can_manage_identity': canManageIdentity,
+            'can_ingest': true,
+            'can_review': false,
+            'can_publish': false,
+            'row_version': 1,
+          };
+        });
+
+        await tester.pumpWidget(_testApp(repository: repository));
+        await tester.pumpAndSettle();
+
+        final createButtonCount = canManageIdentity
+            ? findsOneWidget
+            : findsNothing;
+        final unitsLink = find.text('Unità di misura');
+        await tester.scrollUntilVisible(unitsLink, 120);
+        await tester.tap(unitsLink);
+        await tester.pumpAndSettle();
+        expect(find.byType(MeasurementUnitsPage), findsOneWidget);
+        expect(find.text('Nuova unità'), createButtonCount);
+
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        final parametersLink = find.text('Parametri agronomici');
+        await tester.scrollUntilVisible(parametersLink, 120);
+        await tester.tap(parametersLink);
+        await tester.pumpAndSettle();
+        expect(find.byType(AgronomicParametersPage), findsOneWidget);
+        expect(find.text('Nuovo parametro'), createButtonCount);
+      },
+    );
+  }
+
   group('AgronomicCatalogPage', () {
     testWidgets('shows loading while catalog capabilities are being fetched', (
       tester,

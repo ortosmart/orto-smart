@@ -159,9 +159,9 @@ RC01: riconciliazione tecnica approvata.
 RC02.01–RC02.10: conclusi (10/10).
 RC02.07: concluso, 10/10 sottoblocchi completati.
 RC02: ricognizione tecnica conclusa.
-DOC.09 e DOC.10 completati. Punto di ripresa: RC11 — Registri, unità e parametri.
+DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è RC12 — Resolver e acquisizione conoscenza, dopo il consolidamento di RC11.
 
-RC03–RC10: concluse tecnicamente. RC11–RC18: da eseguire.
+RC03–RC11: concluse tecnicamente. RC12–RC18: da eseguire.
 
 ### 8.2. Consistenza del Registro
 
@@ -228,19 +228,20 @@ riconciliati e le schede INF-WA-003 e TST-RC02-003.
 La baseline pubblicata è passata da 51 a 53 documenti Markdown,
 di cui 52 indicizzati.
 
-Restano nel working tree modifiche documentali locali fuori dal
-perimetro di `671b09a`.
+Le evidenze residue S048 sono state pubblicate in `79c6d03` e il
+protocollo AGENTS.md in `0f2fb65`. La rettifica RC06 in Coordinamento
+resta pendente.
 
-Controllo tecnico successivo:
-
-RC11 — Registri, unità e parametri.
+RC11 è conclusa tecnicamente e approvata in S049. Le evidenze e
+l’integrazione Flutter sono consolidate in locale. Pubblicazione e
+sincronizzazione restano pendenti. [Evidenze RC11](02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md#6-registri-unità-e-parametri--rc11-s049)
 
 Per lo stato operativo aggiornato
 consultare STATO_CORRENTE.
 
 ### 8.5. Stato quantitativo
 
-- Riconciliazioni tecniche concluse: 10/18 (55,56%).
+- Riconciliazioni tecniche concluse: 11/18 (61,11%).
 - Riconciliazioni quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.

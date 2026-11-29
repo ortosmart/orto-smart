@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../data/models/catalog_capabilities.dart';
+import '../data/repositories/agronomic_parameter_repository.dart';
 import '../data/repositories/catalog_authority_repository.dart';
 import '../data/repositories/crop_repository.dart';
 import '../data/repositories/crop_cultivar_repository.dart';
 import '../data/repositories/botanical_taxon_repository.dart';
 import '../data/repositories/harvest_purpose_repository.dart';
+import '../data/repositories/measurement_unit_repository.dart';
+import 'agronomic_parameters_page.dart';
 import 'botanical_classification_page.dart';
 import 'crops_and_cultivars_page.dart';
 import 'harvest_purpose_page.dart';
+import 'measurement_units_page.dart';
 
 class AgronomicCatalogPage extends StatefulWidget {
   final CatalogAuthorityRepository? repository;
@@ -16,6 +20,8 @@ class AgronomicCatalogPage extends StatefulWidget {
   final CropRepository? cropRepository;
   final CropCultivarRepository? cultivarRepository;
   final HarvestPurposeRepository? harvestPurposeRepository;
+  final MeasurementUnitRepository? measurementUnitRepository;
+  final AgronomicParameterRepository? agronomicParameterRepository;
 
   const AgronomicCatalogPage({
     super.key,
@@ -24,6 +30,8 @@ class AgronomicCatalogPage extends StatefulWidget {
     this.cropRepository,
     this.cultivarRepository,
     this.harvestPurposeRepository,
+    this.measurementUnitRepository,
+    this.agronomicParameterRepository,
   });
 
   @override
@@ -265,6 +273,38 @@ class _AgronomicCatalogPageState extends State<AgronomicCatalogPage> {
                       builder: (context) => HarvestPurposePage(
                         capabilities: capabilities,
                         repository: widget.harvestPurposeRepository,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Unità di misura'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (context) => MeasurementUnitsPage(
+                        capabilities: capabilities,
+                        repository: widget.measurementUnitRepository,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Parametri agronomici'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (context) => AgronomicParametersPage(
+                        capabilities: capabilities,
+                        repository: widget.agronomicParameterRepository,
+                        measurementUnitRepository:
+                            widget.measurementUnitRepository,
                       ),
                     ),
                   );

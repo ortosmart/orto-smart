@@ -196,8 +196,9 @@ Riferimenti:
 - RC01: conclusa tecnicamente e approvata.
 - RC02: conclusa tecnicamente e approvata.
 - RC03–RC09: concluse tecnicamente e approvate. RC10: conclusa
-  tecnicamente. RC11–RC18: da eseguire.
-- Riconciliazioni tecniche concluse: 10/18 (55,56%).
+  tecnicamente. RC11: conclusa tecnicamente e approvata in S049.
+  RC12–RC18: da eseguire.
+- Riconciliazioni tecniche concluse: 11/18 (61,11%).
 - Riconciliazioni quantitative concluse: 0/18.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -432,6 +433,23 @@ Quadro consolidato S048 invariato. Riconciliazioni tecniche 10/18
 Consuntivo S048 di 7 h 15 min e consuntivo generale di 411 h 32 min.
 Punto di ripresa tecnico: RC11 — Registri, unità e parametri.
 
+#### Stato aggiornato al 29/11/2026 — S049 · RC11
+
+Baseline di apertura `647f8c9bc55683b41cee52074fbd61e591f96861`,
+con HEAD e `origin/main` coincidenti nella verifica locale.
+L’apertura S049 alle 14:35 (Europe/Rome) è confermata dal titolare.
+Durata netta, pause e chiusura S049 sono da consuntivare.
+
+| Riferimento e stato | Documenti, Git e Coordinamento | Prossima azione e responsabile | Condizione e criterio di verifica |
+|---|---|---|---|
+| S049 · RC11. Conclusa tecnicamente e approvata il 29/11/2026. | Evidenze in INF-CAT-001 §6, aggiornamenti in RC-REG-001, README e in questa sezione. La navigazione e i test Flutter, insieme ai quattro file del Registro, sono nel working tree. Staging, commit, push e sincronizzazione RC11 pendenti. | Codex. Presentare il perimetro per il commit, poi per il push. Preparare l’aggiornamento di Coordinamento. | Dopo le autorizzazioni distinte. Verificare i file nel commit e sul riferimento GitHub effettivo e rileggere le voci salvate in Coordinamento. |
+| S048 · RC06. Conclusa tecnicamente e approvata. Rettifica di Coordinamento pendente. | DB-MIG-001 §§3.1–3.3 pubblicati con le evidenze residue S048 in `79c6d03`. Al checkpoint di passaggio la voce di Coordinamento riportava la fonte precedente e il commit vuoto. | Codex. Verificare la voce e proporre la rettifica. | A consultazione e scrittura autorizzate. Rileggere la voce e verificare fonte e commit. |
+| S049 · RC11. Accettazione operativa e riconciliazione quantitativa aperte. | INF-CAT-001 §6 documenta l’esito tecnico e i limiti. Percorso Flutter–Supabase remoto e regressione specifica del congelamento semantico sul remoto NV. | Titolare e Codex. Definire le verifiche residue e l’eventuale accettazione. | Con evidenze pertinenti e approvazione esplicita. Registrare separatamente eventuali esiti quantitativi. |
+
+Restano aperte le verifiche del §7, comprese NC-RC01-001 P1,
+l’osservazione Aiuole e ACC-A03. STEP 275 resta al 50%. Le stime A/B
+e i consuntivi confermati fino a S048 conservano i valori del checkpoint.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -459,9 +477,11 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa tecnico: RC11 — Registri, unità e parametri.
+Punto di ripresa operativo S049: consolidamento RC11, §7.1.
+La prossima riconciliazione tecnica è RC12 — Resolver e acquisizione
+conoscenza (V1-08), da INF-CAT-001 §5.
 
-Consultare preventivamente:
+Riferimenti delle ricognizioni precedenti:
 
 - [Inventario Write Authority](../02_infrastrutture/INF-WA-001_Inventario_Write_Authority.md)
 - [Infrastruttura Flutter](../02_infrastrutture/INF-WA-002_Infrastruttura_Flutter_Write_Authority.md)
