@@ -2,12 +2,81 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:orto_app/data/models/bed_analysis_result.dart';
 import 'package:orto_app/data/models/crop.dart';
+import 'package:orto_app/data/models/crop_association.dart';
+import 'package:orto_app/data/models/planting.dart';
 import 'package:orto_app/services/free_space.dart';
 import 'package:orto_app/services/recommendation_pipeline.dart';
 import 'package:orto_app/core/agronomy/models/family_crop_need.dart';
 
 void main() {
   group('RecommendationPipeline', () {
+    test('usa le colture disattivate solo per valutare la rotazione', () {
+      const candidate = Crop(
+        id: 'candidate',
+        name: 'Coltura candidata',
+        botanicalFamilyId: 'family',
+        plantSpacingCm: 40,
+      );
+      const archived = Crop(
+        id: 'archived',
+        name: 'Coltura disattivata',
+        botanicalFamilyId: 'family',
+        isActive: false,
+      );
+      final date = DateTime(DateTime.now().year - 1, 1, 1);
+      final result = RecommendationPipeline.generate(
+        availableCrops: const [candidate],
+        existingPlantings: [
+          Planting(
+            id: 'historic',
+            profileId: 'profile',
+            gardenId: 'garden',
+            seasonId: 'season',
+            bedId: 'bed',
+            cropId: archived.id,
+            cultivarId: null,
+            startMethod: 'direct_rows',
+            startDate: date,
+            endDate: date,
+            startPositionCm: 0,
+            lengthCm: 100,
+            plantSpacingCm: 40,
+            rowSpacingCm: null,
+            rowsCount: 1,
+            occupiedWidthCm: 40,
+            plantsCount: 2,
+            seedQuantityG: null,
+            status: 'finished',
+            notes: null,
+            createdAt: date,
+            updatedAt: date,
+            rowVersion: 1,
+          ),
+        ],
+        cropsById: const {'candidate': candidate},
+        rotationCropsById: const {'candidate': candidate, 'archived': archived},
+        associations: const [
+          CropAssociation(
+            id: 'association',
+            cropId: 'candidate',
+            associatedCropId: 'archived',
+            relationship: 'incompatible',
+            score: -100,
+            notes: null,
+          ),
+        ],
+        bedAnalysis: const BedAnalysisResult(
+          freeSpaces: [FreeSpace(startCm: 0, endCm: 200)],
+          suggestedSpace: null,
+        ),
+      );
+
+      final suggestion = result.suggestions.single;
+      expect(suggestion.crop.id, candidate.id);
+      expect(suggestion.rotationScore, 35);
+      expect(suggestion.associationScore, 50);
+    });
+
     test('analizza i candidati prodotti dalla nuova pipeline', () {
       const bedAnalysis = BedAnalysisResult(
         freeSpaces: [FreeSpace(startCm: 0, endCm: 200)],

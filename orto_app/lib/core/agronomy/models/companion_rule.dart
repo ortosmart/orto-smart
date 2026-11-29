@@ -1,4 +1,11 @@
-enum CompanionCompatibility { excellent, good, neutral, bad, incompatible }
+enum CompanionCompatibility {
+  excellent,
+  good,
+  neutral,
+  bad,
+  incompatible,
+  unknown,
+}
 
 class CompanionRule {
   final String cropAId;

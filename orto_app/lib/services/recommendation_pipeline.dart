@@ -33,6 +33,7 @@ class RecommendationPipeline {
     required List<CropAssociation> associations,
     required BedAnalysisResult bedAnalysis,
     List<FamilyCropNeed> familyNeeds = const [],
+    Map<String, Crop>? rotationCropsById,
   }) {
     final freeSpaces = FreeSpaceAdapter.fromLegacyList(bedAnalysis.freeSpaces);
 
@@ -45,6 +46,7 @@ class RecommendationPipeline {
       candidates: candidates,
       existingPlantings: existingPlantings,
       cropsById: cropsById,
+      rotationCropsById: rotationCropsById ?? cropsById,
       associations: associations,
     );
 
@@ -118,6 +120,7 @@ class RecommendationPipeline {
     required List<SuggestionCandidate> candidates,
     required List<Planting> existingPlantings,
     required Map<String, Crop> cropsById,
+    required Map<String, Crop> rotationCropsById,
     required List<CropAssociation> associations,
   }) {
     final evaluations = <CandidateAgronomicEvaluation>[];
@@ -126,7 +129,7 @@ class RecommendationPipeline {
       final rotationResult = RotationEngine.evaluate(
         candidateCrop: candidate.crop,
         history: existingPlantings,
-        cropsById: cropsById,
+        cropsById: rotationCropsById,
       );
 
       final cropAssociations = associations

@@ -50,7 +50,7 @@ integrazione, collaudo e operativita.
 | RC10 | Catalogo e identita canoniche | V1-08 | Conclusa tecnicamente (E4, S048), INF-CAT-001 §2.14 | Aperto |
 | RC11 | Registri, unità e parametri | V1-08 | Conclusa tecnicamente e approvata (E4, S049), INF-CAT-001 §6 | Aperto |
 | RC12 | Resolver e acquisizione conoscenza | V1-08 | Conclusa tecnicamente e approvata nel perimetro verificato (E4, S049), INF-CAT-001 §5 | Aperto |
-| RC13 | Motori agronomici | V1-09 | Da eseguire | Aperto |
+| RC13 | Motori agronomici | V1-09 | In corso, evidenze parziali S049 in INF-AGR-001 §11 | Aperto |
 | RC14 | Lifecycle pianificazioni | V1-10 | Da eseguire | Aperto |
 | RC15 | Lifecycle coltivazioni | V1-11 | Da eseguire | Aperto |
 | RC16 | Flutter e navigazione | Trasversale | Da eseguire | Aperto |
@@ -325,8 +325,8 @@ rimangono le fonti tecniche autorevoli.
 ## 11. Stato complessivo
 
 - RC tecniche concluse: 12/18 (66,67%), da RC01 a RC12.
-- RC tecniche in corso: 0/18.
-- RC tecniche da eseguire: 6/18, da RC13 a RC18.
+- RC tecniche in corso: 1/18, RC13.
+- RC tecniche da eseguire: 5/18, da RC14 a RC18.
 - RC quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.

@@ -198,7 +198,8 @@ Riferimenti:
 - RC03–RC09: concluse tecnicamente e approvate. RC10: conclusa
   tecnicamente. RC11: conclusa tecnicamente e approvata in S049.
   RC12: conclusa tecnicamente e approvata nel perimetro verificato.
-  RC13–RC18: da eseguire.
+  RC13: in corso, con evidenze parziali in INF-AGR-001 §11.
+  RC14–RC18: da eseguire.
 - Riconciliazioni tecniche concluse: 12/18 (66,67%).
 - Riconciliazioni quantitative concluse: 0/18.
 
@@ -469,6 +470,22 @@ chiusura di RC11.
 Restano aperti il consuntivo S049, NC-RC01-001 P1, l’osservazione Aiuole
 e ACC-A03. Il quadro quantitativo resta a 0/18 e STEP 275 al 50%.
 
+#### Stato aggiornato al 29/11/2026 — S049 · RC13
+
+La pubblicazione RC12 è stata verificata su GitHub nel commit
+`af8eef15ef83b3a60041bbce7fe2d797b04331ce`. La voce RC12 e
+l’indicatore 12/18 (66,67%) sono stati riletti in Coordinamento
+con lo stesso commit.
+
+| Riferimento e stato | Documenti, Git e Coordinamento | Prossima azione e responsabile | Condizione e criterio di verifica |
+|---|---|---|---|
+| S049 · RC13. Ricognizione in corso. Correzioni di rotazione e consociazioni verificate nel perimetro di INF-AGR-001 §11. | INF-AGR-001, RC-REG-001 e STATO_CORRENTE aggiornati in locale. Il working tree contiene le correzioni e i test Flutter, incluso il nuovo test del riepilogo. Staging vuoto. Attestazione parziale in Coordinamento, commit e push pendenti. | Codex e titolare. Verificare il perimetro e decidere il consolidamento parziale. | Con autorizzazioni distinte, verificare i file pubblicati e rileggere l’eventuale attestazione parziale in Coordinamento. Verificare la presenza del nuovo test nel perimetro. |
+| S049 · RC13. Consociazioni canoniche e regole dei motori da approfondire. | INF-AGR-001 §11.3 documenta il limite del modello delle asserzioni. Accettazione operativa e riconciliazione quantitativa aperte. | Codex e titolare. Definire il modello della coppia, gli esiti, la provenienza e il percorso di approvazione. Valutare il punteggio con dati incompleti e l’integrazione del Resolver. | Decisioni documentate e verificate prima di modificare schema, fonti o criteri di raccomandazione. |
+
+Restano aperte la rettifica RC06 in Coordinamento, NC-RC01-001 P1,
+l’osservazione Aiuole, ACC-A03 e il consuntivo S049.
+Riconciliazioni tecniche 12/18, quantitative 0/18 e STEP 275 al 50%.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -496,9 +513,10 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa operativo S049: consolidamento RC12, §7.1.
-La prossima riconciliazione tecnica è RC13 — Motori agronomici
-(V1-09), da [INF-AGR-001](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md).
+Punto di ripresa operativo S049: consolidamento parziale RC13, §7.1.
+Punto di ripresa tecnico: modello canonico delle consociazioni in
+RC13 (V1-09), da
+[INF-AGR-001 §11.3](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#113-consociazioni-canoniche-e-decisioni-aperte).
 
 Riferimenti delle ricognizioni precedenti:
 

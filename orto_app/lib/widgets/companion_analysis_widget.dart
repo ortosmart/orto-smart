@@ -27,6 +27,12 @@ class CompanionAnalysisWidget extends StatelessWidget {
 
     final theme = Theme.of(context);
     final hasIncompatibilities = analysis.hasIncompatibilities;
+    final unknownPairs = analysis.unknownPairs;
+    final summary = switch ((hasIncompatibilities, unknownPairs > 0)) {
+      (true, _) => 'Sono presenti consociazioni da verificare.',
+      (false, true) => 'Per alcune coppie mancano dati sulla consociazione.',
+      (false, false) => 'Non sono state rilevate incompatibilità.',
+    };
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -56,12 +62,7 @@ class CompanionAnalysisWidget extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        hasIncompatibilities
-                            ? 'Sono presenti consociazioni da verificare.'
-                            : 'Non sono state rilevate incompatibilità.',
-                        style: theme.textTheme.bodyMedium,
-                      ),
+                      Text(summary, style: theme.textTheme.bodyMedium),
                     ],
                   ),
                 ),
@@ -84,6 +85,11 @@ class CompanionAnalysisWidget extends StatelessWidget {
                   icon: Icons.warning_amber_rounded,
                   label: '${analysis.incompatiblePairs} da verificare',
                 ),
+                if (unknownPairs > 0)
+                  _SummaryChip(
+                    icon: Icons.help_outline,
+                    label: '$unknownPairs senza dati',
+                  ),
               ],
             ),
             const SizedBox(height: 16),
@@ -151,6 +157,11 @@ class CompanionAnalysisWidget extends StatelessWidget {
         label: 'Incompatibile',
         icon: Icons.cancel_outlined,
         color: colorScheme.error,
+      ),
+      CompanionCompatibility.unknown => _CompatibilityPresentation(
+        label: 'Dati insufficienti',
+        icon: Icons.help_outline,
+        color: colorScheme.onSurfaceVariant,
       ),
     };
   }

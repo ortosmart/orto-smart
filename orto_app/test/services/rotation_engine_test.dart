@@ -271,6 +271,73 @@ void main() {
       },
     );
 
+    test('distingue lo storico incompleto dallo storico vuoto', () {
+      final history = [
+        createPlanting(id: 'storica', crop: peperone, year: 2025),
+      ];
+      final referenceDate = DateTime(2026, 4, 1);
+
+      final incomplete = RotationEngine.evaluate(
+        candidateCrop: pomodoro,
+        history: history,
+        cropsById: {pomodoro.id: pomodoro},
+        referenceDate: referenceDate,
+      );
+      final empty = RotationEngine.evaluate(
+        candidateCrop: pomodoro,
+        history: const [],
+        cropsById: cropsById,
+        referenceDate: referenceDate,
+      );
+      final complete = RotationEngine.evaluate(
+        candidateCrop: pomodoro,
+        history: history,
+        cropsById: cropsById,
+        referenceDate: referenceDate,
+      );
+
+      expect(incomplete.rating, RotationRating.unknown);
+      expect(incomplete.reasons.single, contains('famiglia botanica'));
+      expect(empty.score, 100);
+      expect(complete.score, 35);
+    });
+
+    test('dati incompleti recenti impediscono un esito favorevole', () {
+      final result = RotationEngine.evaluate(
+        candidateCrop: pomodoro,
+        history: [
+          createPlanting(id: 'vecchia', crop: peperone, year: 2021),
+          createPlanting(id: 'recente', crop: colturaSenzaFamiglia, year: 2025),
+        ],
+        cropsById: cropsById,
+        referenceDate: DateTime(2026, 4, 1),
+      );
+
+      expect(result.rating, RotationRating.unknown);
+    });
+
+    test(
+      'una ripetizione nota recente conferma la rotazione insufficiente',
+      () {
+        final result = RotationEngine.evaluate(
+          candidateCrop: pomodoro,
+          history: [
+            createPlanting(id: 'recente', crop: peperone, year: 2025),
+            createPlanting(
+              id: 'senza-famiglia',
+              crop: colturaSenzaFamiglia,
+              year: 2025,
+            ),
+          ],
+          cropsById: cropsById,
+          referenceDate: DateTime(2026, 4, 1),
+        );
+
+        expect(result.rating, RotationRating.discouraged);
+        expect(result.score, 35);
+      },
+    );
+
     test('ignora le piantagioni successive alla data di valutazione', () {
       final history = [
         createPlanting(id: 'pomodoro-2027', crop: pomodoro, year: 2027),

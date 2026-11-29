@@ -39,11 +39,11 @@ void main() {
       },
     );
 
-    test('analyze restituisce neutrale quando non esiste una regola', () {
+    test('analyze restituisce dati insufficienti quando manca una regola', () {
       final result = CompanionEngine.analyze(CropIds.lattuga, '999');
 
-      expect(result.compatible, isTrue);
-      expect(result.compatibility, CompanionCompatibility.neutral);
+      expect(result.compatible, isFalse);
+      expect(result.compatibility, CompanionCompatibility.unknown);
       expect(
         result.message,
         'Non esistono informazioni specifiche su questa consociazione.',

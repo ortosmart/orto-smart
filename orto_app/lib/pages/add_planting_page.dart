@@ -83,6 +83,7 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
   List<Planting> _existingPlantings = const [];
   Map<String, String> _cropNamesById = const {};
   Map<String, Crop> _cropsById = const {};
+  Map<String, Crop> _rotationCropsById = const {};
 
   Crop? _selectedCrop;
   RotationResult? _rotationResult;
@@ -200,7 +201,8 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
   }
 
   Future<List<Crop>> _loadCrops() async {
-    final crops = await _cropRepository.getCrops();
+    final catalog = await _cropRepository.getCrops(activeOnly: false);
+    final crops = catalog.where((crop) => crop.isActive).toList();
 
     final requestedCropId = _editingPlanting?.cropId ?? _suggestion?.crop.id;
 
@@ -220,6 +222,7 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
         _cropNamesById = {for (final crop in crops) crop.id: crop.name};
 
         _cropsById = {for (final crop in crops) crop.id: crop};
+        _rotationCropsById = {for (final crop in catalog) crop.id: crop};
 
         _selectedCrop = initialCrop;
 
@@ -268,6 +271,7 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
 
       _applyAutomaticPositionIfPossible();
       _evaluateRotation();
+      _evaluateAssociation();
     } catch (error, stackTrace) {
       debugPrint(
         'Errore durante il caricamento delle colture esistenti: $error',
@@ -327,7 +331,7 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
 
     final result = AssociationEngine.evaluate(
       candidateCrop: selectedCrop,
-      existingPlantings: _existingPlantings,
+      existingPlantings: _temporallyRelevantPlantings,
       associations: _associations,
       cropsById: _cropsById,
     );
@@ -359,7 +363,7 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
     final result = RotationEngine.evaluate(
       candidateCrop: selectedCrop,
       history: _existingPlantings,
-      cropsById: _cropsById,
+      cropsById: _rotationCropsById,
       referenceDate: _startDate,
     );
 

@@ -206,12 +206,13 @@ class _BedPageState extends State<BedPage> {
   Future<_BedPageData> _fetchBedPageData() async {
     final results = await Future.wait([
       _plantingRepository.getPlantingsByBed(bed.id),
-      _cropRepository.getCrops(),
+      _cropRepository.getCrops(activeOnly: false),
       _cropAssociationRepository.getAllAssociations(),
     ]);
 
     final plantings = results[0] as List<Planting>;
-    final crops = results[1] as List<Crop>;
+    final catalog = results[1] as List<Crop>;
+    final crops = catalog.where((crop) => crop.isActive).toList();
     final associations = results[2] as List<CropAssociation>;
 
     final cropsById = <String, Crop>{for (final crop in crops) crop.id: crop};
@@ -220,6 +221,7 @@ class _BedPageState extends State<BedPage> {
       plantings: plantings,
       crops: crops,
       cropsById: cropsById,
+      rotationCropsById: {for (final crop in catalog) crop.id: crop},
       associations: associations,
     );
   }
@@ -559,6 +561,7 @@ class _BedPageState extends State<BedPage> {
       availableCrops: data.crops,
       existingPlantings: data.plantings,
       cropsById: data.cropsById,
+      rotationCropsById: data.rotationCropsById,
       associations: data.associations,
       bedAnalysis: bedAnalysis,
     );
@@ -1170,12 +1173,14 @@ class _BedPageData {
   final List<Planting> plantings;
   final List<Crop> crops;
   final Map<String, Crop> cropsById;
+  final Map<String, Crop> rotationCropsById;
   final List<CropAssociation> associations;
 
   const _BedPageData({
     required this.plantings,
     required this.crops,
     required this.cropsById,
+    required this.rotationCropsById,
     required this.associations,
   });
 }

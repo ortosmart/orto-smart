@@ -15,6 +15,7 @@ import 'package:orto_app/data/repositories/planting_repository.dart';
 import 'package:orto_app/data/repositories/profile_edit_lock_repository.dart';
 import 'package:orto_app/data/repositories/season_repository.dart';
 import 'package:orto_app/pages/add_planting_page.dart';
+import 'package:orto_app/widgets/planting/association_card.dart';
 
 const _profileId = '11111111-1111-4111-8111-111111111111';
 const _gardenId = '22222222-2222-4222-8222-222222222222';
@@ -45,10 +46,14 @@ class _Scheduler implements WriteAuthorityScheduler {
 }
 
 class _CropRepositoryFake extends Fake implements CropRepository {
+  _CropRepositoryFake({this.additionalCrops = const []});
+
+  final List<Crop> additionalCrops;
+
   @override
   Future<List<Crop>> getCrops({bool activeOnly = true}) async {
-    return const [
-      Crop(
+    return [
+      const Crop(
         id: _cropId,
         profileId: _profileId,
         name: 'Pomodoro',
@@ -58,15 +63,20 @@ class _CropRepositoryFake extends Fake implements CropRepository {
         isActive: true,
         rowVersion: 1,
       ),
+      ...additionalCrops,
     ];
   }
 }
 
 class _CropAssociationRepositoryFake extends Fake
     implements CropAssociationRepository {
+  _CropAssociationRepositoryFake([this.associations = const []]);
+
+  final List<CropAssociation> associations;
+
   @override
   Future<List<CropAssociation>> getAllAssociations() async {
-    return const [];
+    return associations;
   }
 }
 
@@ -97,6 +107,7 @@ Planting _directRowsPlanting({
   int? plantsCount = 5,
   int? plantSpacingCm = 30,
   int lengthCm = 200,
+  DateTime? startDate,
 }) {
   return Planting(
     id: '77777777-7777-4777-8777-777777777777',
@@ -107,7 +118,7 @@ Planting _directRowsPlanting({
     cropId: _cropId,
     cultivarId: null,
     startMethod: 'direct_rows',
-    startDate: DateTime(2026, 9, 15),
+    startDate: startDate ?? DateTime(2026, 9, 15),
     endDate: null,
     startPositionCm: 0,
     lengthCm: lengthCm,
@@ -199,6 +210,8 @@ void main() {
     Planting? planting,
     bool createMode = false,
     SeasonRepository? seasonRepository,
+    CropRepository? cropRepository,
+    CropAssociationRepository? associationRepository,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -207,8 +220,9 @@ void main() {
           planting: createMode ? null : (planting ?? _directRowsPlanting()),
           repository: plantingRepository,
           authority: authority,
-          cropRepository: _CropRepositoryFake(),
-          associationRepository: _CropAssociationRepositoryFake(),
+          cropRepository: cropRepository ?? _CropRepositoryFake(),
+          associationRepository:
+              associationRepository ?? _CropAssociationRepositoryFake(),
           seasonRepository: seasonRepository ?? _SeasonRepositoryFake(),
         ),
       ),
@@ -250,6 +264,88 @@ void main() {
 
     expect(calendar.lastDate, today);
   });
+
+  testWidgets(
+    'consociations only include plantings overlapping the chosen date',
+    (tester) async {
+      const existingCrop = Crop(id: 'other-crop', name: 'Altra coltura');
+      final now = DateTime.now();
+      final initialDate = DateTime(now.year, now.month, now.day - 3);
+      final endDate = DateTime(now.year, now.month, now.day - 2);
+      final laterDate = DateTime(now.year, now.month, now.day - 1);
+      plantingRepository = PlantingRepository.withLoader((_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        return [
+          {
+            'id': 'other-planting',
+            'profile_id': _profileId,
+            'garden_id': _gardenId,
+            'season_id': _seasonId,
+            'bed_id': _bedId,
+            'crop_id': existingCrop.id,
+            'start_method': 'direct_rows',
+            'start_date': initialDate.toIso8601String().split('T').first,
+            'end_date': endDate.toIso8601String().split('T').first,
+            'start_position_cm': 0,
+            'length_cm': 100,
+            'occupied_width_cm': 40,
+            'status': 'finished',
+            'created_at': initialDate.toUtc().toIso8601String(),
+            'updated_at': endDate.toUtc().toIso8601String(),
+            'row_version': 1,
+          },
+        ];
+      });
+
+      await openPage(
+        tester,
+        planting: _directRowsPlanting(startDate: initialDate),
+        cropRepository: _CropRepositoryFake(
+          additionalCrops: const [existingCrop],
+        ),
+        associationRepository: _CropAssociationRepositoryFake(const [
+          CropAssociation(
+            id: 'incompatible',
+            cropId: _cropId,
+            associatedCropId: 'other-crop',
+            relationship: 'incompatible',
+            score: -100,
+            notes: null,
+          ),
+        ]),
+      );
+
+      final associationCard = find.byType(AssociationCard);
+      expect(
+        find.descendant(
+          of: associationCard,
+          matching: find.text('Colture incompatibili'),
+        ),
+        findsOneWidget,
+      );
+
+      final date = find.text('Data');
+      await tester.ensureVisible(date);
+      await tester.pumpAndSettle();
+      await tester.tap(find.ancestor(of: date, matching: find.byType(InkWell)));
+      await tester.pumpAndSettle();
+      tester
+          .widget<CalendarDatePicker>(find.byType(CalendarDatePicker))
+          .onDateChanged(laterDate);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Colture incompatibili'), findsNothing);
+      expect(
+        find.descendant(
+          of: associationCard,
+          matching: find.text('Dati insufficienti'),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('rows wider than bed are rejected by form validation', (
     tester,

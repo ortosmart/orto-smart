@@ -44,6 +44,7 @@ class BedAnalysisService {
     required Map<String, Crop> cropsById,
     required List<CropAssociation> associations,
     required BedAnalysisResult bedAnalysis,
+    Map<String, Crop>? rotationCropsById,
   }) {
     return RecommendationPipeline.generate(
       availableCrops: availableCrops,
@@ -51,6 +52,7 @@ class BedAnalysisService {
       cropsById: cropsById,
       associations: associations,
       bedAnalysis: bedAnalysis,
+      rotationCropsById: rotationCropsById,
     );
   }
 }

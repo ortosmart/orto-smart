@@ -21,13 +21,22 @@ class CropRepository {
 
     return CropRepository.withProviders(
       ({bool activeOnly = true}) async {
-        dynamic query = client.from('crop_catalog_read').select();
-        if (activeOnly) query = query.eq('is_active', true);
+        final query = client.from('crop_catalog_read').select();
+        if (activeOnly) {
+          return await query.eq('is_active', true).order('canonical_name');
+        }
 
-        final response = await query.order('canonical_name');
-        return (response as List)
-            .map((item) => Map<String, dynamic>.from(item as Map))
-            .toList();
+        const pageSize = 1000;
+        final crops = <Map<String, dynamic>>[];
+        while (true) {
+          final page = await query
+              .order('canonical_name')
+              .range(crops.length, crops.length + pageSize - 1);
+          crops.addAll(page);
+          if (page.length < pageSize) {
+            return crops;
+          }
+        }
       },
       (functionName, parameters) {
         return client.rpc(functionName, params: parameters);

@@ -55,19 +55,44 @@ class RotationEngine {
 
     final evaluationDate = referenceDate ?? DateTime.now();
 
-    final sameFamilyPlantings = history.where((planting) {
+    final sameFamilyPlantings = <Planting>[];
+    var hasUnidentifiedRecentFamily = false;
+    for (final planting in history) {
+      if (planting.startDate.isAfter(evaluationDate)) {
+        continue;
+      }
       final historicalCrop = cropsById[planting.cropId];
       final historicalFamilyId = _normalize(historicalCrop?.botanicalFamilyId);
 
       if (historicalFamilyId == null) {
-        return false;
+        final elapsed = _completedSeasonsBetween(
+          planting.startDate,
+          evaluationDate,
+        );
+        hasUnidentifiedRecentFamily =
+            hasUnidentifiedRecentFamily || elapsed < requiredSeasons;
+      } else if (historicalFamilyId == candidateFamilyId) {
+        sameFamilyPlantings.add(planting);
       }
+    }
+    sameFamilyPlantings.sort((a, b) => b.startDate.compareTo(a.startDate));
 
-      return historicalFamilyId == candidateFamilyId &&
-          !planting.startDate.isAfter(evaluationDate);
-    }).toList()..sort((a, b) => b.startDate.compareTo(a.startDate));
+    final latestPlanting = sameFamilyPlantings.firstOrNull;
+    final seasonsSinceSameFamily = latestPlanting == null
+        ? null
+        : _completedSeasonsBetween(latestPlanting.startDate, evaluationDate);
 
-    if (sameFamilyPlantings.isEmpty) {
+    if (hasUnidentifiedRecentFamily &&
+        (seasonsSinceSameFamily == null ||
+            seasonsSinceSameFamily >= requiredSeasons)) {
+      return RotationResult.unknown(
+        reason:
+            'La famiglia botanica di alcune colture nel periodo di '
+            'rotazione non è disponibile.',
+      );
+    }
+
+    if (latestPlanting == null || seasonsSinceSameFamily == null) {
       return RotationResult.fromScore(
         score: 100,
         reasons: [
@@ -79,13 +104,7 @@ class RotationEngine {
       );
     }
 
-    final latestPlanting = sameFamilyPlantings.first;
     final latestCrop = cropsById[latestPlanting.cropId];
-
-    final seasonsSinceSameFamily = _completedSeasonsBetween(
-      latestPlanting.startDate,
-      evaluationDate,
-    );
 
     final reasons = <String>[
       'L’ultima coltura della famiglia ${candidateCrop.botanicalFamily} '

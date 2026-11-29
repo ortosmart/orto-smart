@@ -1,6 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:orto_app/core/write_authority/catalog_crop_write_result.dart';
 import 'package:orto_app/data/repositories/crop_repository.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _familyId = '22222222-2222-4222-8222-222222222222';
 const _taxonId = '22222222-2222-4222-8222-222222222223';
@@ -26,6 +31,49 @@ Map<String, dynamic> _cropMap({
 
 void main() {
   group('CropRepository.getCrops', () {
+    test(
+      'loads active crops after the first page of the full catalog',
+      () async {
+        final offsets = <String?>[];
+        final client = MockClient((request) async {
+          final query = request.url.queryParameters;
+          final offset = query['offset'];
+          offsets.add(offset);
+          expect(query['is_active'], isNull);
+          final rows = offset == '0'
+              ? List.generate(
+                  1000,
+                  (index) => {
+                    ..._cropMap(isActive: false),
+                    'crop_id': 'archived-$index',
+                  },
+                )
+              : [_cropMap()];
+          return http.Response(
+            jsonEncode(rows),
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        });
+        final supabase = SupabaseClient(
+          'https://orto-smart-test.invalid',
+          'chiave-fittizia',
+          httpClient: client,
+          authOptions: const AuthClientOptions(autoRefreshToken: false),
+        );
+        addTearDown(supabase.dispose);
+
+        final crops = await CropRepository(
+          supabase: supabase,
+        ).getCrops(activeOnly: false);
+
+        expect(offsets, ['0', '1000']);
+        expect(crops, hasLength(1001));
+        expect(crops.where((crop) => crop.isActive).single.id, _cropId);
+      },
+    );
+
     test('returns an empty list when the global catalog is empty', () async {
       final repository = CropRepository.withLoader(
         ({bool activeOnly = true}) async => [],

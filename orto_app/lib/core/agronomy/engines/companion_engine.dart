@@ -22,8 +22,8 @@ class CompanionEngine {
 
     if (rule == null) {
       return const CompanionResult(
-        compatible: true,
-        compatibility: CompanionCompatibility.neutral,
+        compatible: false,
+        compatibility: CompanionCompatibility.unknown,
         message:
             'Non esistono informazioni specifiche su questa consociazione.',
       );
