@@ -495,9 +495,9 @@ La rilevazione precedente descrive lo stato prima di quel commit.
 
 | Riferimento e stato | Documenti, Git e Coordinamento | Prossima azione e responsabile | Condizione e criterio di verifica |
 |---|---|---|---|
-| S049 · RC13. Modello canonico e lettura qualitativa verificati (E4). | INF-AGR-001 §11.6 e DB-MIG-001 §2.2 documentano migrazione e collaudi. Codice, migrazione e documentazione sono nel working tree su `48fe42e`. Staging, commit, push e aggiornamento della voce RC13 pendenti. | Codex e titolare. Verificare il perimetro per il consolidamento, inclusi i due file nuovi. | Con autorizzazioni distinte verificare i file pubblicati su GitHub e rileggere l’avanzamento aggiornato in Coordinamento. |
+| S049 · RC13. Modello canonico e lettura qualitativa verificati (E4). | INF-AGR-001 §11.6 e DB-MIG-001 §2.2 documentano migrazione e collaudi. Commit `c54d2a8` pubblicato su GitHub e voce RC13 riletta in Coordinamento. | Pubblicazione e sincronizzazione verificate. | Evidenze dello sviluppo successivo nel §11.7 di INF-AGR-001. |
 | S049 · RC13. Migrazione applicata nel database di sviluppo locale. | 49 versioni registrate in locale fino alla `20261129180000`. Ultimo riscontro remoto 48 versioni fino alla `20261125151100`. | Titolare e Codex. Valutare l’applicazione al remoto. | Con autorizzazione specifica per il remoto, verificare versione registrata e comportamento nell’ambiente interessato. |
-| S049 · RC13. Punteggio e integrazione dei motori aperti. | La lettura Flutter espone gli esiti qualitativi. INF-AGR-001 §§11.3 e 11.6 riportano i limiti. | Titolare e Codex. Decidere il contributo degli esiti e dei dati mancanti al punteggio e valutare l’integrazione del Resolver. | Registrare regole approvate e collaudi dedicati. Accettazione operativa e riconciliazione quantitativa restano aperte. |
+| S049 · RC13. Punteggio e copertura verificati con test Flutter mirati (64/64). | Applicazione pubblicata con `9836250`, riferimento remoto effettivo verificato e voce RC13 riletta allo stesso commit. Working tree e staging puliti dopo il push applicativo. Consolidamento delle tre schede del Registro in corso, con pubblicazione documentale pendente alla rilevazione. | Codex e titolare. Verificare e pubblicare il consolidamento documentale secondo autorizzazioni distinte. Valutare l’integrazione del Resolver. | Verificare la pubblicazione di INF-AGR-001 §11.7, STATO_CORRENTE e RC-REG-001. Accettazione operativa e riconciliazione quantitativa restano aperte. |
 
 Le pendenze S048 e S049 già elencate nel §7.1 restano aperte.
 Riconciliazioni tecniche 12/18 (66,67%), quantitative 0/18 e STEP 275
@@ -530,11 +530,12 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa operativo S049: consolidamento dell’avanzamento RC13
-sulle consociazioni canoniche, §7.1.
-Punto di ripresa tecnico RC13 (V1-09): contributo degli esiti e dei dati
-mancanti al punteggio delle raccomandazioni, da
-[INF-AGR-001 §11.6](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#116-migrazione-e-collaudo-integrato-delle-consociazioni-canoniche).
+Punto di ripresa operativo S049: verifica della pubblicazione del
+consolidamento documentale RC13, §7.1.
+Punto di ripresa tecnico RC13 (V1-09): valutare l’integrazione del
+Resolver RC12 nella RecommendationPipeline preservando esiti e
+provenienza, secondo INF-AGR-001 §11.3. Per il punteggio pubblicato
+vedere [INF-AGR-001 §11.7](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#117-punteggio-e-copertura-delle-raccomandazioni).
 
 Riferimenti delle ricognizioni precedenti:
 

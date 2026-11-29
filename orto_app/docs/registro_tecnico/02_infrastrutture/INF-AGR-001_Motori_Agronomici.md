@@ -260,7 +260,7 @@ Criteri di collaudo:
 4. Ripetere la stessa pubblicazione restituisce l’identificativo già
    pubblicato.
 
-La traduzione degli esiti in punteggi resta aperta.
+La traduzione degli esiti in punteggi è documentata nel §11.7.
 
 ### 11.6. Migrazione e collaudo integrato delle consociazioni canoniche
 
@@ -295,6 +295,28 @@ di prova sono stati rimossi. Verificati zero risorse temporanee residue
 e zero consociazioni pubblicate nel database di sviluppo.
 
 **VERIFICARE (NV).** Applicazione e collaudo sul remoto pendenti.
-Il collegamento Flutter è qualitativo. Restano da definire il contributo
-degli esiti e dei dati mancanti al punteggio, l’integrazione del Resolver
-nei motori e i criteri per l’accettazione operativa.
+
+### 11.7. Punteggio e copertura delle raccomandazioni
+
+**RIUTILIZZARE (E4 nel perimetro dei test Flutter mirati).** Regole
+approvate in S049 e pubblicate su `main` con il commit `9836250`.
+
+- La valutazione canonica usa la direzione dalla coltura candidata alle
+  colture attualmente presenti. Favorevole vale 100, Neutra 50 e Da
+  evitare 0. Gli esiti noti concorrono alla media. Un singolo esito Da
+  evitare azzera il criterio e la motivazione indica la coltura coinvolta.
+- Le relazioni senza evidenza sono escluse dalla media canonica. Il
+  percorso numerico preesistente è disponibile quando la valutazione
+  canonica è indeterminata e sono stati forniti dati numerici.
+- Il punteggio complessivo divide la somma ponderata per il peso dei
+  criteri valutabili. La copertura indica la somma di questi pesi e la
+  raccomandazione è indicata come parziale quando la copertura è
+  inferiore al 100%. A copertura zero il punteggio è assente.
+
+64/64 test Flutter mirati superati per motori, pipeline, pagine e
+riepilogo delle consociazioni. Pubblicazione verificata su GitHub e
+scheda RC13 riletta in Coordinamento al commit `9836250`.
+
+**VERIFICARE (NV).** Valutazione dell’integrazione del Resolver nei
+motori, applicazione e collaudo della migrazione sul remoto e
+accettazione operativa. Riconciliazione quantitativa aperta.
