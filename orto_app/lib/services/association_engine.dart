@@ -2,6 +2,7 @@ import '../data/models/association_result.dart';
 import '../data/models/crop.dart';
 import '../data/models/crop_association.dart';
 import '../data/models/planting.dart';
+import '../data/models/published_crop_association.dart';
 
 class AssociationEngine {
   const AssociationEngine._();
@@ -12,11 +13,55 @@ class AssociationEngine {
     required Iterable<CropAssociation> associations,
     required Map<String, Crop> cropsById,
   }) {
-    final existingCropIds = existingPlantings
-        .map((planting) => planting.cropId)
-        .where((cropId) => cropId != candidateCrop.id)
-        .toSet();
+    return _evaluate(
+      existingCropIds: {
+        for (final planting in existingPlantings)
+          if (planting.cropId != candidateCrop.id) planting.cropId,
+      },
+      associations: associations,
+      cropsById: cropsById,
+      incompatibleOverridesScore: false,
+    );
+  }
 
+  static AssociationResult evaluatePublished({
+    required String candidateCropId,
+    required Set<String> currentCropIds,
+    required List<PublishedCropAssociation> associations,
+    required Map<String, Crop> cropsById,
+  }) {
+    return _evaluate(
+      existingCropIds: {
+        for (final cropId in currentCropIds)
+          if (cropId != candidateCropId) cropId,
+      },
+      associations: [
+        for (final association in associations)
+          if (association.cropId == candidateCropId)
+            CropAssociation(
+              id: '${association.cropId}:${association.associatedCropId}',
+              cropId: association.cropId,
+              associatedCropId: association.associatedCropId,
+              relationship: association.relationship.name,
+              score: switch (association.relationship) {
+                PublishedAssociationRelationship.beneficial => 100,
+                PublishedAssociationRelationship.neutral => 0,
+                PublishedAssociationRelationship.incompatible => -100,
+              },
+              notes: association.rationale,
+            ),
+      ],
+      cropsById: cropsById,
+      incompatibleOverridesScore: true,
+    );
+  }
+
+  static AssociationResult _evaluate({
+    required Set<String> existingCropIds,
+    required Iterable<CropAssociation> associations,
+    required Map<String, Crop> cropsById,
+    required bool incompatibleOverridesScore,
+  }) {
     if (existingCropIds.isEmpty) {
       return const AssociationResult(
         rating: AssociationRating.unknown,
@@ -113,9 +158,9 @@ class AssociationEngine {
             .reduce((first, second) => first + second) /
         knownMatches.length;
 
-    final normalizedScore = ((averageRelationshipScore + 100) / 2)
-        .round()
-        .clamp(0, 100);
+    final normalizedScore = hasIncompatible && incompatibleOverridesScore
+        ? 0
+        : ((averageRelationshipScore + 100) / 2).round().clamp(0, 100);
 
     final rating = _calculateRating(
       score: normalizedScore,

@@ -1,3 +1,5 @@
+import '../../../data/models/association_result.dart';
+import '../../../data/models/rotation_result.dart';
 import '../models/candidate_agronomic_evaluation.dart';
 import '../models/planting_recommendation.dart';
 import '../scoring/decision_weights.dart';
@@ -19,15 +21,24 @@ class DecisionEngine {
     required List<CandidateAgronomicEvaluation> evaluations,
   }) {
     final recommendations = evaluations.map((evaluation) {
-      final score = _calculateFinalScore(
-        spaceScore: evaluation.spaceScore,
-        rotationScore: evaluation.rotationResult.score,
-        associationScore: evaluation.associationResult.score,
-      );
+      final rotationWeight =
+          evaluation.rotationResult.rating == RotationRating.unknown
+          ? 0.0
+          : weights.rotation;
+      final associationWeight =
+          evaluation.associationResult.rating == AssociationRating.unknown
+          ? 0.0
+          : weights.association;
+      final coverage = weights.space + rotationWeight + associationWeight;
+      final weightedScore =
+          (evaluation.spaceScore * weights.space) +
+          (evaluation.rotationResult.score * rotationWeight) +
+          (evaluation.associationResult.score * associationWeight);
 
       return PlantingRecommendation(
         candidate: evaluation.candidate,
-        score: score,
+        score: coverage == 0 ? null : weightedScore / coverage,
+        coverage: coverage,
         reasons: [
           'La coltura è compatibile con lo spazio disponibile.',
           ...evaluation.rotationResult.reasons,
@@ -36,18 +47,8 @@ class DecisionEngine {
       );
     }).toList();
 
-    recommendations.sort((a, b) => b.score.compareTo(a.score));
+    recommendations.sort((a, b) => (b.score ?? -1).compareTo(a.score ?? -1));
 
     return recommendations;
-  }
-
-  double _calculateFinalScore({
-    required int spaceScore,
-    required int rotationScore,
-    required int associationScore,
-  }) {
-    return (spaceScore * weights.space) +
-        (rotationScore * weights.rotation) +
-        (associationScore * weights.association);
   }
 }

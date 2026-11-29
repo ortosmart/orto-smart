@@ -1,17 +1,18 @@
 import 'crop.dart';
 
-enum SuggestionRating { excellent, good, acceptable, notRecommended }
+enum SuggestionRating { excellent, good, acceptable, notRecommended, unknown }
 
 class CropSuggestion {
   final Crop crop;
 
   /// Punteggio complessivo da 0 a 100.
-  final int score;
+  final int? score;
+  final double coverage;
 
   /// Valutazioni parziali usate dal motore.
   final int spaceScore;
-  final int rotationScore;
-  final int associationScore;
+  final int? rotationScore;
+  final int? associationScore;
 
   /// Posizione suggerita nell’aiuola.
   final int startPositionCm;
@@ -35,11 +36,22 @@ class CropSuggestion {
     required this.plantsCount,
     required this.rowsCount,
     required this.reasons,
+    this.coverage = 1,
   });
 
   int get endPositionCm => startPositionCm + lengthCm;
+  int get coveragePercent => (coverage * 100).round();
+  bool get isPartial => score != null && coverage < 1 - 0.000001;
+  String get scoreLabel => score == null ? 'Dati insufficienti' : '$score/100';
+  String get coverageLabel => isPartial
+      ? 'Parziale · Copertura $coveragePercent%'
+      : 'Copertura $coveragePercent%';
 
   SuggestionRating get rating {
+    final score = this.score;
+    if (score == null) {
+      return SuggestionRating.unknown;
+    }
     if (score >= 85) {
       return SuggestionRating.excellent;
     }
@@ -65,6 +77,8 @@ class CropSuggestion {
         return 'Accettabile';
       case SuggestionRating.notRecommended:
         return 'Non consigliata';
+      case SuggestionRating.unknown:
+        return 'Dati insufficienti';
     }
   }
 }

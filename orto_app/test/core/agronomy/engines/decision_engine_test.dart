@@ -31,16 +31,20 @@ CandidateAgronomicEvaluation _evaluation({
   required int associationScore,
   List<String> rotationReasons = const [],
   List<String> associationReasons = const [],
+  bool rotationUnknown = false,
+  AssociationRating associationRating = AssociationRating.acceptable,
 }) {
   return CandidateAgronomicEvaluation(
     candidate: _candidate(cropId: cropId, cropName: cropName),
     spaceScore: spaceScore,
-    rotationResult: RotationResult.fromScore(
-      score: rotationScore,
-      reasons: rotationReasons,
-    ),
+    rotationResult: rotationUnknown
+        ? RotationResult.unknown()
+        : RotationResult.fromScore(
+            score: rotationScore,
+            reasons: rotationReasons,
+          ),
     associationResult: AssociationResult(
-      rating: AssociationRating.acceptable,
+      rating: associationRating,
       score: associationScore,
       matches: const [],
       reasons: associationReasons,
@@ -50,6 +54,84 @@ CandidateAgronomicEvaluation _evaluation({
 
 void main() {
   group('DecisionEngine - evaluateAgronomic', () {
+    test('distingue una consociazione neutra da una sconosciuta', () {
+      final recommendations = DecisionEngine().evaluateAgronomic(
+        evaluations: [
+          _evaluation(
+            cropId: 'unknown',
+            cropName: 'Consociazione sconosciuta',
+            spaceScore: 80,
+            rotationScore: 60,
+            associationScore: 50,
+            associationRating: AssociationRating.unknown,
+          ),
+          _evaluation(
+            cropId: 'neutral',
+            cropName: 'Consociazione neutra',
+            spaceScore: 80,
+            rotationScore: 60,
+            associationScore: 50,
+          ),
+        ],
+      );
+
+      expect(recommendations.first.score, closeTo(71.42857, 0.00001));
+      expect(recommendations.first.coverage, closeTo(0.7, 0.00001));
+      expect(recommendations.last.score, 65);
+      expect(recommendations.last.coverage, 1);
+    });
+
+    test('esclude la rotazione sconosciuta dalla copertura', () {
+      final recommendation = DecisionEngine()
+          .evaluateAgronomic(
+            evaluations: [
+              _evaluation(
+                cropId: 'unknown-rotation',
+                cropName: 'Rotazione sconosciuta',
+                spaceScore: 80,
+                rotationScore: 50,
+                associationScore: 50,
+                rotationUnknown: true,
+              ),
+            ],
+          )
+          .single;
+
+      expect(recommendation.score, closeTo(67.14286, 0.00001));
+      expect(recommendation.coverage, closeTo(0.7, 0.00001));
+    });
+
+    test(
+      'omette il punteggio se nessun criterio con peso positivo è valutabile',
+      () {
+        final engine = DecisionEngine(
+          weights: const DecisionWeights(
+            space: 0,
+            rotation: 0.5,
+            association: 0.5,
+          ),
+        );
+        final recommendation = engine
+            .evaluateAgronomic(
+              evaluations: [
+                _evaluation(
+                  cropId: 'unknown',
+                  cropName: 'Dati insufficienti',
+                  spaceScore: 80,
+                  rotationScore: 50,
+                  associationScore: 50,
+                  rotationUnknown: true,
+                  associationRating: AssociationRating.unknown,
+                ),
+              ],
+            )
+            .single;
+
+        expect(recommendation.score, isNull);
+        expect(recommendation.coverage, 0);
+      },
+    );
+
     test('crea una raccomandazione per ogni valutazione agronomica', () {
       final engine = DecisionEngine();
 
@@ -120,7 +202,7 @@ void main() {
       expect(recommendations.last.candidate.crop.name, 'Pomodoro');
       expect(
         recommendations.first.score,
-        greaterThan(recommendations.last.score),
+        greaterThan(recommendations.last.score!),
       );
     });
 

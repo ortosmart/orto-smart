@@ -9,6 +9,7 @@ import '../data/models/bed.dart';
 import '../data/models/crop.dart';
 import '../data/models/crop_association.dart';
 import '../data/models/planting.dart';
+import '../data/models/published_crop_association.dart';
 import '../data/models/suggestion_result.dart';
 import '../data/repositories/bed_repository.dart';
 import '../data/repositories/crop_association_repository.dart';
@@ -53,6 +54,7 @@ class _BedPageState extends State<BedPage> {
   late BedRepository _bedRepository;
   late Bed _bed;
   late Future<_BedPageData> _bedPageDataFuture;
+  bool _loadingSuggestionAssociations = false;
 
   bool _isLoadingBed = true;
   bool _bedLoadFailed = false;
@@ -553,6 +555,28 @@ class _BedPageState extends State<BedPage> {
   });
 
   Future<void> _showCropSuggestions(_BedPageData data) async {
+    var publishedAssociations = const <PublishedCropAssociation>[];
+    if (data.plantings.isNotEmpty) {
+      if (_loadingSuggestionAssociations) {
+        return;
+      }
+      final bedData = _bedPageDataFuture;
+      setState(() => _loadingSuggestionAssociations = true);
+      try {
+        publishedAssociations = await _cropAssociationRepository
+            .getPublishedAssociations();
+      } on Object catch (error) {
+        debugPrint('Consociazioni non disponibili per i suggerimenti: $error');
+      } finally {
+        if (mounted) {
+          setState(() => _loadingSuggestionAssociations = false);
+        }
+      }
+      if (!mounted || bedData != _bedPageDataFuture) {
+        return;
+      }
+    }
+
     final bedAnalysis = BedAnalysisService.analyzeSpace(
       bedLengthCm: bed.lengthCm.toDouble(),
       requiredLengthCm: 0,
@@ -565,12 +589,13 @@ class _BedPageState extends State<BedPage> {
       cropsById: data.cropsById,
       rotationCropsById: data.rotationCropsById,
       associations: data.associations,
+      publishedAssociations: publishedAssociations,
       bedAnalysis: bedAnalysis,
     );
 
     final suggestions = [...result.suggestions]
       ..sort((a, b) {
-        final scoreComparison = b.score.compareTo(a.score);
+        final scoreComparison = (b.score ?? -1).compareTo(a.score ?? -1);
         if (scoreComparison != 0) {
           return scoreComparison;
         }
@@ -1012,7 +1037,9 @@ class _BedPageState extends State<BedPage> {
                     const SizedBox(height: 16),
 
                     OutlinedButton.icon(
-                      onPressed: () => _showCropSuggestions(data),
+                      onPressed: _loadingSuggestionAssociations
+                          ? null
+                          : () => _showCropSuggestions(data),
                       icon: const Icon(Icons.auto_awesome),
                       label: const Text('Suggerisci colture'),
                     ),
@@ -1094,14 +1121,17 @@ class _SuggestionCard extends StatelessWidget {
         subtitle: Text(
           '${suggestion.ratingLabel} · '
           '${suggestion.plantsCount} piante · '
-          '${suggestion.rowsCount} file',
+          '${suggestion.rowsCount} file\n'
+          '${suggestion.coverageLabel}',
         ),
-        trailing: Text(
-          '${suggestion.score}/100',
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-        ),
+        trailing: suggestion.score == null
+            ? null
+            : Text(
+                suggestion.scoreLabel,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1115,8 +1145,8 @@ class _SuggestionCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Spazio: ${suggestion.spaceScore}/100 · '
-            'Rotazione: ${suggestion.rotationScore}/100 · '
-            'Consociazione: ${suggestion.associationScore}/100',
+            'Rotazione: ${suggestion.rotationScore == null ? 'Dati insufficienti' : '${suggestion.rotationScore}/100'} · '
+            'Consociazione: ${suggestion.associationScore == null ? 'Dati insufficienti' : '${suggestion.associationScore}/100'}',
           ),
           const SizedBox(height: 12),
           ...suggestion.reasons.map(

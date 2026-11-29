@@ -3,6 +3,7 @@ import 'package:orto_app/data/models/association_result.dart';
 import 'package:orto_app/data/models/crop.dart';
 import 'package:orto_app/data/models/crop_association.dart';
 import 'package:orto_app/data/models/planting.dart';
+import 'package:orto_app/data/models/published_crop_association.dart';
 import 'package:orto_app/services/association_engine.dart';
 
 void main() {
@@ -50,6 +51,58 @@ void main() {
   }
 
   group('AssociationEngine', () {
+    test('media gli esiti pubblicati e ignora le direzioni senza dati', () {
+      final result = AssociationEngine.evaluatePublished(
+        candidateCropId: pomodoro.id,
+        currentCropIds: {basilico.id, lattuga.id, zucchina.id},
+        associations: const [
+          PublishedCropAssociation(
+            cropId: '1',
+            associatedCropId: '3',
+            relationship: PublishedAssociationRelationship.beneficial,
+            rationale: 'Riscontro favorevole.',
+          ),
+          PublishedCropAssociation(
+            cropId: '1',
+            associatedCropId: '2',
+            relationship: PublishedAssociationRelationship.neutral,
+            rationale: 'Riscontro neutro.',
+          ),
+        ],
+        cropsById: cropsById,
+      );
+
+      expect(result.score, 75);
+      expect(result.matches, hasLength(3));
+      expect(result.matches.last.relationship, 'unknown');
+    });
+
+    test('Da evitare prevale sull’esito favorevole e nomina la coltura', () {
+      final result = AssociationEngine.evaluatePublished(
+        candidateCropId: pomodoro.id,
+        currentCropIds: {basilico.id, lattuga.id},
+        associations: const [
+          PublishedCropAssociation(
+            cropId: '1',
+            associatedCropId: '3',
+            relationship: PublishedAssociationRelationship.beneficial,
+            rationale: 'Riscontro favorevole.',
+          ),
+          PublishedCropAssociation(
+            cropId: '1',
+            associatedCropId: '2',
+            relationship: PublishedAssociationRelationship.incompatible,
+            rationale: 'Riscontro da evitare.',
+          ),
+        ],
+        cropsById: cropsById,
+      );
+
+      expect(result.score, 0);
+      expect(result.rating, AssociationRating.incompatible);
+      expect(result.reasons, contains(contains('da evitare con Lattuga')));
+    });
+
     test('restituisce unknown quando non ci sono altre colture', () {
       final result = AssociationEngine.evaluate(
         candidateCrop: pomodoro,

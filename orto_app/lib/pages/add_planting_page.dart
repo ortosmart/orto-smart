@@ -1129,7 +1129,8 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
                     title: const Text('Suggerimento applicato'),
                     subtitle: Text(
                       '${_suggestion!.crop.name} · '
-                      '${_suggestion!.score}/100\n'
+                      '${_suggestion!.scoreLabel}\n'
+                      '${_suggestion!.coverageLabel}\n'
                       'Posizione ${_suggestion!.startPositionCm} cm · '
                       '${_suggestion!.plantsCount} piante',
                     ),

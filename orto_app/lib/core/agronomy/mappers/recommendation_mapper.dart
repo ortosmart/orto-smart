@@ -1,3 +1,5 @@
+import '../../../data/models/association_result.dart';
+import '../../../data/models/rotation_result.dart';
 import '../../../data/models/suggestion_result.dart';
 import '../models/candidate_agronomic_evaluation.dart';
 import '../models/planting_recommendation.dart';
@@ -18,10 +20,16 @@ class RecommendationMapper {
 
     return CropSuggestion(
       crop: candidate.crop,
-      score: recommendation.score.round(),
+      score: recommendation.score?.round(),
+      coverage: recommendation.coverage,
       spaceScore: evaluation.spaceScore,
-      rotationScore: evaluation.rotationResult.score,
-      associationScore: evaluation.associationResult.score,
+      rotationScore: evaluation.rotationResult.rating == RotationRating.unknown
+          ? null
+          : evaluation.rotationResult.score,
+      associationScore:
+          evaluation.associationResult.rating == AssociationRating.unknown
+          ? null
+          : evaluation.associationResult.score,
       startPositionCm: candidate.freeSpace.startCm,
       lengthCm: candidate.requiredLengthCm,
       plantsCount: candidate.maxPlants,

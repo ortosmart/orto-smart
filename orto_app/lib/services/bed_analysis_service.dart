@@ -4,6 +4,7 @@ import '../data/models/bed_analysis_result.dart';
 import '../data/models/crop.dart';
 import '../data/models/crop_association.dart';
 import '../data/models/planting.dart';
+import '../data/models/published_crop_association.dart';
 import '../data/models/suggestion_result.dart';
 import 'bed_analyzer.dart';
 import 'recommendation_pipeline.dart';
@@ -45,6 +46,7 @@ class BedAnalysisService {
     required List<CropAssociation> associations,
     required BedAnalysisResult bedAnalysis,
     Map<String, Crop>? rotationCropsById,
+    List<PublishedCropAssociation> publishedAssociations = const [],
   }) {
     return RecommendationPipeline.generate(
       availableCrops: availableCrops,
@@ -53,6 +55,7 @@ class BedAnalysisService {
       associations: associations,
       bedAnalysis: bedAnalysis,
       rotationCropsById: rotationCropsById,
+      publishedAssociations: publishedAssociations,
     );
   }
 }

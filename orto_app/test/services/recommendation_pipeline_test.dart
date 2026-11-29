@@ -4,6 +4,8 @@ import 'package:orto_app/data/models/bed_analysis_result.dart';
 import 'package:orto_app/data/models/crop.dart';
 import 'package:orto_app/data/models/crop_association.dart';
 import 'package:orto_app/data/models/planting.dart';
+import 'package:orto_app/data/models/published_crop_association.dart';
+import 'package:orto_app/data/models/suggestion_result.dart';
 import 'package:orto_app/services/free_space.dart';
 import 'package:orto_app/services/recommendation_pipeline.dart';
 import 'package:orto_app/core/agronomy/models/family_crop_need.dart';
@@ -74,7 +76,87 @@ void main() {
       final suggestion = result.suggestions.single;
       expect(suggestion.crop.id, candidate.id);
       expect(suggestion.rotationScore, 35);
-      expect(suggestion.associationScore, 50);
+      expect(suggestion.associationScore, isNull);
+      expect(suggestion.coveragePercent, 70);
+      expect(suggestion.isPartial, isTrue);
+    });
+
+    test('punteggia gli esiti per direzione e solo con colture presenti', () {
+      const first = Crop(
+        id: 'a',
+        name: 'Coltura A',
+        botanicalFamilyId: 'a-family',
+        plantSpacingCm: 40,
+      );
+      const second = Crop(
+        id: 'b',
+        name: 'Coltura B',
+        botanicalFamilyId: 'b-family',
+        plantSpacingCm: 40,
+      );
+      final start = DateTime(DateTime.now().year - 1, 1, 1);
+
+      CropSuggestion evaluate(Crop candidate, Crop present, {DateTime? end}) {
+        return RecommendationPipeline.generate(
+          availableCrops: [candidate],
+          existingPlantings: [
+            Planting(
+              id: 'planting',
+              profileId: 'profile',
+              gardenId: 'garden',
+              seasonId: 'season',
+              bedId: 'bed',
+              cropId: present.id,
+              cultivarId: null,
+              startMethod: 'direct_rows',
+              startDate: start,
+              endDate: end,
+              startPositionCm: 0,
+              lengthCm: 100,
+              plantSpacingCm: 40,
+              rowSpacingCm: null,
+              rowsCount: 1,
+              occupiedWidthCm: 40,
+              plantsCount: 2,
+              seedQuantityG: null,
+              status: end == null ? 'growing' : 'finished',
+              notes: null,
+              createdAt: start,
+              updatedAt: start,
+              rowVersion: 1,
+            ),
+          ],
+          cropsById: const {'a': first, 'b': second},
+          associations: const [],
+          publishedAssociations: const [
+            PublishedCropAssociation(
+              cropId: 'a',
+              associatedCropId: 'b',
+              relationship: PublishedAssociationRelationship.neutral,
+              rationale: 'Esito neutro pubblicato.',
+            ),
+            PublishedCropAssociation(
+              cropId: 'b',
+              associatedCropId: 'a',
+              relationship: PublishedAssociationRelationship.incompatible,
+              rationale: 'Esito da evitare pubblicato.',
+            ),
+          ],
+          bedAnalysis: const BedAnalysisResult(
+            freeSpaces: [FreeSpace(startCm: 0, endCm: 200)],
+            suggestedSpace: null,
+          ),
+        ).suggestions.single;
+      }
+
+      final neutral = evaluate(first, second);
+      expect(neutral.associationScore, 50);
+      expect(neutral.coveragePercent, 100);
+      expect(neutral.isPartial, isFalse);
+      final incompatible = evaluate(second, first);
+      expect(incompatible.associationScore, 0);
+      expect(incompatible.coveragePercent, 100);
+      expect(evaluate(first, second, end: start).associationScore, isNull);
     });
 
     test('analizza i candidati prodotti dalla nuova pipeline', () {
@@ -187,15 +269,7 @@ void main() {
             botanicalFamily: 'FamigliaA',
             rotationSeasons: 3,
           ),
-          Crop(
-            id: '2',
-            name: 'Coltura buona',
-            plantSpacingCm: 110,
-            botanicalFamilyId: 'family-FamigliaB',
-
-            botanicalFamily: 'FamigliaB',
-            rotationSeasons: 3,
-          ),
+          Crop(id: '2', name: 'Coltura buona', plantSpacingCm: 110),
         ];
 
         final result = RecommendationPipeline.generate(
@@ -213,10 +287,10 @@ void main() {
         expect(result.suggestions.length, 2);
 
         expect(result.suggestions[0].crop.id, '1');
-        expect(result.suggestions[0].score, 85);
+        expect(result.suggestions[0].score, 100);
 
         expect(result.suggestions[1].crop.id, '2');
-        expect(result.suggestions[1].score, 77);
+        expect(result.suggestions[1].score, 80);
       },
     );
   });

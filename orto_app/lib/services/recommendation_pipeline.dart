@@ -12,10 +12,12 @@ import '../core/agronomy/models/family_crop_need.dart';
 import 'association_engine.dart';
 import 'rotation_engine.dart';
 
+import '../data/models/association_result.dart';
 import '../data/models/bed_analysis_result.dart';
 import '../data/models/crop.dart';
 import '../data/models/crop_association.dart';
 import '../data/models/planting.dart';
+import '../data/models/published_crop_association.dart';
 import '../data/models/suggestion_result.dart';
 
 /// Coordina l'intero processo di generazione delle raccomandazioni.
@@ -34,6 +36,7 @@ class RecommendationPipeline {
     required BedAnalysisResult bedAnalysis,
     List<FamilyCropNeed> familyNeeds = const [],
     Map<String, Crop>? rotationCropsById,
+    List<PublishedCropAssociation> publishedAssociations = const [],
   }) {
     final freeSpaces = FreeSpaceAdapter.fromLegacyList(bedAnalysis.freeSpaces);
 
@@ -42,12 +45,22 @@ class RecommendationPipeline {
       crops: availableCrops,
     );
 
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final currentCropIds = {
+      for (final planting in existingPlantings)
+        if (!planting.startDate.isAfter(today) &&
+            (planting.endDate?.isAfter(today) ?? true))
+          planting.cropId,
+    };
     final evaluations = _buildEvaluations(
       candidates: candidates,
       existingPlantings: existingPlantings,
       cropsById: cropsById,
       rotationCropsById: rotationCropsById ?? cropsById,
       associations: associations,
+      currentCropIds: currentCropIds,
+      publishedAssociations: publishedAssociations,
     );
 
     final decisionEngine = DecisionEngine(weights: DecisionWeights.standard);
@@ -86,7 +99,7 @@ class RecommendationPipeline {
         return familyComparison;
       }
 
-      return b.score.compareTo(a.score);
+      return (b.score ?? -1).compareTo(a.score ?? -1);
     });
 
     final evaluationsByCandidate = {
@@ -122,6 +135,8 @@ class RecommendationPipeline {
     required Map<String, Crop> cropsById,
     required Map<String, Crop> rotationCropsById,
     required List<CropAssociation> associations,
+    required Set<String> currentCropIds,
+    required List<PublishedCropAssociation> publishedAssociations,
   }) {
     final evaluations = <CandidateAgronomicEvaluation>[];
 
@@ -132,16 +147,24 @@ class RecommendationPipeline {
         cropsById: rotationCropsById,
       );
 
-      final cropAssociations = associations
-          .where((association) => association.cropId == candidate.crop.id)
-          .toList();
-
-      final associationResult = AssociationEngine.evaluate(
-        candidateCrop: candidate.crop,
-        existingPlantings: existingPlantings,
-        associations: cropAssociations,
-        cropsById: cropsById,
+      final publishedResult = AssociationEngine.evaluatePublished(
+        candidateCropId: candidate.crop.id,
+        currentCropIds: currentCropIds,
+        associations: publishedAssociations,
+        cropsById: rotationCropsById,
       );
+      final associationResult =
+          publishedResult.rating == AssociationRating.unknown &&
+              associations.isNotEmpty
+          ? AssociationEngine.evaluate(
+              candidateCrop: candidate.crop,
+              existingPlantings: existingPlantings,
+              associations: associations.where(
+                (association) => association.cropId == candidate.crop.id,
+              ),
+              cropsById: cropsById,
+            )
+          : publishedResult;
 
       final spaceScore = SpaceScoreCalculator.calculate(
         requiredLengthCm: candidate.requiredLengthCm,
@@ -161,7 +184,10 @@ class RecommendationPipeline {
     return evaluations;
   }
 
-  static int _ratingBand(double score) {
+  static int _ratingBand(double? score) {
+    if (score == null) {
+      return -1;
+    }
     if (score >= 85) {
       return 3;
     }
