@@ -532,10 +532,11 @@ DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC
 
 Punto di ripresa operativo S049: verifica della pubblicazione del
 consolidamento documentale RC13, §7.1.
-Punto di ripresa tecnico RC13 (V1-09): valutare l’integrazione del
-Resolver RC12 nella RecommendationPipeline preservando esiti e
-provenienza, secondo INF-AGR-001 §11.3. Per il punteggio pubblicato
-vedere [INF-AGR-001 §11.7](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#117-punteggio-e-copertura-delle-raccomandazioni).
+Punto di ripresa tecnico RC13 (V1-09): progettare la registrazione
+dell’unità stagione annuale e di `MIN_ROTATION_SEASONS`, il vincolo
+di intero positivo e i test del contratto, prima dell’integrazione
+del Resolver RC12 nella RecommendationPipeline. Il contratto è
+approvato e documentato in [INF-AGR-001 §11.8](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#118-contratto-della-soglia-di-rotazione-con-il-resolver-rc12).
 
 Riferimenti delle ricognizioni precedenti:
 

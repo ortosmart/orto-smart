@@ -317,6 +317,33 @@ approvate in S049 e pubblicate su `main` con il commit `9836250`.
 riepilogo delle consociazioni. Pubblicazione verificata su GitHub e
 scheda RC13 riletta in Coordinamento al commit `9836250`.
 
-**VERIFICARE (NV).** Valutazione dell’integrazione del Resolver nei
-motori, applicazione e collaudo della migrazione sul remoto e
-accettazione operativa. Riconciliazione quantitativa aperta.
+**VERIFICARE (NV).** Applicazione e collaudo della migrazione sul
+remoto e accettazione operativa. Riconciliazione quantitativa aperta.
+Per l’integrazione del Resolver vedere il §11.8.
+
+### 11.8. Contratto della soglia di rotazione con il Resolver RC12
+
+**INTEGRARE.** Contratto approvato dal titolare in S049 il 29/11/2026.
+Nelle migrazioni e nel seed versionati non è stato individuato un
+parametro equivalente a `crops.rotation_seasons`. La verifica in sola
+lettura su Supabase locale di sviluppo, alla migrazione
+`20261129180000`, ha rilevato zero righe in `agronomic_parameters`
+e `measurement_units`. Il catalogo remoto resta NV.
+
+`MIN_ROTATION_SEASONS` rappresenta il numero minimo di stagioni
+annuali, contato come differenza tra anni di calendario. Il parametro
+è uno scalare numerico intero positivo, a livello Coltura, senza
+cultivar né contesti aggiuntivi. L’unità canonica è la stagione
+annuale. Il vincolo di intero positivo va verificato alla pubblicazione
+e alla lettura applicativa. Il motore riceve l’esito già risolto.
+
+| Esito del Resolver | Comportamento approvato |
+|---|---|
+| `RESOLVED` con valore valido | Usa la soglia approvata e conserva identificativo, revisione e provenienza dell’asserzione. |
+| `NO_APPROVED_VALUE` | Usa `rotationSeasons` della coltura o, se assente, il valore predefinito di tre stagioni. Indica quale valore è stato usato. |
+| `NOT_APPLICABLE` | Esclude la rotazione dal punteggio e dalla copertura. Mostra «Non applicabile» e conserva la provenienza. |
+| Conflitto, errore o valore invalido | Esclude la rotazione dal punteggio e dalla copertura, con una motivazione distinta per l’esito rilevato. |
+
+**SVILUPPARE.** Progettare la registrazione dell’unità e del
+parametro, il vincolo alla pubblicazione e i test del contratto prima
+di collegare il Resolver alla `RecommendationPipeline`.
