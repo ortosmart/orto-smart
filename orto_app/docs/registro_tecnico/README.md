@@ -159,9 +159,10 @@ RC01: riconciliazione tecnica approvata.
 RC02.01–RC02.10: conclusi (10/10).
 RC02.07: concluso, 10/10 sottoblocchi completati.
 RC02: ricognizione tecnica conclusa.
-DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è RC13 — Motori agronomici, dopo il consolidamento di RC12.
+DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è
+RC14 — Lifecycle pianificazioni (V1-10), dopo il consolidamento di RC13.
 
-RC03–RC12: concluse tecnicamente. RC13–RC18: da eseguire.
+RC03–RC13: concluse tecnicamente. RC14–RC18: da eseguire.
 
 ### 8.2. Consistenza del Registro
 
@@ -247,7 +248,7 @@ consultare STATO_CORRENTE.
 
 ### 8.5. Stato quantitativo
 
-- Riconciliazioni tecniche concluse: 12/18 (66,67%).
+- Riconciliazioni tecniche concluse: 13/18 (72,22%).
 - Riconciliazioni quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.

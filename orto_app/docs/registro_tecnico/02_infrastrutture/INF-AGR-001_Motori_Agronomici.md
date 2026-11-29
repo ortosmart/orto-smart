@@ -7,7 +7,7 @@
 - Sessione: S046
 - Provenienza: STEP 273-274
 - Baseline: 20649de7474765bd1c293b20bfcedab0a9493a14
-- Stato: implementazione parziale, ricognizione RC13 in corso
+- Stato: RC13 conclusa tecnicamente e approvata in S049 nel perimetro E4 del §11.10
 
 Le sezioni 1–5 conservano le osservazioni della ricognizione S046.
 Per le verifiche e le correzioni S049 si veda il §11.
@@ -404,5 +404,40 @@ della stessa famiglia avviata nella stagione precedente.
 
 Rimozione di ambiente, dati e file temporanei verificata. Il collaudo
 Web copre la lettura e il calcolo dei suggerimenti nella pagina Aiuola.
-Applicazione e collaudo remoto, accettazione operativa e
-riconciliazione quantitativa restano aperti.
+Il collaudo remoto e i limiti dell’accettazione sono documentati nel
+§11.10.
+
+### 11.10. Conclusione tecnica e collaudo remoto — S049
+
+Conclusione tecnica approvata dal titolare il 29/11/2026 sulla
+baseline pubblicata `06074c2`. **RIUTILIZZARE (E4 nel perimetro
+verificato).** Evidenze locali e applicative nei §§11.6–11.9.
+
+Sul progetto Supabase collegato, tutte le 51 versioni registrate
+coincidono con `main`. I due parametri e le relative unità sono
+attivi. I due vincoli numerici e l’indice univoco delle consociazioni
+sono validi. Viste e RPC delle consociazioni accessibili al ruolo
+`authenticated` e precluse ad `anon`. Vedere DB-MIG-001 §2.5.
+
+Nel collaudo SQL remoto con ruolo `authenticated` e identità
+sintetica sono state verificate la pubblicazione per entrambe le
+direzioni, la revisione corrente, lo storico e l’evidenza delle
+consociazioni. Il Resolver ha restituito la soglia di 3 stagioni e
+la non applicabilità. La pubblicazione della distanza ha convertito
+0,30 m in 30 cm. Le sostituzioni frazionarie sono state respinte
+e le revisioni precedenti conservate. Tutte le transazioni sono
+terminate con rollback. La rilettura separata ha rilevato zero
+utenti, autorità, taxa, colture, fonti e unità sintetici e zero
+asserzioni o revisioni per il perimetro provato.
+
+Flutter Web in sola lettura con account esistente e Data API remota
+ha caricato Aiuola 1 con 700 cm liberi e analizzato una coltura.
+L’app ha indicato la distanza sulla fila come non valutabile e ha
+mostrato l’assenza di suggerimenti con distanze approvate. Scheda
+di prova chiusa e build temporanea rimossa.
+
+**VERIFICARE (NV).** Suggerimenti popolati in Flutter Web sul remoto
+quando saranno disponibili distanze approvate. Il caso popolato è
+verificato in Supabase isolato al §11.9. Accettazione operativa,
+equivalenza funzionale generale e riconciliazione quantitativa
+restano aperte.

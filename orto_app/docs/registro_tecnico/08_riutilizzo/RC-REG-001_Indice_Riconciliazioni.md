@@ -50,7 +50,7 @@ integrazione, collaudo e operativita.
 | RC10 | Catalogo e identita canoniche | V1-08 | Conclusa tecnicamente (E4, S048), INF-CAT-001 §2.14 | Aperto |
 | RC11 | Registri, unità e parametri | V1-08 | Conclusa tecnicamente e approvata (E4, S049), INF-CAT-001 §6 | Aperto |
 | RC12 | Resolver e acquisizione conoscenza | V1-08 | Conclusa tecnicamente e approvata nel perimetro verificato (E4, S049), INF-CAT-001 §5 | Aperto |
-| RC13 | Motori agronomici | V1-09 | In corso. Consociazioni canoniche, rotazione e distanza sulla fila collaudate in locale. Suggerimenti Aiuola con Resolver verificati in Flutter Web su Supabase isolato e con 109 test Flutter mirati (S049, E4 nel perimetro collaudato), INF-AGR-001 §§11.6–11.9. Pubblicazione di quest’ultimo avanzamento pendente alla rilevazione. | Aperto |
+| RC13 | Motori agronomici | V1-09 | Conclusa tecnicamente e approvata in S049 (E4 nel perimetro verificato), INF-AGR-001 §§11.6–11.10. Accettazione operativa aperta. | Aperto |
 | RC14 | Lifecycle pianificazioni | V1-10 | Da eseguire | Aperto |
 | RC15 | Lifecycle coltivazioni | V1-11 | Da eseguire | Aperto |
 | RC16 | Flutter e navigazione | Trasversale | Da eseguire | Aperto |
@@ -324,8 +324,8 @@ rimangono le fonti tecniche autorevoli.
 
 ## 11. Stato complessivo
 
-- RC tecniche concluse: 12/18 (66,67%), da RC01 a RC12.
-- RC tecniche in corso: 1/18, RC13.
+- RC tecniche concluse: 13/18 (72,22%), da RC01 a RC13.
+- RC tecniche in corso: 0/18.
 - RC tecniche da eseguire: 5/18, da RC14 a RC18.
 - RC quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.

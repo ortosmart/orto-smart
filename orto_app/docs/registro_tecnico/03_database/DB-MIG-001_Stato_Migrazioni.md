@@ -126,7 +126,8 @@ revisione corrente è valido. Le viste di sviluppo contengono zero
 consociazioni pubblicate. Il collaudo della migrazione e di Flutter è
 documentato in [INF-AGR-001 §11.6](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#116-migrazione-e-collaudo-integrato-delle-consociazioni-canoniche).
 
-Applicazione e verifica della migrazione sul remoto pendenti.
+Alla rilevazione l’applicazione remota era pendente. Vedere §2.5
+per l’allineamento successivo.
 
 ### 2.3. Soglia minima di rotazione — RC13, S049
 
@@ -149,8 +150,8 @@ livello Coltura e senza contesti. Il vincolo
 risultano zero asserzioni per il parametro. Il collaudo del flusso
 RPC è documentato in INF-AGR-001 §11.8.
 
-Applicazione e collaudo sul remoto pendenti per le migrazioni
-`20261129180000` e `20261129190000`. Equivalenza funzionale generale NV.
+Alla rilevazione le migrazioni `20261129180000` e `20261129190000`
+erano pendenti sul remoto. Vedere §2.5 per l’allineamento successivo.
 
 ### 2.4. Distanza sulla fila — RC13, S049
 
@@ -170,8 +171,29 @@ ammette il livello Coltura e il contesto di produzione. Il vincolo
 `agronomic_assertions_in_row_plant_spacing_check` è validato.
 Risultano zero asserzioni per il parametro in sviluppo. Collaudi
 SQL e Flutter Web su ambiente isolato documentati in INF-AGR-001
-§11.9. Applicazione e collaudo remoto pendenti per le tre
-migrazioni RC13. Equivalenza funzionale generale NV.
+§11.9. Per l’applicazione e il collaudo remoto vedere §2.5.
+
+### 2.5. Allineamento e collaudo remoto — RC13, S049
+
+Il 29/11/2026, sulla baseline `06074c2`, il controllo in sola
+lettura e il dry run hanno identificato le sole tre versioni
+pendenti. Il backup logico pre-migrazione è conservato in
+`C:/Sviluppo/orto-smart-backups/S049-RC13-remoto-20261129`, con
+ruoli, schemi, dati e storico. Verificati leggibilità, struttura e
+storico di 48 versioni. L’esportazione dati esclude le due tabelle
+Storage degli upload multipart. Ripristino di questo backup NV.
+
+Con autorizzazione esplicita sono state applicate
+`20261129180000`, `20261129190000` e `20261129214500`. Il registro
+remoto contiene 51 versioni, identiche a quelle pubblicate su
+`main`. Confermati due parametri e unità attivi, due vincoli
+validati, indice univoco delle consociazioni valido, due viste e
+quattro RPC riservate all’accesso autenticato rispetto ad `anon`.
+
+Verificate tre prove SQL con rollback e assenza di dati di prova
+residui, oltre al comportamento Flutter Web in sola lettura
+nel catalogo remoto corrente. Per i risultati e i limiti vedere
+INF-AGR-001 §11.10. Equivalenza funzionale generale NV.
 
 ## 3. Backup precedente alle migrazioni S045
 
