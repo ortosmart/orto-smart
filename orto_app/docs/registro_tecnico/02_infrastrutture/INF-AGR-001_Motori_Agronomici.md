@@ -344,6 +344,24 @@ e alla lettura applicativa. Il motore riceve l’esito già risolto.
 | `NOT_APPLICABLE` | Esclude la rotazione dal punteggio e dalla copertura. Mostra «Non applicabile» e conserva la provenienza. |
 | Conflitto, errore o valore invalido | Esclude la rotazione dal punteggio e dalla copertura, con una motivazione distinta per l’esito rilevato. |
 
-**SVILUPPARE.** Progettare la registrazione dell’unità e del
-parametro, il vincolo alla pubblicazione e i test del contratto prima
-di collegare il Resolver alla `RecommendationPipeline`.
+**RIUTILIZZARE (E4 nel perimetro SQL collaudato).** La migrazione
+`20261129190000` registra il parametro e l’unità `ANNUAL_SEASON`.
+Il vincolo sulle asserzioni con valore verifica che il valore canonico
+sia finito, intero e positivo.
+
+Lo [script SQL di collaudo](../../../supabase/tests/s049_min_rotation_seasons.sql)
+ha verificato metadati e vincolo su Supabase locale isolato. Con ruolo
+`authenticated` e identità sintetica di Catalog Authority, il flusso
+editoriale ha pubblicato 3 stagioni e il Resolver ha restituito unità,
+identificativo e revisione 1. Il tentativo di sostituzione con 2,5
+stagioni ha restituito `invalid_input`. La rilettura ha confermato
+la stessa asserzione e la stessa revisione. Per una seconda coltura,
+il Resolver ha restituito `NOT_APPLICABLE`, con identificativo e
+revisione e senza valore numerico. Dopo il rollback sono stati rilevati
+zero utenti, fonti e asserzioni di prova. Il progetto isolato è stato
+rimosso.
+
+**SVILUPPARE.** Collegare il Resolver RC12 alla
+`RecommendationPipeline` e verificare gli esiti del contratto nei
+motori e nelle pagine. Per l’applicazione della migrazione vedere
+[DB-MIG-001 §2.3](../03_database/DB-MIG-001_Stato_Migrazioni.md#23-soglia-minima-di-rotazione--rc13-s049).

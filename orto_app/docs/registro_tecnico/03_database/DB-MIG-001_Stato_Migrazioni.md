@@ -128,6 +128,30 @@ documentato in [INF-AGR-001 §11.6](../02_infrastrutture/INF-AGR-001_Motori_Agro
 
 Applicazione e verifica della migrazione sul remoto pendenti.
 
+### 2.3. Soglia minima di rotazione — RC13, S049
+
+Il 29/11/2026, su baseline Git `d6f1226`, il confronto tra file
+locali e registro del database di sviluppo ha confermato 49 versioni
+allineate e la sola migrazione
+[`20261129190000`](../../../supabase/migrations/20261129190000_add_min_rotation_seasons.sql)
+pendente. Applicazione su Supabase locale di sviluppo autorizzata
+ed eseguita con `supabase migration up --local`.
+
+| Ambiente | Versioni registrate | Ultima versione | Fonte |
+|---|---:|---|---|
+| Locale di sviluppo | 50 | `20261129190000` | Registro PostgreSQL riletto dopo l’applicazione in S049. |
+| Remoto collegato | 48 | `20261125151100` | Ultimo riscontro verificato, §2.1 (S048). |
+
+In sviluppo sono attivi `MIN_ROTATION_SEASONS` e la sua unità
+canonica `ANNUAL_SEASON`. Il parametro è numerico scalare, a
+livello Coltura e senza contesti. Il vincolo
+`agronomic_assertions_min_rotation_seasons_check` è validato e
+risultano zero asserzioni per il parametro. Il collaudo del flusso
+RPC è documentato in INF-AGR-001 §11.8.
+
+Applicazione e collaudo sul remoto pendenti per le migrazioni
+`20261129180000` e `20261129190000`. Equivalenza funzionale generale NV.
+
 ## 3. Backup precedente alle migrazioni S045
 
 File:
