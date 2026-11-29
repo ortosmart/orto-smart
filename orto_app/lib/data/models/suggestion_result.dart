@@ -1,3 +1,4 @@
+import 'agronomic_knowledge_result.dart';
 import 'crop.dart';
 
 enum SuggestionRating { excellent, good, acceptable, notRecommended, unknown }
@@ -13,6 +14,9 @@ class CropSuggestion {
   final int spaceScore;
   final int? rotationScore;
   final int? associationScore;
+  final AgronomicKnowledgeMetadata? rotationProvenance;
+  final int? plantSpacingCm;
+  final AgronomicKnowledgeMetadata? spacingProvenance;
 
   /// Posizione suggerita nell’aiuola.
   final int startPositionCm;
@@ -37,6 +41,9 @@ class CropSuggestion {
     required this.rowsCount,
     required this.reasons,
     this.coverage = 1,
+    this.rotationProvenance,
+    this.plantSpacingCm,
+    this.spacingProvenance,
   });
 
   int get endPositionCm => startPositionCm + lengthCm;
@@ -86,10 +93,14 @@ class CropSuggestion {
 class SuggestionResult {
   final List<CropSuggestion> suggestions;
   final int analyzedCropsCount;
+  final int spacingUnavailableCount;
+  final int insufficientSpaceCount;
 
   const SuggestionResult({
     required this.suggestions,
     required this.analyzedCropsCount,
+    this.spacingUnavailableCount = 0,
+    this.insufficientSpaceCount = 0,
   });
 
   bool get hasSuggestions => suggestions.isNotEmpty;

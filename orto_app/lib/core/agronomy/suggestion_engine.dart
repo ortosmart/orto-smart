@@ -19,12 +19,15 @@ class SuggestionEngine {
   static List<SuggestionCandidate> generateCandidates({
     required List<FreeSpace> freeSpaces,
     required List<Crop> crops,
+    Map<String, int>? spacingByCropId,
   }) {
     final candidates = <SuggestionCandidate>[];
 
     for (final space in freeSpaces) {
       for (final crop in crops) {
-        final spacing = crop.plantSpacingCm;
+        final spacing = spacingByCropId == null
+            ? crop.plantSpacingCm
+            : spacingByCropId[crop.id];
 
         // La coltura non ha una distanza definita.
         if (spacing == null || spacing <= 0) {

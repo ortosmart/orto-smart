@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:orto_app/data/models/agronomic_knowledge_result.dart';
 import 'package:orto_app/data/models/bed_analysis_result.dart';
 import 'package:orto_app/data/models/crop.dart';
 import 'package:orto_app/data/models/crop_association.dart';
@@ -26,7 +27,12 @@ void main() {
         isActive: false,
       );
       final date = DateTime(DateTime.now().year - 1, 1, 1);
-      final result = RecommendationPipeline.generate(
+      CropSuggestion evaluate([
+        AgronomicKnowledgeResult? knowledge,
+        AgronomicKnowledgeResult? spacing,
+      ]) => RecommendationPipeline.generate(
+        rotationKnowledge: {if (knowledge != null) candidate.id: knowledge},
+        spacingKnowledge: spacing == null ? null : {candidate.id: spacing},
         availableCrops: const [candidate],
         existingPlantings: [
           Planting(
@@ -71,14 +77,100 @@ void main() {
           freeSpaces: [FreeSpace(startCm: 0, endCm: 200)],
           suggestedSpace: null,
         ),
-      );
+      ).suggestions.single;
 
-      final suggestion = result.suggestions.single;
+      final suggestion = evaluate();
       expect(suggestion.crop.id, candidate.id);
       expect(suggestion.rotationScore, 35);
       expect(suggestion.associationScore, isNull);
       expect(suggestion.coveragePercent, 70);
       expect(suggestion.isPartial, isTrue);
+
+      AgronomicKnowledgeMetadata metadata(
+        String kind, {
+        String parameterCode = 'MIN_ROTATION_SEASONS',
+      }) => AgronomicKnowledgeMetadata.fromMap({
+        'assertion_id': '04900000-0000-4000-8000-000000000001',
+        'revision_no': 2,
+        'parameter_code': parameterCode,
+        'kind': kind,
+        'value_schema': 'NUMERIC_SCALAR',
+        'parameter_id': '04900000-0000-4000-8000-000000000002',
+        'crop_id': '04900000-0000-4000-8000-000000000003',
+        'cultivar_id': null,
+        'production_context_id': null,
+        'protection_context_id': null,
+        'training_context_id': null,
+        'harvest_purpose_id': null,
+      });
+      final unit = AgronomicUnit.fromMap({
+        'id': '04900000-0000-4000-8000-000000000004',
+        'code': 'ANNUAL_SEASON',
+        'name': 'Stagione annuale',
+        'symbol': 'stag.',
+        'quantity_kind': 'ANNUAL_SEASON_COUNT',
+      });
+      final published = metadata('VALUE');
+      final resolved = evaluate(
+        AgronomicResolved(published, AgronomicNumericScalar(1, unit)),
+      );
+      expect(resolved.rotationScore, greaterThan(35));
+      expect(resolved.rotationProvenance, same(published));
+      expect(resolved.coveragePercent, 70);
+      final spacingMetadata = metadata(
+        'VALUE',
+        parameterCode: 'IN_ROW_PLANT_SPACING',
+      );
+      final centimetre = AgronomicUnit.fromMap({
+        'id': '04900000-0000-4000-8000-000000000005',
+        'code': 'CM',
+        'name': 'Centimetro',
+        'symbol': 'cm',
+        'quantity_kind': 'LENGTH',
+      });
+      final withPublishedSpacing = evaluate(
+        AgronomicResolved(published, AgronomicNumericScalar(1, unit)),
+        AgronomicResolved(
+          spacingMetadata,
+          AgronomicNumericScalar(30, centimetre),
+        ),
+      );
+      expect(withPublishedSpacing.plantsCount, 6);
+      expect(withPublishedSpacing.lengthCm, 180);
+      expect(withPublishedSpacing.plantSpacingCm, 30);
+      expect(withPublishedSpacing.spacingProvenance, same(spacingMetadata));
+      expect(withPublishedSpacing.rotationScore, resolved.rotationScore);
+      expect(withPublishedSpacing.coveragePercent, 70);
+
+      final fallback = evaluate(AgronomicNoApprovedValue(const {}));
+      expect(fallback.rotationScore, suggestion.rotationScore);
+      expect(fallback.reasons, contains(contains('soglia predefinita di 3')));
+
+      final notApplicable = metadata('NOT_APPLICABLE');
+      for (final (knowledge, reason, provenance) in [
+        (
+          AgronomicNotApplicable(notApplicable),
+          'Non applicabile',
+          notApplicable,
+        ),
+        (
+          AgronomicResolutionConflict('conflict', published),
+          'conflitto',
+          published,
+        ),
+        (const AgronomicResolverFailure('lookup_failed', null), 'errore', null),
+        (
+          AgronomicResolved(published, AgronomicNumericScalar(2.5, unit)),
+          'non valida',
+          published,
+        ),
+      ]) {
+        final excluded = evaluate(knowledge);
+        expect(excluded.rotationScore, isNull);
+        expect(excluded.coveragePercent, 40);
+        expect(excluded.reasons, contains(contains(reason)));
+        expect(excluded.rotationProvenance, same(provenance));
+      }
     });
 
     test('punteggia gli esiti per direzione e solo con colture presenti', () {

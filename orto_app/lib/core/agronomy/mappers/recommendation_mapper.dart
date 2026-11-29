@@ -1,3 +1,4 @@
+import '../../../data/models/agronomic_knowledge_result.dart';
 import '../../../data/models/association_result.dart';
 import '../../../data/models/rotation_result.dart';
 import '../../../data/models/suggestion_result.dart';
@@ -15,6 +16,8 @@ class RecommendationMapper {
   static CropSuggestion toCropSuggestion({
     required CandidateAgronomicEvaluation evaluation,
     required PlantingRecommendation recommendation,
+    int? plantSpacingCm,
+    AgronomicKnowledgeMetadata? spacingProvenance,
   }) {
     final candidate = evaluation.candidate;
 
@@ -26,6 +29,9 @@ class RecommendationMapper {
       rotationScore: evaluation.rotationResult.rating == RotationRating.unknown
           ? null
           : evaluation.rotationResult.score,
+      rotationProvenance: evaluation.rotationResult.provenance,
+      plantSpacingCm: plantSpacingCm,
+      spacingProvenance: spacingProvenance,
       associationScore:
           evaluation.associationResult.rating == AssociationRating.unknown
           ? null

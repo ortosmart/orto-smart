@@ -152,6 +152,27 @@ RPC è documentato in INF-AGR-001 §11.8.
 Applicazione e collaudo sul remoto pendenti per le migrazioni
 `20261129180000` e `20261129190000`. Equivalenza funzionale generale NV.
 
+### 2.4. Distanza sulla fila — RC13, S049
+
+La migrazione
+[`20261129214500`](../../../supabase/migrations/20261129214500_add_in_row_plant_spacing.sql)
+è stata applicata il 29/11/2026 a Supabase locale di sviluppo con
+autorizzazione distinta. Il confronto preliminare ha confermato
+50 versioni allineate e questa sola versione pendente.
+
+| Ambiente | Versioni registrate | Ultima versione | Fonte |
+|---|---:|---|---|
+| Locale di sviluppo | 51 | `20261129214500` | Registro PostgreSQL riletto dopo l’applicazione in S049. |
+| Remoto collegato | 48 | `20261125151100` | Ultimo riscontro verificato, §2.1 (S048). |
+
+`IN_ROW_PLANT_SPACING` e `CM` risultano attivi. Il parametro
+ammette il livello Coltura e il contesto di produzione. Il vincolo
+`agronomic_assertions_in_row_plant_spacing_check` è validato.
+Risultano zero asserzioni per il parametro in sviluppo. Collaudi
+SQL e Flutter Web su ambiente isolato documentati in INF-AGR-001
+§11.9. Applicazione e collaudo remoto pendenti per le tre
+migrazioni RC13. Equivalenza funzionale generale NV.
+
 ## 3. Backup precedente alle migrazioni S045
 
 File:

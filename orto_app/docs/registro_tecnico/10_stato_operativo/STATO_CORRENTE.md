@@ -496,9 +496,10 @@ La rilevazione precedente descrive lo stato prima di quel commit.
 | Riferimento e stato | Documenti, Git e Coordinamento | Prossima azione e responsabile | Condizione e criterio di verifica |
 |---|---|---|---|
 | S049 · RC13. Modello canonico e lettura qualitativa verificati (E4). | INF-AGR-001 §11.6 e DB-MIG-001 §2.2 documentano migrazione e collaudi. Commit `c54d2a8` pubblicato su GitHub e voce RC13 riletta in Coordinamento. | Pubblicazione e sincronizzazione verificate. | Evidenze dello sviluppo successivo nel §11.7 di INF-AGR-001. |
-| S049 · RC13. Migrazioni applicate nel database di sviluppo locale. | 50 versioni registrate in locale fino alla `20261129190000` (DB-MIG-001 §2.3). Ultimo riscontro remoto 48 versioni fino alla `20261125151100`. | Titolare e Codex. Valutare l’applicazione al remoto. | Con autorizzazione specifica per il remoto, verificare versioni registrate e comportamento nell’ambiente interessato. |
+| S049 · RC13. Migrazioni applicate nel database di sviluppo locale. | 51 versioni registrate in locale fino alla `20261129214500` (DB-MIG-001 §2.4). Ultimo riscontro remoto 48 versioni fino alla `20261125151100`. | Titolare e Codex. Valutare l’applicazione al remoto. | Con autorizzazione specifica per il remoto, verificare versioni registrate e comportamento nell’ambiente interessato. |
 | S049 · RC13. Punteggio e copertura verificati con test Flutter mirati (64/64). | Commit applicativo `9836250` verificato su GitHub e riletto in Coordinamento. Pubblicazione di INF-AGR-001 §11.7, STATO_CORRENTE e RC-REG-001 verificata con `815af6c`. | Pubblicazione applicativa, sincronizzazione e pubblicazione documentale verificate. | Accettazione operativa e riconciliazione quantitativa restano aperte. |
-| S049 · RC13 · 29/11/2026. Soglia minima di rotazione collaudata via RPC in Supabase locale isolato (E4). | INF-AGR-001 §11.8, DB-MIG-001 §2.3 e STATO_CORRENTE aggiornati localmente. Migrazione e script SQL non tracciati alla rilevazione; staging vuoto, commit, push e sincronizzazione di questo avanzamento pendenti. | Codex e titolare. Consolidare le evidenze dopo le autorizzazioni per il versionamento e la sincronizzazione. | Verificare su GitHub i due file SQL e le tre schede. Rileggere la voce RC13 in Coordinamento dopo l’aggiornamento autorizzato. |
+| S049 · RC13 · 29/11/2026. Soglia minima di rotazione collaudata via RPC in Supabase locale isolato (E4). | INF-AGR-001 §11.8, DB-MIG-001 §2.3, migrazione e script pubblicati con `c68efb6`. Riferimento GitHub e voce RC13 in Coordinamento verificati allo stesso commit. | Pubblicazione e sincronizzazione verificate. | Evidenze dell’integrazione applicativa nel §11.9 di INF-AGR-001. |
+| S049 · RC13 · 29/11/2026. Resolver per rotazione e distanza sulla fila integrato nei suggerimenti dell’Aiuola e collaudato in locale (E4 nel perimetro verificato). | INF-AGR-001 §11.9, DB-MIG-001 §2.4, RC-REG-001 e STATO_CORRENTE aggiornati su baseline `c68efb6`. Working tree con Flutter, migrazione e script SQL di prova; staging vuoto. Commit, push e sincronizzazione pendenti. | Codex e titolare. Consolidare il perimetro dopo le autorizzazioni per il versionamento e la sincronizzazione. | Verificare i file su GitHub e rileggere l’aggiornamento RC13 in Coordinamento. Valutare le verifiche operative residue e quelle remote. |
 
 Le altre pendenze S048 e S049 elencate nel §7.1 restano aperte.
 Riconciliazioni tecniche 12/18 (66,67%), quantitative 0/18 e STEP 275
@@ -531,12 +532,11 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa operativo S049: verifica della pubblicazione del
-consolidamento documentale RC13, §7.1.
-Punto di ripresa tecnico RC13 (V1-09): integrare il Resolver RC12
-nella `RecommendationPipeline` per `MIN_ROTATION_SEASONS` e
-collaudare gli esiti del contratto approvato in
-[INF-AGR-001 §11.8](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#118-contratto-della-soglia-di-rotazione-con-il-resolver-rc12).
+Punto di ripresa operativo S049: consolidare e verificare la
+pubblicazione di Flutter, SQL e schede dell’avanzamento RC13, §7.1.
+Punto di ripresa tecnico RC13 (V1-09): valutare le verifiche
+integrate residue dopo il collaudo locale dei suggerimenti descritto
+in [INF-AGR-001 §11.9](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#119-distanza-sulla-fila-e-collaudo-integrato-dei-suggerimenti).
 
 Riferimenti delle ricognizioni precedenti:
 

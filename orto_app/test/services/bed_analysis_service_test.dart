@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:orto_app/core/agronomy/data/companion_rules.dart';
+import 'package:orto_app/data/models/agronomic_knowledge_result.dart';
+import 'package:orto_app/data/models/crop.dart';
 import 'package:orto_app/data/models/planting.dart';
+import 'package:orto_app/data/repositories/agronomic_parameter_repository.dart';
 import 'package:orto_app/services/bed_analysis_service.dart';
 
 Planting _planting(String cropId) {
@@ -33,6 +36,29 @@ Planting _planting(String cropId) {
 }
 
 void main() {
+  test(
+    'mantiene la rotazione esistente se il parametro non è registrato',
+    () async {
+      final result = await BedAnalysisService.loadRotationKnowledge(
+        const [Crop(id: 'crop', name: 'Coltura')],
+        parameterRepository: AgronomicParameterRepository.withLoader(
+          ({bool activeOnly = true}) async => [],
+        ),
+      );
+      expect(result, isEmpty);
+    },
+  );
+
+  test('distingue un errore del catalogo da un parametro assente', () async {
+    final result = await BedAnalysisService.loadRotationKnowledge(
+      const [Crop(id: 'crop', name: 'Coltura')],
+      parameterRepository: AgronomicParameterRepository.withLoader(
+        ({bool activeOnly = true}) async => throw const FormatException(),
+      ),
+    );
+    expect(result['crop'], isA<AgronomicResolverFailure>());
+  });
+
   group('BedAnalysisService - analyzeCompanions', () {
     test('returns no pairs for empty bed', () {
       final analysis = BedAnalysisService.analyzeCompanions(plantings: []);

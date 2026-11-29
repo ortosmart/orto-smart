@@ -1,3 +1,4 @@
+import '../data/models/agronomic_knowledge_result.dart';
 import '../data/models/crop.dart';
 import '../data/models/planting.dart';
 import '../data/models/rotation_result.dart';
@@ -20,6 +21,74 @@ class RotationEngine {
 
   static const int _defaultRotationSeasons = 3;
 
+  static RotationResult evaluateWithKnowledge({
+    required Crop candidateCrop,
+    required List<Planting> history,
+    required Map<String, Crop> cropsById,
+    required AgronomicKnowledgeResult? knowledge,
+  }) {
+    int? threshold;
+    AgronomicKnowledgeMetadata? provenance;
+    String? thresholdReason;
+    switch (knowledge) {
+      case AgronomicResolved(:final metadata, :final value):
+        if (metadata.parameterCode != 'MIN_ROTATION_SEASONS' ||
+            value is! AgronomicNumericScalar ||
+            value.unit.code != 'ANNUAL_SEASON' ||
+            value.unit.quantityKind != 'ANNUAL_SEASON_COUNT' ||
+            !value.numericValue.isFinite ||
+            value.numericValue <= 0 ||
+            value.numericValue > 9007199254740991 ||
+            value.numericValue != value.numericValue.truncate()) {
+          return RotationResult.unknown(
+            reason: 'Rotazione: soglia pubblicata non valida.',
+            provenance: metadata,
+          );
+        }
+        threshold = value.numericValue.toInt();
+        provenance = metadata;
+        thresholdReason =
+            'Rotazione: soglia pubblicata di $threshold stagioni.';
+      case AgronomicNotApplicable(:final metadata):
+        return RotationResult.unknown(
+          reason: 'Rotazione: Non applicabile.',
+          provenance: metadata,
+        );
+      case AgronomicResolutionConflict(:final metadata):
+        return RotationResult.unknown(
+          reason: 'Rotazione: conflitto nella conoscenza pubblicata.',
+          provenance: metadata,
+        );
+      case AgronomicResolverFailure():
+        return RotationResult.unknown(
+          reason: 'Rotazione: errore nella consultazione del Resolver.',
+        );
+      case AgronomicNoApprovedValue():
+        final cropThreshold = candidateCrop.rotationSeasons;
+        thresholdReason = cropThreshold == null
+            ? 'Rotazione: soglia predefinita di $_defaultRotationSeasons stagioni.'
+            : 'Rotazione: soglia della coltura di $cropThreshold stagioni.';
+      case null:
+        break;
+    }
+
+    final result = evaluate(
+      candidateCrop: candidateCrop,
+      history: history,
+      cropsById: cropsById,
+      rotationThreshold: threshold,
+    );
+    if (thresholdReason == null) return result;
+    return RotationResult(
+      score: result.score,
+      rating: result.rating,
+      reasons: List.unmodifiable([thresholdReason, ...result.reasons]),
+      seasonsSinceSameFamily: result.seasonsSinceSameFamily,
+      requiredRotationSeasons: result.requiredRotationSeasons,
+      provenance: provenance,
+    );
+  }
+
   /// Valuta l'idoneità di [candidateCrop] rispetto alla cronologia dell'aiuola.
   ///
   /// [history] contiene le piantagioni presenti e passate dell'aiuola.
@@ -33,6 +102,7 @@ class RotationEngine {
     required List<Planting> history,
     required Map<String, Crop> cropsById,
     DateTime? referenceDate,
+    int? rotationThreshold,
   }) {
     final candidateFamilyId = _normalize(candidateCrop.botanicalFamilyId);
 
@@ -44,7 +114,9 @@ class RotationEngine {
     }
 
     final requiredSeasons =
-        candidateCrop.rotationSeasons ?? _defaultRotationSeasons;
+        rotationThreshold ??
+        candidateCrop.rotationSeasons ??
+        _defaultRotationSeasons;
 
     if (requiredSeasons <= 0) {
       return RotationResult.unknown(

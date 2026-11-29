@@ -12,6 +12,7 @@ import '../core/agronomy/models/family_crop_need.dart';
 import 'association_engine.dart';
 import 'rotation_engine.dart';
 
+import '../data/models/agronomic_knowledge_result.dart';
 import '../data/models/association_result.dart';
 import '../data/models/bed_analysis_result.dart';
 import '../data/models/crop.dart';
@@ -37,12 +38,36 @@ class RecommendationPipeline {
     List<FamilyCropNeed> familyNeeds = const [],
     Map<String, Crop>? rotationCropsById,
     List<PublishedCropAssociation> publishedAssociations = const [],
+    Map<String, AgronomicKnowledgeResult> rotationKnowledge = const {},
+    Map<String, AgronomicKnowledgeResult>? spacingKnowledge,
   }) {
     final freeSpaces = FreeSpaceAdapter.fromLegacyList(bedAnalysis.freeSpaces);
 
+    final publishedSpacing = <String, int>{};
+    final spacingProvenance = <String, AgronomicKnowledgeMetadata>{};
+    if (spacingKnowledge != null) {
+      for (final crop in availableCrops) {
+        final knowledge = spacingKnowledge[crop.id];
+        if (knowledge is AgronomicResolved &&
+            knowledge.metadata.parameterCode == 'IN_ROW_PLANT_SPACING') {
+          final value = knowledge.value;
+          if (value is AgronomicNumericScalar &&
+              value.unit.code == 'CM' &&
+              value.unit.quantityKind == 'LENGTH' &&
+              value.numericValue.isFinite &&
+              value.numericValue > 0 &&
+              value.numericValue <= 9007199254740991 &&
+              value.numericValue == value.numericValue.truncate()) {
+            publishedSpacing[crop.id] = value.numericValue.toInt();
+            spacingProvenance[crop.id] = knowledge.metadata;
+          }
+        }
+      }
+    }
     final candidates = core.SuggestionEngine.generateCandidates(
       freeSpaces: freeSpaces,
       crops: availableCrops,
+      spacingByCropId: spacingKnowledge == null ? null : publishedSpacing,
     );
 
     final now = DateTime.now();
@@ -61,6 +86,7 @@ class RecommendationPipeline {
       associations: associations,
       currentCropIds: currentCropIds,
       publishedAssociations: publishedAssociations,
+      rotationKnowledge: rotationKnowledge,
     );
 
     final decisionEngine = DecisionEngine(weights: DecisionWeights.standard);
@@ -119,13 +145,25 @@ class RecommendationPipeline {
           return RecommendationMapper.toCropSuggestion(
             evaluation: evaluation,
             recommendation: recommendation,
+            plantSpacingCm: publishedSpacing[recommendation.candidate.crop.id],
+            spacingProvenance:
+                spacingProvenance[recommendation.candidate.crop.id],
           );
         })
         .toList(growable: false);
 
+    final cropsWithCandidates = candidates
+        .map((candidate) => candidate.crop.id)
+        .toSet();
     return SuggestionResult(
       suggestions: suggestions,
       analyzedCropsCount: availableCrops.length,
+      spacingUnavailableCount: spacingKnowledge == null
+          ? 0
+          : availableCrops.length - publishedSpacing.length,
+      insufficientSpaceCount: publishedSpacing.keys
+          .where((cropId) => !cropsWithCandidates.contains(cropId))
+          .length,
     );
   }
 
@@ -137,14 +175,16 @@ class RecommendationPipeline {
     required List<CropAssociation> associations,
     required Set<String> currentCropIds,
     required List<PublishedCropAssociation> publishedAssociations,
+    required Map<String, AgronomicKnowledgeResult> rotationKnowledge,
   }) {
     final evaluations = <CandidateAgronomicEvaluation>[];
 
     for (final candidate in candidates) {
-      final rotationResult = RotationEngine.evaluate(
+      final rotationResult = RotationEngine.evaluateWithKnowledge(
         candidateCrop: candidate.crop,
         history: existingPlantings,
         cropsById: rotationCropsById,
+        knowledge: rotationKnowledge[candidate.crop.id],
       );
 
       final publishedResult = AssociationEngine.evaluatePublished(

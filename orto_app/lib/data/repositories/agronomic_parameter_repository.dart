@@ -16,6 +16,7 @@ typedef AgronomicParameterRpcInvoker =
 class AgronomicParameterRepository {
   final AgronomicParameterListLoader _loadParameters;
   final AgronomicParameterRpcInvoker _invokeRpc;
+  final Future<Map<String, dynamic>?> Function(String code)? _loadByCode;
 
   factory AgronomicParameterRepository({SupabaseClient? supabase}) {
     final client = supabase ?? Supabase.instance.client;
@@ -37,13 +38,19 @@ class AgronomicParameterRepository {
       (functionName, parameters) {
         return client.rpc(functionName, params: parameters);
       },
+      loadByCode: (code) => client
+          .from('agronomic_parameters')
+          .select()
+          .eq('code', code)
+          .maybeSingle(),
     );
   }
 
   AgronomicParameterRepository.withProviders(
     this._loadParameters,
-    this._invokeRpc,
-  );
+    this._invokeRpc, {
+    Future<Map<String, dynamic>?> Function(String code)? loadByCode,
+  }) : _loadByCode = loadByCode;
 
   AgronomicParameterRepository.withLoader(
     AgronomicParameterListLoader loadParameters,
@@ -59,6 +66,16 @@ class AgronomicParameterRepository {
   }) async {
     final response = await _loadParameters(activeOnly: activeOnly);
     return response.map(AgronomicParameter.fromMap).toList();
+  }
+
+  Future<AgronomicParameter?> getAgronomicParameterByCode(String code) async {
+    final loadByCode = _loadByCode;
+    if (loadByCode != null) {
+      final row = await loadByCode(code);
+      return row == null ? null : AgronomicParameter.fromMap(row);
+    }
+    final parameters = await getAgronomicParameters(activeOnly: false);
+    return parameters.where((parameter) => parameter.code == code).firstOrNull;
   }
 
   Future<CreateAgronomicParameterResult> createAgronomicParameter({

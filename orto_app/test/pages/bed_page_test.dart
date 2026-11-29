@@ -10,6 +10,7 @@ import 'package:orto_app/core/write_authority/write_authority_scheduler.dart';
 import 'package:orto_app/core/write_authority/profile_edit_lock.dart';
 import 'package:orto_app/core/write_authority/planting_write_result.dart';
 import 'package:orto_app/data/models/bed.dart';
+import 'package:orto_app/data/models/agronomic_knowledge_result.dart';
 import 'package:orto_app/data/models/crop.dart';
 import 'package:orto_app/data/models/crop_association.dart';
 import 'package:orto_app/data/models/published_crop_association.dart';
@@ -174,11 +175,12 @@ class _PlantingRepositoryFake extends Fake implements PlantingRepository {
 
 class _CropRepositoryFake extends Fake implements CropRepository {
   int calls = 0;
+  List<Crop> crops = const [];
 
   @override
   Future<List<Crop>> getCrops({bool activeOnly = true}) async {
     calls++;
-    return [];
+    return crops;
   }
 }
 
@@ -214,7 +216,13 @@ class _Harness {
     );
   }
 
-  Widget app({Bed? bed}) {
+  Widget app({
+    Bed? bed,
+    Future<Map<String, AgronomicKnowledgeResult>> Function(Iterable<Crop>)?
+    loadRotationKnowledge,
+    Future<Map<String, AgronomicKnowledgeResult>> Function(Iterable<Crop>)?
+    loadSpacingKnowledge,
+  }) {
     return MaterialApp(
       home: BedPage(
         bed: bed ?? Bed.fromMap(_bedMap()),
@@ -222,6 +230,8 @@ class _Harness {
         plantingRepository: plantings,
         cropRepository: crops,
         cropAssociationRepository: associations,
+        loadRotationKnowledge: loadRotationKnowledge,
+        loadSpacingKnowledge: loadSpacingKnowledge,
       ),
     );
   }
@@ -282,6 +292,91 @@ class _WriteHarness {
 }
 
 void main() {
+  testWidgets('i suggerimenti usano il Resolver e mostrano l’esito', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 1500);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final harness = _Harness(() async => _bedMap());
+    const crop = Crop(
+      id: 'crop',
+      name: 'Coltura di prova',
+      botanicalFamilyId: 'family',
+    );
+    harness.crops.crops = const [
+      crop,
+      Crop(id: 'no-value', name: 'Senza distanza'),
+      Crop(id: 'too-large', name: 'Richiede più spazio'),
+    ];
+    final spacingMetadata = AgronomicKnowledgeMetadata.fromMap({
+      'assertion_id': '04900000-0000-4000-8000-000000000001',
+      'revision_no': 1,
+      'parameter_code': 'IN_ROW_PLANT_SPACING',
+      'kind': 'VALUE',
+      'value_schema': 'NUMERIC_SCALAR',
+      'parameter_id': '04900000-0000-4000-8000-000000000002',
+      'crop_id': '04900000-0000-4000-8000-000000000003',
+      'cultivar_id': null,
+      'production_context_id': null,
+      'protection_context_id': null,
+      'training_context_id': null,
+      'harvest_purpose_id': null,
+    });
+    final centimetre = AgronomicUnit.fromMap({
+      'id': '04900000-0000-4000-8000-000000000004',
+      'code': 'CM',
+      'name': 'Centimetro',
+      'symbol': 'cm',
+      'quantity_kind': 'LENGTH',
+    });
+    await tester.pumpWidget(
+      harness.app(
+        loadRotationKnowledge: (crops) async {
+          expect(crops.map((item) => item.id), [
+            'crop',
+            'no-value',
+            'too-large',
+          ]);
+          return {
+            'crop': const AgronomicResolverFailure('lookup_failed', null),
+          };
+        },
+        loadSpacingKnowledge: (_) async => {
+          'crop': AgronomicResolved(
+            spacingMetadata,
+            AgronomicNumericScalar(30, centimetre),
+          ),
+          'no-value': AgronomicNoApprovedValue(const {}),
+          'too-large': AgronomicResolved(
+            spacingMetadata,
+            AgronomicNumericScalar(10000, centimetre),
+          ),
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    final suggestions = find.text('Suggerisci colture');
+    await tester.ensureVisible(suggestions);
+    await tester.tap(suggestions);
+    await tester.pumpAndSettle();
+    expect(find.text('Coltura di prova'), findsOneWidget);
+    expect(find.textContaining('Copertura 40%'), findsOneWidget);
+    expect(
+      find.textContaining('distanza sulla fila non valutabile · 1'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('spazio insufficiente · 1'), findsOneWidget);
+    await tester.tap(find.text('Coltura di prova'));
+    await tester.pumpAndSettle();
+    expect(find.text('Distanza sulla fila: 30 cm'), findsOneWidget);
+    expect(
+      find.textContaining('errore nella consultazione del Resolver'),
+      findsOneWidget,
+    );
+  });
+
   group('BedPage authoritative reading', () {
     testWidgets(
       'opens the real detail from the map with injected repositories',

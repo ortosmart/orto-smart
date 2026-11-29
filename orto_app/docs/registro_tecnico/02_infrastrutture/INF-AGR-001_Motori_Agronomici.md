@@ -361,7 +361,48 @@ revisione e senza valore numerico. Dopo il rollback sono stati rilevati
 zero utenti, fonti e asserzioni di prova. Il progetto isolato è stato
 rimosso.
 
-**SVILUPPARE.** Collegare il Resolver RC12 alla
-`RecommendationPipeline` e verificare gli esiti del contratto nei
-motori e nelle pagine. Per l’applicazione della migrazione vedere
+L’integrazione del Resolver RC12 nei suggerimenti dell’Aiuola è
+documentata nel §11.9. Per l’applicazione della migrazione vedere
 [DB-MIG-001 §2.3](../03_database/DB-MIG-001_Stato_Migrazioni.md#23-soglia-minima-di-rotazione--rc13-s049).
+
+### 11.9. Distanza sulla fila e collaudo integrato dei suggerimenti
+
+**INTEGRARE.** Il primo collaudo Web di S049 ha riprodotto l’assenza
+di candidati anche con spazio libero. Il catalogo corrente
+`crop_catalog_read` non espone la distanza sulla fila richiesta dal
+motore. La migrazione `20261129214500` registra
+`IN_ROW_PLANT_SPACING`, scalare contestuale a livello Coltura, con
+contesto di produzione ammesso e centimetro (`CM`) come unità canonica.
+Il flusso Aiuola richiede la chiave esatta senza cultivar né contesti.
+Il valore canonico pubblicato deve essere finito, intero e positivo.
+
+**RIUTILIZZARE (E4 nel perimetro collaudato).** In Supabase locale
+isolato lo [script SQL](../../../supabase/tests/s049_in_row_plant_spacing.sql)
+ha pubblicato 0,30 m come 30 cm. La sostituzione con 0,305 m è stata
+respinta con `invalid_input`, preservando la revisione precedente.
+Verificati anche `NOT_APPLICABLE`, rollback e assenza di dati di
+prova residui. Per l’applicazione in sviluppo vedere DB-MIG-001 §2.4.
+
+La pipeline usa la distanza approvata per dimensionare il candidato e
+conserva identificativo e revisione dell’asserzione. L’Aiuola distingue
+le colture con distanza non valutabile da quelle con distanza
+approvata e spazio insufficiente. L’azione Aggiungi coltura precompila
+la distanza proposta.
+
+Superati 109/109 test Flutter mirati. Flutter Web ha aperto la
+pagina Aiuola reale con account sintetico, repository di produzione
+e Data API autenticata in Supabase locale isolato. Verificati
+suggerimenti a 30 cm, una coltura con distanza non valutabile e
+una con spazio insufficiente. Lo storico conteneva una coltura
+della stessa famiglia avviata nella stagione precedente.
+
+| Esito di rotazione | Punteggio del criterio | Copertura complessiva |
+|---|---:|---:|
+| Soglia pubblicata di 1 stagione | 95/100 | 70% |
+| Fallback a 3 stagioni | 35/100 | 70% |
+| Non applicabile | Escluso | 40% |
+
+Rimozione di ambiente, dati e file temporanei verificata. Il collaudo
+Web copre la lettura e il calcolo dei suggerimenti nella pagina Aiuola.
+Applicazione e collaudo remoto, accettazione operativa e
+riconciliazione quantitativa restano aperti.

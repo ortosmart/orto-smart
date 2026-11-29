@@ -1,3 +1,5 @@
+import 'agronomic_knowledge_result.dart';
+
 enum RotationRating { recommended, acceptable, discouraged, unknown }
 
 class RotationResult {
@@ -6,6 +8,7 @@ class RotationResult {
   final List<String> reasons;
   final int? seasonsSinceSameFamily;
   final int? requiredRotationSeasons;
+  final AgronomicKnowledgeMetadata? provenance;
 
   const RotationResult({
     required this.score,
@@ -13,6 +16,7 @@ class RotationResult {
     required this.reasons,
     this.seasonsSinceSameFamily,
     this.requiredRotationSeasons,
+    this.provenance,
   });
 
   bool get isRecommended => rating == RotationRating.recommended;
@@ -65,11 +69,13 @@ class RotationResult {
 
   factory RotationResult.unknown({
     String reason = 'Non ci sono dati sufficienti per valutare la rotazione.',
+    AgronomicKnowledgeMetadata? provenance,
   }) {
     return RotationResult(
       score: 50,
       rating: RotationRating.unknown,
       reasons: List.unmodifiable([reason]),
+      provenance: provenance,
     );
   }
 }

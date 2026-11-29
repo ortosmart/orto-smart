@@ -167,6 +167,7 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
     _manualLengthController.text = suggestion.lengthCm.toString();
 
     _plantsCountController.text = suggestion.plantsCount.toString();
+    _plantSpacingController.text = suggestion.plantSpacingCm?.toString() ?? '';
   }
 
   @override

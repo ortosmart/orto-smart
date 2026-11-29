@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../core/write_authority/bed_write_result.dart';
 import '../core/write_authority/planting_write_result.dart';
 import '../core/write_authority/profile_write_authority_controller.dart';
+import '../data/models/agronomic_knowledge_result.dart';
 import '../data/models/bed.dart';
 import '../data/models/crop.dart';
 import '../data/models/crop_association.dart';
@@ -31,6 +32,10 @@ class BedPage extends StatefulWidget {
   final PlantingRepository? plantingRepository;
   final CropRepository? cropRepository;
   final CropAssociationRepository? cropAssociationRepository;
+  final Future<Map<String, AgronomicKnowledgeResult>> Function(Iterable<Crop>)?
+  loadRotationKnowledge;
+  final Future<Map<String, AgronomicKnowledgeResult>> Function(Iterable<Crop>)?
+  loadSpacingKnowledge;
 
   const BedPage({
     super.key,
@@ -40,6 +45,8 @@ class BedPage extends StatefulWidget {
     this.plantingRepository,
     this.cropRepository,
     this.cropAssociationRepository,
+    this.loadRotationKnowledge,
+    this.loadSpacingKnowledge,
   });
 
   @override
@@ -54,7 +61,7 @@ class _BedPageState extends State<BedPage> {
   late BedRepository _bedRepository;
   late Bed _bed;
   late Future<_BedPageData> _bedPageDataFuture;
-  bool _loadingSuggestionAssociations = false;
+  bool _loadingSuggestions = false;
 
   bool _isLoadingBed = true;
   bool _bedLoadFailed = false;
@@ -555,27 +562,37 @@ class _BedPageState extends State<BedPage> {
   });
 
   Future<void> _showCropSuggestions(_BedPageData data) async {
+    if (_loadingSuggestions) return;
+    final bedData = _bedPageDataFuture;
+    setState(() => _loadingSuggestions = true);
     var publishedAssociations = const <PublishedCropAssociation>[];
-    if (data.plantings.isNotEmpty) {
-      if (_loadingSuggestionAssociations) {
-        return;
-      }
-      final bedData = _bedPageDataFuture;
-      setState(() => _loadingSuggestionAssociations = true);
-      try {
-        publishedAssociations = await _cropAssociationRepository
-            .getPublishedAssociations();
-      } on Object catch (error) {
-        debugPrint('Consociazioni non disponibili per i suggerimenti: $error');
-      } finally {
-        if (mounted) {
-          setState(() => _loadingSuggestionAssociations = false);
+    late final Map<String, AgronomicKnowledgeResult> rotationKnowledge;
+    late final Map<String, AgronomicKnowledgeResult> spacingKnowledge;
+    try {
+      if (data.plantings.isNotEmpty) {
+        try {
+          publishedAssociations = await _cropAssociationRepository
+              .getPublishedAssociations();
+        } on Object catch (error) {
+          debugPrint(
+            'Consociazioni non disponibili per i suggerimenti: $error',
+          );
         }
       }
-      if (!mounted || bedData != _bedPageDataFuture) {
-        return;
-      }
+      if (!mounted || bedData != _bedPageDataFuture) return;
+      final loader =
+          widget.loadRotationKnowledge ??
+          BedAnalysisService.loadRotationKnowledge;
+      rotationKnowledge = await loader(data.crops);
+      if (!mounted || bedData != _bedPageDataFuture) return;
+      final spacingLoader =
+          widget.loadSpacingKnowledge ??
+          BedAnalysisService.loadSpacingKnowledge;
+      spacingKnowledge = await spacingLoader(data.crops);
+    } finally {
+      if (mounted) setState(() => _loadingSuggestions = false);
     }
+    if (!mounted || bedData != _bedPageDataFuture) return;
 
     final bedAnalysis = BedAnalysisService.analyzeSpace(
       bedLengthCm: bed.lengthCm.toDouble(),
@@ -590,6 +607,8 @@ class _BedPageState extends State<BedPage> {
       rotationCropsById: data.rotationCropsById,
       associations: data.associations,
       publishedAssociations: publishedAssociations,
+      rotationKnowledge: rotationKnowledge,
+      spacingKnowledge: spacingKnowledge,
       bedAnalysis: bedAnalysis,
     );
 
@@ -626,10 +645,21 @@ class _BedPageState extends State<BedPage> {
                   ),
                   const SizedBox(height: 4),
                   Text('Analizzate ${result.analyzedCropsCount} colture.'),
+                  if (result.spacingUnavailableCount > 0)
+                    Text(
+                      'Colture con distanza sulla fila non valutabile · ${result.spacingUnavailableCount}',
+                    ),
+                  if (result.insufficientSpaceCount > 0)
+                    Text(
+                      'Colture con distanza approvata e spazio insufficiente · ${result.insufficientSpaceCount}',
+                    ),
                   const SizedBox(height: 16),
                   Expanded(
                     child: suggestions.isEmpty
-                        ? const _NoSuggestionsCard()
+                        ? _NoSuggestionsCard(
+                            hasUnknownSpacing:
+                                result.spacingUnavailableCount > 0,
+                          )
                         : ListView.separated(
                             itemCount: suggestions.length,
                             separatorBuilder: (context, index) =>
@@ -1037,7 +1067,7 @@ class _BedPageState extends State<BedPage> {
                     const SizedBox(height: 16),
 
                     OutlinedButton.icon(
-                      onPressed: _loadingSuggestionAssociations
+                      onPressed: _loadingSuggestions
                           ? null
                           : () => _showCropSuggestions(data),
                       icon: const Icon(Icons.auto_awesome),
@@ -1142,6 +1172,8 @@ class _SuggestionCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text('Lunghezza: ${suggestion.lengthCm} cm'),
+          if (suggestion.plantSpacingCm case final spacing?)
+            Text('Distanza sulla fila: $spacing cm'),
           const SizedBox(height: 8),
           Text(
             'Spazio: ${suggestion.spaceScore}/100 · '
@@ -1179,20 +1211,24 @@ class _SuggestionCard extends StatelessWidget {
 }
 
 class _NoSuggestionsCard extends StatelessWidget {
-  const _NoSuggestionsCard();
+  const _NoSuggestionsCard({required this.hasUnknownSpacing});
+
+  final bool hasUnknownSpacing;
 
   @override
   Widget build(BuildContext context) {
-    return const Card(
+    return Card(
       child: Padding(
-        padding: EdgeInsets.all(24),
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.info_outline, size: 40),
-            SizedBox(height: 12),
+            const Icon(Icons.info_outline, size: 40),
+            const SizedBox(height: 12),
             Text(
-              'Nessuna coltura compatibile con gli spazi liberi.',
+              hasUnknownSpacing
+                  ? 'Nessun suggerimento disponibile con le distanze approvate.'
+                  : 'Nessuna coltura compatibile con gli spazi liberi.',
               textAlign: TextAlign.center,
             ),
           ],
