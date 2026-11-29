@@ -402,6 +402,36 @@ Classificazione degli 11 documenti residui:
   10/10. Identificare gli stati parziali e il rinvio a RC03 come
   fotografie storiche. Il punto di ripresa corrente è RC11.
 
+#### Esito post-push del consolidamento S048 — 29/11/2026
+
+Gli 11 documenti dell'inventario precedente sono stati pubblicati
+su `origin/main` nel commit `79c6d0320ac75e5463622e2f762d0b20cc9ea121`,
+insieme all'aggiornamento di §7.1 dello STEP 06.01. Il riferimento
+remoto effettivo e il perimetro dei 12 documenti sono stati verificati
+dopo il push. La pendenza di pubblicazione documentale degli 11
+documenti è risolta per GitHub. Le rilevazioni precedenti restano
+valide come fotografie dello stato prima del push.
+
+Le registrazioni già verificate nel Coordinamento, comprese RC07–RC10,
+l'indicatore tecnico e i consuntivi S048, restano acquisite. La
+sincronizzazione delle singole evidenze pubblicate con `79c6d03`
+resta da verificare dove pertinente. Alla successiva verifica
+autorizzata, Codex confronterà le registrazioni esistenti con le
+evidenze pubblicate e identificherà gli eventuali aggiornamenti da
+proporre. La sincronizzazione sarà attestata dopo la rilettura
+delle registrazioni pertinenti.
+
+Restano aperte l'osservazione Aiuole, con riproducibilità e causa
+non verificate, la criticità NC-RC01-001 (P1), ACC-A03 e le
+verifiche operative residue già elencate in §7. L'accettazione
+operativa resta aperta dove pertinente. La riconciliazione
+quantitativa resta a 0/18.
+
+Quadro consolidato S048 invariato. Riconciliazioni tecniche 10/18
+(55,56%), STEP 275 al 50% e migrazioni 48/48 in locale e sul remoto.
+Consuntivo S048 di 7 h 15 min e consuntivo generale di 411 h 32 min.
+Punto di ripresa tecnico: RC11 — Registri, unità e parametri.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
