@@ -50,7 +50,7 @@ integrazione, collaudo e operativita.
 | RC10 | Catalogo e identita canoniche | V1-08 | Conclusa tecnicamente (E4, S048), INF-CAT-001 §2.14 | Aperto |
 | RC11 | Registri, unità e parametri | V1-08 | Conclusa tecnicamente e approvata (E4, S049), INF-CAT-001 §6 | Aperto |
 | RC12 | Resolver e acquisizione conoscenza | V1-08 | Conclusa tecnicamente e approvata nel perimetro verificato (E4, S049), INF-CAT-001 §5 | Aperto |
-| RC13 | Motori agronomici | V1-09 | In corso, evidenze parziali S049 in INF-AGR-001 §11 | Aperto |
+| RC13 | Motori agronomici | V1-09 | In corso. Rotazione e consociazioni canoniche collaudate in locale (E4, S049), INF-AGR-001 §11 | Aperto |
 | RC14 | Lifecycle pianificazioni | V1-10 | Da eseguire | Aperto |
 | RC15 | Lifecycle coltivazioni | V1-11 | Da eseguire | Aperto |
 | RC16 | Flutter e navigazione | Trasversale | Da eseguire | Aperto |

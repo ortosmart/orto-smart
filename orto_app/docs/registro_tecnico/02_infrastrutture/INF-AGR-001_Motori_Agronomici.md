@@ -195,16 +195,17 @@ comprendono suite sovrapposte.
 
 ### 11.3. Consociazioni canoniche e decisioni aperte
 
-Il repository Flutter delle consociazioni restituisce liste vuote.
-Il riepilogo dell’Aiuola usa regole statiche con identificativi numerici.
-Il catalogo PostgreSQL locale non espone `crop_associations` o
-`crop_associations_read`. La ricerca per codice e nome non ha rilevato
+Nella ricognizione iniziale S049, il repository Flutter delle
+consociazioni restituiva liste vuote e il riepilogo dell’Aiuola usava
+regole statiche con identificativi numerici. Prima della migrazione
+`20261129180000`, il catalogo locale non esponeva `crop_associations`
+o `crop_associations_read`. La ricerca per codice e nome non ha rilevato
 parametri dedicati alle consociazioni. Il contratto delle asserzioni
 identifica una coltura e l’eventuale cultivar associata. Manca
 l’identificativo di una seconda coltura.
 
-- **SVILUPPARE (E0).** Definire il modello canonico della coppia di
-  colture, la provenienza, gli esiti e il percorso di approvazione.
+- **RIUTILIZZARE (E4).** Modello canonico di coppia e lettura
+  qualitativa verificati nel perimetro del §11.6.
 - **INTEGRARE.** Collegare i motori alla conoscenza approvata,
   preservando gli esiti e la provenienza del Resolver RC12. Valutare
   il collegamento delle finestre agronomiche e delle date alla pipeline.
@@ -214,3 +215,86 @@ l’identificativo di una seconda coltura.
 
 RC13 resta in corso. Accettazione operativa e riconciliazione
 quantitativa restano aperte.
+
+### 11.4. Contratto del modello canonico delle consociazioni
+
+Decisione del titolare del 29/11/2026, conversazione S049.
+Baseline Git `48fe42e6058ff683d1f6e45048b21818f35f42ee`.
+Livello **E1**, progetto approvato.
+
+| Aspetto | Contratto approvato |
+|---|---|
+| Identità | Coppia ordinata di UUID del Catalogo. Il primo identifica la coltura valutata, il secondo la coltura associata. |
+| Direzione | A → B e B → A sono due chiavi distinte. Ciascuna direzione richiede approvazione esplicita. |
+| Revisione pubblicata | Ogni direzione può avere al massimo una revisione pubblicata corrente. Le revisioni sostituite restano consultabili. |
+| Esito | Favorevole, neutro o da evitare per una revisione pubblicata. Dati insufficienti quando manca una revisione pubblicata per la direzione richiesta. |
+| Provenienza | Riutilizzare fonti, documenti e revisioni del Catalogo. L’evidenza deve identificare entrambe le colture e la direzione valutata. |
+| Lettura Flutter | Il riepilogo dell’Aiuola e Aggiungi coltura consultano le stesse revisioni approvate. |
+
+La corrispondenza tra esiti e punteggio rimane da validare.
+Il disegno delle tabelle, dei vincoli e del flusso di approvazione
+è riportato nel §11.5.
+
+### 11.5. Disegno delle consociazioni canoniche
+
+Proposta S049 del 29/11/2026, sulla baseline
+`48fe42e6058ff683d1f6e45048b21818f35f42ee`.
+Registrazione autorizzata dal titolare. Livello **E1**.
+
+| Elemento | Disegno |
+|---|---|
+| Coppia ordinata | Due chiavi esterne verso le colture del Catalogo e un vincolo univoco sulla coppia (coltura valutata, coltura associata). Ogni direzione ha revisioni indipendenti. |
+| Candidato ed evidenza | Il candidato propone un esito con evidenze collegate alle revisioni dei documenti sorgente. L’invio conserva una copia immutabile del candidato e delle evidenze presentate, riferite alla direzione valutata. |
+| Revisione editoriale | Riutilizzare le capacità di revisione e pubblicazione della Catalog Authority. La decisione editoriale si riferisce alla versione inviata. |
+| Pubblicazione | In una transazione, acquisire il blocco della coppia, verificare l’approvazione e rendere corrente la nuova revisione. Un vincolo a livello database garantisce al massimo una revisione corrente per coppia. Il retry dello stesso invio restituisce la revisione già pubblicata. Le revisioni precedenti restano consultabili. |
+| Lettura Flutter | Aiuola e Aggiungi coltura leggono dalla stessa fonte pubblicata per la direzione richiesta. In assenza di una revisione corrente, mostrano Dati insufficienti. |
+
+Criteri di collaudo:
+
+1. Una pubblicazione A → B lascia B → A priva di esito finché la
+   direzione inversa non viene pubblicata.
+2. Candidati e revisioni editoriali pendenti restano esclusi dalla
+   lettura pubblicata.
+3. Due pubblicazioni concorrenti rispettano il vincolo della singola
+   revisione corrente. La cronologia conserva le revisioni sostituite.
+4. Ripetere la stessa pubblicazione restituisce l’identificativo già
+   pubblicato.
+
+La traduzione degli esiti in punteggi resta aperta.
+
+### 11.6. Migrazione e collaudo integrato delle consociazioni canoniche
+
+Verifiche S049 del 29/11/2026 sulla baseline `48fe42e` con
+migrazione e sorgenti Flutter locali.
+
+**RIUTILIZZARE (E4).** La migrazione
+[`20261129180000`](../../../supabase/migrations/20261129180000_add_canonical_crop_associations.sql)
+introduce coppie ordinate, invii con evidenze, revisione, pubblicazione
+e viste delle revisioni correnti e storiche. Le operazioni editoriali
+sono soggette alle capacità della Catalog Authority.
+Nell’istanza Supabase locale isolata, 14/14 verifiche sequenziali hanno
+coperto direzione, evidenze, approvazione, visibilità, accesso e retry.
+Nel collaudo concorrente, la seconda pubblicazione ha atteso il blocco
+sulla coppia e, dopo il primo commit, ha restituito `version_conflict`.
+La rilettura ha mostrato una revisione corrente e una sostituita.
+
+La migrazione è stata applicata anche a Supabase locale di sviluppo
+con autorizzazione distinta. La verifica in sola lettura ha confermato
+49 migrazioni registrate, indice univoco valido e accesso autenticato
+alle due viste e alle quattro RPC. Viste e RPC sono precluse ad `anon`.
+[Stato delle migrazioni](../03_database/DB-MIG-001_Stato_Migrazioni.md#22-consociazioni-canoniche--rc13-s049)
+
+**RIUTILIZZARE (E4).** 163/163 test Flutter mirati sulle pagine,
+sui motori e sul contratto HTTP simulato. In una nuova istanza isolata,
+la Data API autenticata ha restituito la revisione neutra A → B.
+Flutter Web su `127.0.0.1:54111` ha mostrato nel riepilogo dell’Aiuola
+Neutrale per A → B e Dati insufficienti per B → A. Il modulo Aggiungi
+coltura ha mostrato la stessa revisione e motivazione per A candidata
+con B già presente nel periodo. L’istanza, l’account sintetico e i dati
+di prova sono stati rimossi. Verificati zero risorse temporanee residue
+e zero consociazioni pubblicate nel database di sviluppo.
+
+**VERIFICARE (NV).** Applicazione e collaudo sul remoto pendenti.
+Il collegamento Flutter è qualitativo. Restano da definire il contributo
+degli esiti e dei dati mancanti al punteggio, l’integrazione del Resolver
+nei motori e i criteri per l’accettazione operativa.

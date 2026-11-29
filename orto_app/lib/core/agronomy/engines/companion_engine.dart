@@ -21,12 +21,7 @@ class CompanionEngine {
     final rule = findRule(cropAId, cropBId);
 
     if (rule == null) {
-      return const CompanionResult(
-        compatible: false,
-        compatibility: CompanionCompatibility.unknown,
-        message:
-            'Non esistono informazioni specifiche su questa consociazione.',
-      );
+      return const CompanionResult.unknown();
     }
 
     return CompanionResult(

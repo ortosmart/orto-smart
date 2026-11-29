@@ -7,15 +7,15 @@ import 'package:orto_app/core/write_authority/write_authority_scheduler.dart';
 import 'package:orto_app/data/models/bed.dart';
 import 'package:orto_app/data/models/bed_geometry.dart';
 import 'package:orto_app/data/models/crop.dart';
-import 'package:orto_app/data/models/crop_association.dart';
 import 'package:orto_app/data/models/planting.dart';
+import 'package:orto_app/data/models/published_crop_association.dart';
 import 'package:orto_app/data/repositories/crop_association_repository.dart';
 import 'package:orto_app/data/repositories/crop_repository.dart';
 import 'package:orto_app/data/repositories/planting_repository.dart';
 import 'package:orto_app/data/repositories/profile_edit_lock_repository.dart';
 import 'package:orto_app/data/repositories/season_repository.dart';
 import 'package:orto_app/pages/add_planting_page.dart';
-import 'package:orto_app/widgets/planting/association_card.dart';
+import 'package:orto_app/widgets/companion_analysis_widget.dart';
 
 const _profileId = '11111111-1111-4111-8111-111111111111';
 const _gardenId = '22222222-2222-4222-8222-222222222222';
@@ -72,10 +72,10 @@ class _CropAssociationRepositoryFake extends Fake
     implements CropAssociationRepository {
   _CropAssociationRepositoryFake([this.associations = const []]);
 
-  final List<CropAssociation> associations;
+  final List<PublishedCropAssociation> associations;
 
   @override
-  Future<List<CropAssociation>> getAllAssociations() async {
+  Future<List<PublishedCropAssociation>> getPublishedAssociations() async {
     return associations;
   }
 }
@@ -304,23 +304,18 @@ void main() {
           additionalCrops: const [existingCrop],
         ),
         associationRepository: _CropAssociationRepositoryFake(const [
-          CropAssociation(
-            id: 'incompatible',
+          PublishedCropAssociation(
             cropId: _cropId,
             associatedCropId: 'other-crop',
-            relationship: 'incompatible',
-            score: -100,
-            notes: null,
+            relationship: PublishedAssociationRelationship.incompatible,
+            rationale: 'Evidenza pubblicata di prova.',
           ),
         ]),
       );
 
-      final associationCard = find.byType(AssociationCard);
+      final associationCard = find.byType(PublishedCompanionAnalysisWidget);
       expect(
-        find.descendant(
-          of: associationCard,
-          matching: find.text('Colture incompatibili'),
-        ),
+        find.descendant(of: associationCard, matching: find.text('Da evitare')),
         findsOneWidget,
       );
 
@@ -336,7 +331,7 @@ void main() {
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Colture incompatibili'), findsNothing);
+      expect(find.text('Da evitare'), findsNothing);
       expect(
         find.descendant(
           of: associationCard,

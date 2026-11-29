@@ -106,6 +106,28 @@ vincolo `planned_plantings_cultivar_crop_fk` validato.
 I riscontri funzionali sono in
 [INF-CAT-001 §2.14](../02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md#214-collaudo-della-pianificazione-su-supabase-remoto--rc10-s048).
 
+### 2.2. Consociazioni canoniche — RC13, S049
+
+Il 29/11/2026 la migrazione
+[`20261129180000`](../../../supabase/migrations/20261129180000_add_canonical_crop_associations.sql)
+è stata applicata a Supabase locale di sviluppo con autorizzazione
+esplicita. Il confronto preliminare con i file del repository ha
+individuato questa sola versione pendente.
+
+| Ambiente | Versioni registrate | Ultima versione | Fonte |
+|---|---:|---|---|
+| Locale di sviluppo | 49 | `20261129180000` | Rilettura del registro PostgreSQL locale in S049 dopo l’applicazione. |
+| Remoto collegato | 48 | `20261125151100` | Ultimo conteggio remoto verificato, S048 §2.1. |
+
+Localmente risultano due viste e quattro RPC con accesso al ruolo
+`authenticated`, senza accesso per `anon`. Le operazioni editoriali
+verificano le capacità della Catalog Authority. L’indice univoco per la
+revisione corrente è valido. Le viste di sviluppo contengono zero
+consociazioni pubblicate. Il collaudo della migrazione e di Flutter è
+documentato in [INF-AGR-001 §11.6](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#116-migrazione-e-collaudo-integrato-delle-consociazioni-canoniche).
+
+Applicazione e verifica della migrazione sul remoto pendenti.
+
 ## 3. Backup precedente alle migrazioni S045
 
 File:

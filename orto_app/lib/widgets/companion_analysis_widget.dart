@@ -1,8 +1,90 @@
 import 'package:flutter/material.dart';
 
+import '../core/agronomy/engines/bed_companion_analyzer.dart';
 import '../core/agronomy/models/bed_companion_analysis.dart';
 import '../core/agronomy/models/companion_rule.dart';
 import '../data/models/crop.dart';
+import '../data/models/published_crop_association.dart';
+import '../data/repositories/crop_association_repository.dart';
+
+class PublishedCompanionAnalysisWidget extends StatefulWidget {
+  final CropAssociationRepository repository;
+  final Iterable<String> cropIds;
+  final Map<String, Crop> cropsById;
+  final String? evaluatedCropId;
+
+  const PublishedCompanionAnalysisWidget({
+    super.key,
+    required this.repository,
+    required this.cropIds,
+    required this.cropsById,
+    this.evaluatedCropId,
+  });
+
+  @override
+  State<PublishedCompanionAnalysisWidget> createState() =>
+      _PublishedCompanionAnalysisWidgetState();
+}
+
+class _PublishedCompanionAnalysisWidgetState
+    extends State<PublishedCompanionAnalysisWidget> {
+  Future<List<PublishedCropAssociation>>? _associations;
+
+  @override
+  void didUpdateWidget(covariant PublishedCompanionAnalysisWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.repository != widget.repository) {
+      _associations = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ids = widget.cropIds.toSet();
+    final evaluated = widget.evaluatedCropId;
+    if (evaluated == null
+        ? ids.length < 2
+        : !ids.any((id) => id != evaluated)) {
+      return CompanionAnalysisWidget(
+        analysis: const BedCompanionAnalysis(pairs: []),
+        cropsById: widget.cropsById,
+        directional: true,
+        emptyMessage: evaluated == null ? null : 'Dati insufficienti',
+      );
+    }
+
+    return FutureBuilder<List<PublishedCropAssociation>>(
+      future: _associations ??= Future.sync(
+        widget.repository.getPublishedAssociations,
+      ),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const LinearProgressIndicator(
+            semanticsLabel: 'Caricamento consociazioni',
+          );
+        }
+        if (snapshot.hasError) {
+          return ListTile(
+            title: const Text('Impossibile caricare le consociazioni.'),
+            trailing: TextButton(
+              onPressed: () => setState(() => _associations = null),
+              child: const Text('Riprova'),
+            ),
+          );
+        }
+        return CompanionAnalysisWidget(
+          analysis: BedCompanionAnalyzer.analyzePublished(
+            cropIds: ids,
+            associations: snapshot.requireData,
+            evaluatedCropId: evaluated,
+          ),
+          cropsById: widget.cropsById,
+          directional: true,
+        );
+      },
+    );
+  }
+}
 
 /// Visualizza il riepilogo e il dettaglio delle consociazioni
 /// tra le colture presenti in un'aiuola.
@@ -12,17 +94,21 @@ import '../data/models/crop.dart';
 class CompanionAnalysisWidget extends StatelessWidget {
   final BedCompanionAnalysis analysis;
   final Map<String, Crop> cropsById;
+  final bool directional;
+  final String? emptyMessage;
 
   const CompanionAnalysisWidget({
     super.key,
     required this.analysis,
     required this.cropsById,
+    this.directional = false,
+    this.emptyMessage,
   });
 
   @override
   Widget build(BuildContext context) {
     if (analysis.totalPairs == 0) {
-      return const _EmptyCompanionAnalysisCard();
+      return _EmptyCompanionAnalysisCard(message: emptyMessage);
     }
 
     final theme = Theme.of(context);
@@ -75,7 +161,9 @@ class CompanionAnalysisWidget extends StatelessWidget {
               children: [
                 _SummaryChip(
                   icon: Icons.compare_arrows,
-                  label: '${analysis.totalPairs} coppie analizzate',
+                  label: directional
+                      ? '${analysis.totalPairs} direzioni analizzate'
+                      : '${analysis.totalPairs} coppie analizzate',
                 ),
                 _SummaryChip(
                   icon: Icons.check_circle_outline,
@@ -106,6 +194,7 @@ class CompanionAnalysisWidget extends StatelessWidget {
               return _CompanionPairTile(
                 cropAName: cropAName,
                 cropBName: cropBName,
+                directional: directional,
                 message: pair.result.message,
                 presentation: presentation,
               );
@@ -139,7 +228,7 @@ class CompanionAnalysisWidget extends StatelessWidget {
         color: colorScheme.primary,
       ),
       CompanionCompatibility.good => _CompatibilityPresentation(
-        label: 'Buona',
+        label: directional ? 'Favorevole' : 'Buona',
         icon: Icons.check_circle_outline,
         color: colorScheme.secondary,
       ),
@@ -154,7 +243,7 @@ class CompanionAnalysisWidget extends StatelessWidget {
         color: colorScheme.error,
       ),
       CompanionCompatibility.incompatible => _CompatibilityPresentation(
-        label: 'Incompatibile',
+        label: directional ? 'Da evitare' : 'Incompatibile',
         icon: Icons.cancel_outlined,
         color: colorScheme.error,
       ),
@@ -171,12 +260,14 @@ class _CompanionPairTile extends StatelessWidget {
   final String cropAName;
   final String cropBName;
   final String message;
+  final bool directional;
   final _CompatibilityPresentation presentation;
 
   const _CompanionPairTile({
     required this.cropAName,
     required this.cropBName,
     required this.message,
+    required this.directional,
     required this.presentation,
   });
 
@@ -196,7 +287,7 @@ class _CompanionPairTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$cropAName ↔ $cropBName',
+                  '$cropAName ${directional ? '→' : '↔'} $cropBName',
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -233,30 +324,33 @@ class _SummaryChip extends StatelessWidget {
 }
 
 class _EmptyCompanionAnalysisCard extends StatelessWidget {
-  const _EmptyCompanionAnalysisCard();
+  const _EmptyCompanionAnalysisCard({this.message});
+
+  final String? message;
 
   @override
   Widget build(BuildContext context) {
-    return const Card(
+    return Card(
       child: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.eco_outlined),
-            SizedBox(width: 12),
+            const Icon(Icons.eco_outlined),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'Consociazioni',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
-                    'Servono almeno due colture per analizzare '
-                    'le consociazioni dell’aiuola.',
+                    message ??
+                        'Servono almeno due colture per analizzare '
+                            'le consociazioni dell’aiuola.',
                   ),
                 ],
               ),

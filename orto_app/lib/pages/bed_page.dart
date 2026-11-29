@@ -246,6 +246,7 @@ class _BedPageState extends State<BedPage> {
         builder: (context) => AddPlantingPage(
           bed: bed,
           repository: _plantingRepository,
+          associationRepository: _cropAssociationRepository,
           authority: authority,
         ),
       ),
@@ -270,6 +271,7 @@ class _BedPageState extends State<BedPage> {
               bed: bed,
               planting: planting,
               repository: _plantingRepository,
+              associationRepository: _cropAssociationRepository,
               authority: authority,
             ),
           ),
@@ -633,15 +635,16 @@ class _BedPageState extends State<BedPage> {
                                                 context,
                                               ).push<bool>(
                                                 MaterialPageRoute(
-                                                  builder: (_) =>
-                                                      AddPlantingPage(
-                                                        bed: bed,
-                                                        suggestion:
-                                                            selectedSuggestion,
-                                                        repository:
-                                                            _plantingRepository,
-                                                        authority: authority,
-                                                      ),
+                                                  builder: (_) => AddPlantingPage(
+                                                    bed: bed,
+                                                    suggestion:
+                                                        selectedSuggestion,
+                                                    repository:
+                                                        _plantingRepository,
+                                                    associationRepository:
+                                                        _cropAssociationRepository,
+                                                    authority: authority,
+                                                  ),
                                                 ),
                                               );
 
@@ -986,10 +989,6 @@ class _BedPageState extends State<BedPage> {
                   return const SizedBox.shrink();
                 }
 
-                final companionAnalysis = BedAnalysisService.analyzeCompanions(
-                  plantings: data.plantings,
-                );
-
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -1001,9 +1000,13 @@ class _BedPageState extends State<BedPage> {
 
                     const SizedBox(height: 16),
 
-                    CompanionAnalysisWidget(
-                      analysis: companionAnalysis,
-                      cropsById: data.cropsById,
+                    PublishedCompanionAnalysisWidget(
+                      key: ValueKey(_bedPageDataFuture),
+                      repository: _cropAssociationRepository,
+                      cropIds: data.plantings.map(
+                        (planting) => planting.cropId,
+                      ),
+                      cropsById: data.rotationCropsById,
                     ),
 
                     const SizedBox(height: 16),

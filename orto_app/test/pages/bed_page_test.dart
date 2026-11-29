@@ -12,6 +12,7 @@ import 'package:orto_app/core/write_authority/planting_write_result.dart';
 import 'package:orto_app/data/models/bed.dart';
 import 'package:orto_app/data/models/crop.dart';
 import 'package:orto_app/data/models/crop_association.dart';
+import 'package:orto_app/data/models/published_crop_association.dart';
 import 'package:orto_app/data/models/planting.dart';
 import 'package:orto_app/data/repositories/bed_repository.dart';
 import 'package:orto_app/data/repositories/crop_association_repository.dart';
@@ -190,6 +191,9 @@ class _CropAssociationRepositoryFake extends Fake
     calls++;
     return [];
   }
+
+  @override
+  Future<List<PublishedCropAssociation>> getPublishedAssociations() async => [];
 }
 
 class _Harness {

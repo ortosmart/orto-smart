@@ -10,4 +10,9 @@ class CompanionResult {
     required this.compatibility,
     required this.message,
   });
+
+  const CompanionResult.unknown()
+    : compatible = false,
+      compatibility = CompanionCompatibility.unknown,
+      message = 'Non esistono informazioni specifiche su questa consociazione.';
 }

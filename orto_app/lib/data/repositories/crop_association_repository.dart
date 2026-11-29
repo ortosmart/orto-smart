@@ -1,13 +1,33 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../models/crop_association.dart';
+import '../models/published_crop_association.dart';
 
-/// Backend delle consociazioni intenzionalmente non attivo nella Tranche 11.
-///
-/// Il database non espone ancora una relazione canonica `crop_associations`.
-/// Le liste vuote mantengono operativi i motori senza eseguire query verso una
-/// tabella inesistente. La funzione verra riattivata con una tranche dedicata.
 class CropAssociationRepository {
-  const CropAssociationRepository();
+  final SupabaseClient? _supabase;
 
+  const CropAssociationRepository({SupabaseClient? supabase})
+    : _supabase = supabase;
+
+  Future<List<PublishedCropAssociation>> getPublishedAssociations() async {
+    final client = _supabase ?? Supabase.instance.client;
+    const pageSize = 1000;
+    final associations = <PublishedCropAssociation>[];
+    while (true) {
+      final page = await client
+          .from('crop_associations_read')
+          .select('crop_id,associated_crop_id,relationship,rationale')
+          .order('crop_id')
+          .order('associated_crop_id')
+          .range(associations.length, associations.length + pageSize - 1);
+      associations.addAll(page.map(PublishedCropAssociation.fromMap));
+      if (page.length < pageSize) {
+        return associations;
+      }
+    }
+  }
+
+  // Il motore a punteggio resta in attesa della mappatura degli esiti pubblicati.
   Future<List<CropAssociation>> getAssociationsForCrop(String cropId) async {
     return const [];
   }

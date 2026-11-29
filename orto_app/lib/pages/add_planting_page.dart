@@ -9,8 +9,6 @@ import '../data/models/bed_analysis_result.dart';
 import '../data/models/crop.dart';
 import '../data/models/planting.dart';
 import '../data/models/rotation_result.dart';
-import '../data/models/association_result.dart';
-import '../data/models/crop_association.dart';
 import '../data/repositories/crop_repository.dart';
 import '../data/repositories/crop_association_repository.dart';
 import '../data/repositories/planting_repository.dart';
@@ -18,14 +16,13 @@ import '../data/repositories/season_repository.dart';
 import '../services/agronomic_engine.dart';
 import '../services/bed_analyzer.dart';
 import '../services/rotation_engine.dart';
-import '../services/association_engine.dart';
 import '../widgets/bed_preview_widget.dart';
 import '../data/models/suggestion_result.dart';
 import '../widgets/planting/position_mode_card.dart';
 import '../widgets/planting/calculation_card.dart';
 import '../widgets/planting/space_suggestion_card.dart';
 import '../widgets/planting/rotation_card.dart';
-import '../widgets/planting/association_card.dart';
+import '../widgets/companion_analysis_widget.dart';
 
 enum _PositionMode { automatic, manual }
 
@@ -82,13 +79,10 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
 
   List<Planting> _existingPlantings = const [];
   Map<String, String> _cropNamesById = const {};
-  Map<String, Crop> _cropsById = const {};
   Map<String, Crop> _rotationCropsById = const {};
 
   Crop? _selectedCrop;
   RotationResult? _rotationResult;
-  AssociationResult? _associationResult;
-  List<CropAssociation> _associations = const [];
   String _startMethod = 'purchased_seedlings';
   String? _saveError;
   String? _existingPlantingsError;
@@ -120,7 +114,6 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
     _initializeEditingValues();
     _cropsFuture = _loadCrops();
     _loadExistingPlantings();
-    _loadAssociations();
 
     _plantsCountController.addListener(_refreshCalculations);
     _plantSpacingController.addListener(_refreshCalculations);
@@ -221,7 +214,6 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
       setState(() {
         _cropNamesById = {for (final crop in crops) crop.id: crop.name};
 
-        _cropsById = {for (final crop in crops) crop.id: crop};
         _rotationCropsById = {for (final crop in catalog) crop.id: crop};
 
         _selectedCrop = initialCrop;
@@ -243,7 +235,6 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
     }
 
     _evaluateRotation();
-    _evaluateAssociation();
 
     return crops;
   }
@@ -271,7 +262,6 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
 
       _applyAutomaticPositionIfPossible();
       _evaluateRotation();
-      _evaluateAssociation();
     } catch (error, stackTrace) {
       debugPrint(
         'Errore durante il caricamento delle colture esistenti: $error',
@@ -290,57 +280,6 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
     }
   }
 
-  Future<void> _loadAssociations() async {
-    try {
-      final associations = await _associationRepository.getAllAssociations();
-
-      if (!mounted) {
-        return;
-      }
-
-      setState(() {
-        _associations = associations;
-      });
-
-      _evaluateAssociation();
-    } catch (e, stackTrace) {
-      debugPrint('Errore caricamento consociazioni: $e');
-      debugPrintStack(stackTrace: stackTrace);
-    }
-  }
-
-  void _evaluateAssociation() {
-    final selectedCrop = _selectedCrop;
-
-    if (!mounted) {
-      return;
-    }
-
-    if (selectedCrop == null ||
-        _isLoadingExistingPlantings ||
-        _existingPlantingsError != null ||
-        _cropsById.isEmpty) {
-      if (_associationResult != null) {
-        setState(() {
-          _associationResult = null;
-        });
-      }
-
-      return;
-    }
-
-    final result = AssociationEngine.evaluate(
-      candidateCrop: selectedCrop,
-      existingPlantings: _temporallyRelevantPlantings,
-      associations: _associations,
-      cropsById: _cropsById,
-    );
-
-    setState(() {
-      _associationResult = result;
-    });
-  }
-
   void _evaluateRotation() {
     final selectedCrop = _selectedCrop;
 
@@ -351,7 +290,7 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
     if (selectedCrop == null ||
         _isLoadingExistingPlantings ||
         _existingPlantingsError != null ||
-        _cropsById.isEmpty) {
+        _rotationCropsById.isEmpty) {
       if (_rotationResult != null) {
         setState(() {
           _rotationResult = null;
@@ -545,7 +484,6 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
 
     _applyAutomaticPositionIfPossible();
     _evaluateRotation();
-    _evaluateAssociation();
   }
 
   bool get _requiresPlantCount {
@@ -810,7 +748,6 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
 
     _applyAutomaticPositionIfPossible();
     _evaluateRotation();
-    _evaluateAssociation();
   }
 
   Future<void> _save() async {
@@ -1293,11 +1230,17 @@ class _AddPlantingPageState extends State<AddPlantingPage> {
                 hasLoadingError: _existingPlantingsError != null,
               ),
               const SizedBox(height: 12),
-              AssociationCard(
-                hasSelectedCrop: _selectedCrop != null,
-                isLoading: _isLoadingExistingPlantings,
-                result: _associationResult,
-              ),
+              if (_selectedCrop != null &&
+                  !_isLoadingExistingPlantings &&
+                  _existingPlantingsError == null)
+                PublishedCompanionAnalysisWidget(
+                  repository: _associationRepository,
+                  cropIds: _temporallyRelevantPlantings.map(
+                    (planting) => planting.cropId,
+                  ),
+                  cropsById: _rotationCropsById,
+                  evaluatedCropId: _selectedCrop!.id,
+                ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
                 initialValue: _startMethod,

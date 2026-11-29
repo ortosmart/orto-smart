@@ -486,6 +486,23 @@ Restano aperte la rettifica RC06 in Coordinamento, NC-RC01-001 P1,
 l’osservazione Aiuole, ACC-A03 e il consuntivo S049.
 Riconciliazioni tecniche 12/18, quantitative 0/18 e STEP 275 al 50%.
 
+#### Avanzamento RC13 — Consociazioni canoniche, S049
+
+La prima pubblicazione parziale di RC13 è stata verificata su
+GitHub e riletta in Coordinamento al commit
+`48fe42e6058ff683d1f6e45048b21818f35f42ee`.
+La rilevazione precedente descrive lo stato prima di quel commit.
+
+| Riferimento e stato | Documenti, Git e Coordinamento | Prossima azione e responsabile | Condizione e criterio di verifica |
+|---|---|---|---|
+| S049 · RC13. Modello canonico e lettura qualitativa verificati (E4). | INF-AGR-001 §11.6 e DB-MIG-001 §2.2 documentano migrazione e collaudi. Codice, migrazione e documentazione sono nel working tree su `48fe42e`. Staging, commit, push e aggiornamento della voce RC13 pendenti. | Codex e titolare. Verificare il perimetro per il consolidamento, inclusi i due file nuovi. | Con autorizzazioni distinte verificare i file pubblicati su GitHub e rileggere l’avanzamento aggiornato in Coordinamento. |
+| S049 · RC13. Migrazione applicata nel database di sviluppo locale. | 49 versioni registrate in locale fino alla `20261129180000`. Ultimo riscontro remoto 48 versioni fino alla `20261125151100`. | Titolare e Codex. Valutare l’applicazione al remoto. | Con autorizzazione specifica per il remoto, verificare versione registrata e comportamento nell’ambiente interessato. |
+| S049 · RC13. Punteggio e integrazione dei motori aperti. | La lettura Flutter espone gli esiti qualitativi. INF-AGR-001 §§11.3 e 11.6 riportano i limiti. | Titolare e Codex. Decidere il contributo degli esiti e dei dati mancanti al punteggio e valutare l’integrazione del Resolver. | Registrare regole approvate e collaudi dedicati. Accettazione operativa e riconciliazione quantitativa restano aperte. |
+
+Le pendenze S048 e S049 già elencate nel §7.1 restano aperte.
+Riconciliazioni tecniche 12/18 (66,67%), quantitative 0/18 e STEP 275
+al 50%. Consuntivo S049 da determinare.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -513,10 +530,11 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa operativo S049: consolidamento parziale RC13, §7.1.
-Punto di ripresa tecnico: modello canonico delle consociazioni in
-RC13 (V1-09), da
-[INF-AGR-001 §11.3](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#113-consociazioni-canoniche-e-decisioni-aperte).
+Punto di ripresa operativo S049: consolidamento dell’avanzamento RC13
+sulle consociazioni canoniche, §7.1.
+Punto di ripresa tecnico RC13 (V1-09): contributo degli esiti e dei dati
+mancanti al punteggio delle raccomandazioni, da
+[INF-AGR-001 §11.6](../02_infrastrutture/INF-AGR-001_Motori_Agronomici.md#116-migrazione-e-collaudo-integrato-delle-consociazioni-canoniche).
 
 Riferimenti delle ricognizioni precedenti:
 
