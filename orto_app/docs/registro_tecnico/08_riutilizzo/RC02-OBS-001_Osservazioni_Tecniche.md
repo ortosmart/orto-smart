@@ -735,3 +735,194 @@ L'ambiente remoto rimane NV.
 Nessuna famiglia residua integralmente chiusa.
 Nessuna nuova non conformita formalmente approvata.
 Nessuna variazione quantitativa PERT.
+
+## 10. Integrazione Write Authority nei domini - S048
+
+Data consolidamento: 27/11/2026.
+
+Baseline sorgenti:
+d1de8f659b52605aa52941ea33e920db5d684bd7.
+
+Perimetro: RC02.07.01-RC02.07.05.
+
+Le osservazioni seguenti consolidano le evidenze
+acquisite durante la ricognizione dei domini.
+
+Le schede proprietarie delle conoscenze sono:
+
+- INF-WA-003: integrazione tecnica nei domini.
+- TST-RC02-003: evidenze dei collaudi.
+
+Le osservazioni storiche OBS1-OBS360
+rimangono integralmente conservate.
+
+### 10.1. Inventario trasversale
+
+| ID | Livello | Osservazione |
+|---|---|---|
+| OBS361 | E3 | Individuati 19 repository applicativi e 17 siti di invocazione RPC |
+| OBS362 | E3 | Individuati 58 nomi RPC distinti: 53 espliciti e cinque dinamici del registro mutazioni |
+| OBS363 | E3 | Cinque repository di dominio dispongono di provider della Write Authority |
+| OBS364 | E3 | Ricerca statica delle scritture dirette nei repository senza corrispondenze esplicite; percorsi indiretti non esclusi |
+| OBS365 | E3 | Individuate 27 mutazioni del Catalogo distribuite in nove famiglie |
+| OBS366 | E3 | Catalog Authority distinta dalla Write Authority di profilo |
+| OBS367 | E3 | Pianificazione dispone di cinque mutazioni, cinque operazioni dinamiche registrate e tre RPC accessorie |
+| OBS368 | NV | Completezza dei percorsi indiretti, autorizzazioni effettive e integrazioni trasversali da approfondire |
+
+Riferimenti: INF-WA-003, FLT-INV-001,
+INF-WA-001, INF-WA-002.
+
+Le evidenze relative al registro mutazioni
+sono condivise con RC05.
+
+### 10.2. Dominio Orti
+
+| ID | Livello | Osservazione |
+|---|---|---|
+| OBS369 | E3 | Due mutazioni autoritative SQL disponibili: create_garden e update_garden |
+| OBS370 | E3 | Creazione integrata nel repository con 14 parametri riconciliati e cinque esiti gestiti |
+| OBS371 | E3 | update_garden dispone di 17 parametri e otto esiti; integrazione repository e UI non individuata |
+| OBS372 | E3 | Modello Garden rappresenta sei dei 14 campi della struttura esaminata; otto campi territoriali e descrittivi da valutare |
+| OBS373 | E3 | Creazione protetta mediante provider lease, controllo profilo e gestione degli esiti non determinabili |
+| OBS374 | E3 | GardenPage prevede ricaricamento dopo il percorso di creazione nel medesimo contesto |
+| OBS375 | E3 | Copertura strutturale degli esiti SQL-Flutter pari a 5/13; non equivalente alla maturita funzionale |
+| OBS376 | E3 | Individuati otto file pertinenti e 57 dichiarazioni di test; nessuna nuova esecuzione mirata Orti |
+| OBS377 | NV | Modifica, conflitti, lifecycle, dipendenze della disattivazione e integrazione reale da completare o verificare |
+
+Riferimenti: INF-WA-003 capitolo 6,
+TST-RC02-003 capitolo 3.
+
+Macroblocco proprietario: V1-05.
+Riconciliazione: RC02.07.03.
+
+Riutilizzare le RPC e le infrastrutture esistenti.
+
+Non e stata dimostrata la necessita
+di nuove RPC per le operazioni esaminate.
+
+### 10.3. Dominio Aiuole
+
+| ID | Livello | Osservazione |
+|---|---|---|
+| OBS378 | E3 | Cinque mutazioni autoritative disponibili e integrate nel repository e nelle interfacce |
+| OBS379 | E3 | Riconciliati 47/47 parametri, 20/20 informazioni Write Authority e quattro versioni attese |
+| OBS380 | E3 | Copertura strutturale degli esiti SQL-Flutter pari a 36/39 |
+| OBS381 | E3 | BED-CON-01: change_bed_geometry non gestisce in Flutter blocked_by_plantings |
+| OBS382 | E3 | BED-CON-02: change_bed_geometry non gestisce in Flutter blocked_by_confirmed_plans |
+| OBS383 | E3 | BED-CON-03: correct_bed_geometry non gestisce in Flutter blocked_by_plantings |
+| OBS384 | E3 | Esiti geometrici mancanti possono essere interpretati dal parser come violazioni del protocollo |
+| OBS385 | NV | Conseguente classificazione UI del rifiuto determinato come esito non determinabile da collaudare |
+| OBS386 | E3 | Modelli aiuola e geometria, CivilDate e risultati tipizzati disponibili e riutilizzabili |
+| OBS387 | E3 | Definizione riconciliata di change_bed_geometry presente localmente e non distribuita al remoto alla verifica del 27/11/2026 |
+| OBS388 | E3 | GardenMap non presenta ricaricamento automatico individuato al rientro dal dettaglio aiuola |
+| OBS389 | NV | Accessibilita delle aiuole inattive, dipendenze operative e protezione delle pianificazioni nella correzione geometrica da verificare |
+| OBS390 | E3 | Individuati 15 file pertinenti e 220 dichiarazioni di test; nessuna nuova esecuzione mirata Aiuole |
+
+Riferimenti: INF-WA-003 capitolo 7,
+TST-RC02-003 capitolo 4.
+
+Macroblocco proprietario: V1-06.
+Riconciliazione: RC02.07.04.
+
+Le tre difformita contrattuali rappresentano
+tre combinazioni RPC-esito e due nomi di stato.
+
+Le conseguenze applicative non costituiscono
+ulteriori difformita indipendenti.
+
+La formalizzazione delle non conformita
+rimane riservata a RC02.08.
+
+Le verifiche temporali, spaziali e geometriche
+sono condivise con RC08, RC14 e RC15.
+
+### 10.4. Dominio Stagioni
+
+| ID | Livello | Osservazione |
+|---|---|---|
+| OBS391 | E3 | Tre RPC autoritative disponibili e integrate nel repository: create_season, update_season e activate_season |
+| OBS392 | E3 | Riconciliati 27/27 parametri, 12/12 informazioni Write Authority e due versioni attese |
+| OBS393 | E3 | Corrispondenza completa dei 21 esiti contrattuali SQL-Flutter |
+| OBS394 | E3 | Tre mutazioni prive di interfacce applicative individuate nel perimetro esaminato |
+| OBS395 | E3 | Provider Write Authority disponibile nel repository; collegamento ai futuri flussi UI da integrare |
+| OBS396 | E3 | Creazione stagione inattiva e unicita anno per orto previste dalle definizioni SQL |
+| OBS397 | E3 | Attivazione e disattivazione precedente strutturate nella stessa operazione transazionale SQL |
+| OBS398 | E3 | Indice univoco parziale sulla stagione attiva e trigger condiviso di versionamento presenti nella definizione originaria |
+| OBS399 | E3 | Modello Season rappresenta nove campi e tutti i cinque campi modificabili |
+| OBS400 | E3 | Distinzione tra stagione consultata e stagione attiva preservata dalla navigazione esaminata |
+| OBS401 | E3 | Individuati cinque file pertinenti e 59 dichiarazioni di test, comprese 22 dichiarazioni repository |
+| OBS402 | E4 | Collaudo mirato SeasonRepository superato: 33/33 casi in 12 secondi mediante provider e risposte simulate |
+| OBS403 | E4 | Asserzioni repository verificate sui 27 parametri, 21 esiti e quattro casi di protocollo non valido |
+| OBS404 | NV | Test espliciti senza provider per update e activate non individuati; protezioni condivise da approfondire |
+| OBS405 | NV | Atomicita effettiva, concorrenza, identita delle risposte, assenza stagione attiva e integrazione reale da verificare |
+
+Riferimenti: INF-WA-003 capitolo 8,
+TST-RC02-003 capitolo 5.
+
+Macroblocco proprietario: V1-07.
+Riconciliazione: RC02.07.05.
+
+I 33 casi eseguiti appartengono alla suite
+generale esistente e non sono nuovi test.
+
+Le verifiche residue SEA-T01-SEA-T10
+sono conservate in TST-RC02-003.
+
+Le evidenze del trigger condiviso
+sono da riutilizzare in RC04.
+
+### 10.5. Riconciliazione complessiva intermedia
+
+| ID | Livello | Osservazione |
+|---|---|---|
+| OBS406 | E3 | Nei tre domini riconciliati sono disponibili dieci mutazioni SQL, nove integrazioni repository e sei integrazioni UI |
+| OBS407 | E3 | Corrispondenza di 88/88 parametri delle nove mutazioni integrate e 62/73 combinazioni contrattuali complessive |
+| OBS408 | E3 | Individuati 15 titoli di test PlanningRouteIntegration pertinenti al lifecycle delle route effettive |
+| OBS409 | NV | Asserzioni complete dei test lifecycle, integrazione reale e comportamento remoto da verificare |
+| OBS410 | E4 | Baseline generale S048 superata: flutter analyze senza problemi e flutter test 1956/1956 PASS |
+
+Riferimenti: INF-WA-003 capitolo 13,
+TST-RC02-003 capitoli 5, 9, 10 e 11.
+
+Collegamento storico: OBS343.
+
+La presenza dei test PlanningRouteIntegration
+aggiorna la ricognizione precedente.
+
+La verifica completa delle relative asserzioni
+rimane assegnata a RC02.07.09.
+
+Le osservazioni OBS324-OBS342 relative
+all'infrastruttura delle route rimangono valide.
+
+Le evidenze dei collaudi condivisi con RC01,
+RC03, RC04, RC05 e RC17 non devono essere
+conteggiate nuovamente come lavoro indipendente.
+
+### 10.6. Stato del consolidamento intermedio al 27/11/2026
+
+- Osservazioni storiche conservate: 360.
+- Nuove osservazioni consolidate: 50.
+- Osservazioni complessive: 410.
+- Domini riconciliati: Orti, Aiuole e Stagioni.
+- RC02.07: cinque sottoblocchi completati su dieci.
+- RC02: sei sottoblocchi completati su dieci.
+
+Le annotazioni provvisorie dei domini
+sono state consolidate per famiglie di evidenza.
+
+I dettagli tecnici e le verifiche residue
+rimangono nelle schede proprietarie.
+
+Non utilizzare il numero delle osservazioni
+come misura della maturita funzionale.
+
+Nessuna nuova non conformita formalizzata.
+
+Nessuna variazione quantitativa A/B approvata.
+
+Nessuna nuova migrazione applicata.
+
+Nessuna modifica funzionale introdotta.
+
+L'accettazione operativa rimane aperta.

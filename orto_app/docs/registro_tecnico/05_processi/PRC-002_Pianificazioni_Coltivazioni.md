@@ -70,6 +70,46 @@ i rispettivi contratti e responsabilita.
 Non presumere che il journal sia gia integrato
 in tutti gli altri domini.
 
+### 3.1. Journal, ricevute e riconciliazione — RC05, S048
+
+Il percorso è integrato in Pianificazione stagionale per creazione,
+modifica, conferma, annullamento ed esecuzione. Flutter prepara il
+journal locale, registra l'intento e salva l'impronta della richiesta
+prima di invocare la mutazione. L'identità persistita esclude client,
+sessione e token del lease.
+
+Gli stati locali inFlight, uncertain e reconciling bloccano l'avvio di
+una nuova mutazione nello stesso ambito. Il journal conserva le voci
+illeggibili o incompatibili e blocca il recupero.
+
+Il registro PostgreSQL distingue PENDING, COMPLETED e CLOSED. Il
+passaggio da PENDING a uno stato terminale preserva l'identità
+dell'operazione. Uno stato terminale non può essere riaperto.
+
+Verifica esito recupera la ricevuta terminale senza invocare di nuovo
+la mutazione. Flutter valida la correlazione, aggiorna i dati della
+schermata e rimuove la voce corrispondente dal journal. La chiusura
+dell'intento dispone di una RPC e di un metodo di trasporto. Nei
+sorgenti applicativi esaminati il metodo non è collegato a un'azione
+della schermata.
+
+I comportamenti specifici collaudati sono E4 e sono documentati in
+[TST-RC02-003](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md).
+Il collaudo integrato sulla baseline corrente resta NV.
+
+### 3.2. Conclusione tecnica RC05 — S048
+
+Ricognizione tecnica conclusa e approvata il 27/11/2026.
+La ricognizione riguarda il journal e la riconciliazione delle cinque
+mutazioni di Pianificazione stagionale. La riesecuzione Flutter
+ha superato 182/182 test mirati. I comportamenti specifici collaudati
+sono E4. Il collaudo integrato sulla baseline corrente e l'ambiente
+remoto restano NV. La chiusura dell'intento resta da integrare
+nella schermata.
+
+Riconciliazioni tecniche concluse: 5/18. Riconciliazioni quantitative
+concluse: 0/18. Punto di ripresa alla conclusione di RC05: RC06 — Backup e ripristino.
+
 ## 4. Evidenze S045
 
 Cinque mutazioni collaudate con Edge

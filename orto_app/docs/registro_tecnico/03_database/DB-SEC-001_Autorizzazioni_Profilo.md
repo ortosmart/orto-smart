@@ -220,6 +220,53 @@ L'esposizione effettiva mediante
 Data API e il comportamento remoto
 rimangono da verificare.
 
+### 11.1. Verifica RC03 del catalogo PostgreSQL locale — S048
+
+Data: 27/11/2026. Baseline sorgenti:
+d1de8f659b52605aa52941ea33e920db5d684bd7.
+Ambiente: PostgreSQL nel container locale supabase_db_orto_app.
+Il registro del database riporta 48 migrazioni, fino alla 20261125151100.
+Le interrogazioni di catalogo sono state eseguite in transazioni di sola
+lettura, terminate con ROLLBACK.
+
+| Controllo | Evidenza locale |
+|---|---|
+| RLS | 38 tabelle in public e 3 in private con RLS attiva. Delle 44 tabelle individuate nelle dichiarazioni delle migrazioni, tre tabelle legacy del Catalogo sono state eliminate dal cutover 20260923154831. |
+| Policy | 40 policy in public, di cui 37 SELECT, 2 UPDATE e 1 INSERT. Le migrazioni rimuovono quattro policy di scrittura su Orti e Stagioni e tre policy SELECT con le tabelle legacy del Catalogo. |
+| Profili e operatori | Sei policy per authenticated confermate. I privilegi rilevati comprendono UPDATE su profiles.display_name e su workers.display_name, workers.notes e workers.is_active, oltre a INSERT sulle otto colonne di workers. |
+| EXECUTE in public | Su 103 funzioni, authenticated dispone di EXECUTE su 103 e anon su una sola, la funzione trigger set_updated_at_and_row_version(). Le nove RPC di edit lock e takeover risultano eseguibili da authenticated e prive di EXECUTE per anon. |
+| EXECUTE in private | Su 68 funzioni, authenticated dispone di EXECUTE su 7 e anon su nessuna. |
+
+Fonti della verifica: pg_class, pg_namespace, pg_policies, pg_proc,
+information_schema.column_privileges e has_function_privilege.
+La concessione EXECUTE sulla funzione trigger descrive il privilegio
+SQL rilevato. L'esposizione effettiva tramite Data API resta NV, come
+lo stato remoto. NC-RC01-001 rimane aperta con priorità P1.
+
+### 11.2. Configurazione Data API locale — S048
+
+Nel container PostgREST di orto_app, PGRST_DB_SCHEMAS indica public e
+graphql_public. PGRST_DB_EXTRA_SEARCH_PATH indica public ed extensions.
+
+Le richieste GET senza credenziali a /rest/v1/ e /auth/v1/health sul
+gateway locale hanno restituito HTTP 200. PostgreSQL, Auth e Kong
+risultavano operativi al momento del controllo.
+
+Le evidenze riguardano la configurazione runtime e la raggiungibilità
+dei servizi. La verifica funzionale delle singole operazioni via Data
+API e lo stato remoto restano NV.
+
+### 11.3. Conclusione tecnica RC03 — S048
+
+Ricognizione tecnica conclusa e approvata il 27/11/2026.
+Le evidenze dei §§11.1–11.2 coprono il catalogo PostgreSQL installato,
+i privilegi rilevati e la configurazione runtime della Data API locale.
+La verifica funzionale delle singole operazioni via Data API e lo stato
+remoto restano NV. NC-RC01-001 resta aperta con priorità P1.
+
+Riconciliazioni tecniche concluse: 3/18. Riconciliazioni quantitative
+concluse: 0/18. Riconciliazione successiva alla chiusura di RC03: RC04, Versioni e concorrenza.
+
 ## 12. Riutilizzo e collegamenti
 
 RIUTILIZZARE:

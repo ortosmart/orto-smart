@@ -8,12 +8,23 @@
 - Baseline: 20649de7474765bd1c293b20bfcedab0a9493a14
 - Stato: inventario iniziale
 
+- Sessione aggiornamento: S048
+- Data aggiornamento: 27/11/2026
+- Baseline aggiornamento: d1de8f659b52605aa52941ea33e920db5d684bd7
+
 ## 1. Consistenza
 
 File rilevati nella directory lib: 155.
 
 Il numero di file non rappresenta una misura
 della maturita funzionale dell'applicazione.
+
+### 1.1. Inventario delle mutazioni S048
+
+- Repository applicativi: 19.
+- Siti di invocazione RPC: 17.
+- Nomi RPC distinti: 58, di cui 53 espliciti e 5 dinamici.
+- Provider della Write Authority: 5.
 
 ## 2. Infrastrutture disponibili
 
@@ -83,6 +94,9 @@ Coltivazioni:
 - Percorsi selezionati disponibili.
 - Verifiche agronomiche e operative da consolidare.
 
+Per la copertura di Orti, Aiuole e Stagioni e per le integrazioni
+residue consultare [INF-WA-003](../02_infrastrutture/INF-WA-003_Integrazione_Write_Authority_Domini.md).
+
 ## 5. Navigazione
 
 | Sezione | Stato rilevato |
@@ -101,6 +115,8 @@ alla parte introduttiva, 1 sezione su 10.
 Consultare:
 
 ../02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md
+
+La ricognizione S048 ha censito 27 mutazioni del Catalogo Agronomico.
 
 ## 7. Motori agronomici
 

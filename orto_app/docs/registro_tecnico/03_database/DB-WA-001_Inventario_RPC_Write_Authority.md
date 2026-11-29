@@ -2,15 +2,15 @@
 
 ## 1. Identificazione
 
-- Versione: 1.1.
+- Versione: 1.2.
 - Sessione originaria: S046.
-- Sessione aggiornamento: S047.
-- Data: 26/11/2026.
+- Sessione aggiornamento: S048.
+- Data: 27/11/2026.
 - Origine: RC02, controlli 01.2 e 01.3.
-- Aggiornamento: RC02, controllo 06.
+- Aggiornamento: RC02, consolidamento intermedio del controllo 07.
 - Macroblocco principale: V1-02.
 - Baseline Git originaria: 20649de7474765bd1c293b20bfcedab0a9493a14.
-- Baseline Git aggiornamento: 39665b458221b69c469ebe1d16a686312af79320.
+- Baseline Git aggiornamento: d1de8f659b52605aa52941ea33e920db5d684bd7.
 - Ambiente verificato: PostgreSQL locale.
 - Evidenza strutturale: E3.
 - Collaudo integrato reale Flutter-PostgreSQL: NV.
@@ -22,6 +22,7 @@
 |---|---|---|---|
 | 1.0 | S046 | 26/11/2026 | Inventario originario RPC |
 | 1.1 | S047 | 26/11/2026 | Correzione denominazioni Takeover e aggiornamento verifiche |
+| 1.2 | S048 | 27/11/2026 | Collegamento della ricognizione parziale di Orti, Aiuole e Stagioni |
 
 ## 2. Risultato della ricerca
 
@@ -179,7 +180,7 @@ conservato in una scheda dedicata.
 | Corpi delle nove RPC | Ricognizione strutturale eseguita |
 | Validazioni interne delle RPC | Analisi strutturale eseguita |
 | Ridefinizione RPC request | Verificata strutturalmente |
-| Integrazione con domini | Da completare in RC02.07 |
+| Integrazione con domini | Fotografia intermedia S048: RC02.07 parziale, con ricognizione di Orti, Aiuole e Stagioni acquisita |
 | Collaudi funzionali specifici SQL | Da completare |
 | Collaudi Flutter mirati | 116/116 PASS |
 | Collaudo integrato reale | NV |
@@ -227,6 +228,13 @@ in INF-WA-002 e TST-RC02-002.
 
 Il livello complessivo rimane E3.
 
+INF-WA-003 documenta 10 mutazioni SQL di Orti, Aiuole e Stagioni
+e la relativa integrazione in Flutter. Il conteggio delle 12 funzioni
+nelle sezioni precedenti si riferisce al perimetro della ricerca
+originaria sulle RPC e sugli helper della Write Authority.
+TST-RC02-003 raccoglie le evidenze di collaudo dei domini.
+Il collaudo integrato reale e l'ambiente remoto restano NV.
+
 ## 8. Vincoli di riutilizzo
 
 Utilizzare le RPC esistenti
@@ -262,6 +270,7 @@ Documenti di approfondimento:
 
 - [INF-WA-001](../02_infrastrutture/INF-WA-001_Inventario_Write_Authority.md).
 - [INF-WA-002](../02_infrastrutture/INF-WA-002_Infrastruttura_Flutter_Write_Authority.md).
+- [INF-WA-003](../02_infrastrutture/INF-WA-003_Integrazione_Write_Authority_Domini.md).
 - [DB-WA-002](DB-WA-002_Struttura_Edit_Lock.md).
 - [DB-WA-003](DB-WA-003_Helper_Autorita_Scrittura.md).
 - [DB-WA-004](DB-WA-004_Acquisizione_Rilascio_Lock.md).
@@ -270,6 +279,7 @@ Documenti di approfondimento:
 - [DB-WA-007](DB-WA-007_Lifecycle_Contratti_RPC.md).
 - [TST-RC02-001](../06_collaudi/TST-RC02-001_Evidenze_Strutturali_SQL.md).
 - [TST-RC02-002](../06_collaudi/TST-RC02-002_Evidenze_Collaudi_Flutter.md).
+- [TST-RC02-003](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md).
 - [RC02-OBS-001](../08_riutilizzo/RC02-OBS-001_Osservazioni_Tecniche.md).
 - [RC02_Stato_Parziale](../08_riutilizzo/RC02_Stato_Parziale.md).
 

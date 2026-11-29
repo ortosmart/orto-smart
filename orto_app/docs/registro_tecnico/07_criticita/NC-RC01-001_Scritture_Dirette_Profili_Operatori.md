@@ -218,6 +218,24 @@ sono gia comprese nelle stime residue.
 
 Nessuna variazione approvata.
 
+### Approfondimento statico S048 — RC02.08
+
+- Data: 27/11/2026.
+- Baseline Git esaminata: d1de8f659b52605aa52941ea33e920db5d684bd7.
+- Evidenza strutturale: E3.
+- Collaudo funzionale specifico e verifica remota: NV.
+
+Il confronto con la migrazione iniziale e i sorgenti Flutter conferma
+il perimetro strutturale dei cinque percorsi del §3. Le policy RLS
+verificano la proprietà del profilo. I percorsi diretti esaminati non
+richiedono un lease. I trigger di aggiornamento incrementano row_version
+senza confrontarla con una versione attesa.
+
+Nei sorgenti Flutter esaminati non sono emerse chiamate dirette di
+scrittura a profiles o workers. Restano da verificare negli ambienti
+pertinenti i privilegi effettivi, il comportamento tramite Data API e
+lo stato remoto. La non conformità resta aperta con priorità P1.
+
 ## 11. Stato conclusivo
 
 - Non conformita: APERTA.

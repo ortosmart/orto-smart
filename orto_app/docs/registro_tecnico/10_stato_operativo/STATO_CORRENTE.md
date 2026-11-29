@@ -368,6 +368,40 @@ Inventario degli 11 documenti con modifiche locali preesistenti:
 Le registrazioni RC07–RC10, l'indicatore tecnico 10/18 e i
 consuntivi S048 già verificati nel Coordinamento sono riscontri acquisiti.
 
+#### Stato aggiornato al 29/11/2026 — STEP 06.01
+
+La rilevazione del 28/11/2026 su `671b09a` è conservata sopra come
+fotografia storica. La presente rilevazione S048 si riferisce a `0f2fb65`,
+pubblicato su `origin/main` e verificato dopo il push. Alla rilevazione
+lo staging era vuoto e gli 11 documenti dell'inventario erano modificati
+solo nel working tree.
+
+| Riferimento e stato | Documenti, Git e Coordinamento | Prossima azione e responsabile | Condizione e criterio di verifica |
+|---|---|---|---|
+| S048 · STEP 275. Correzione README §§8.2 e 8.4 risolta per GitHub. | Correzioni incluse in `0f2fb65`. | Nessuna azione residua per GitHub. | Risoluzione verificata nel commit pubblicato e nel riferimento remoto effettivo. |
+| S048 · STEP 275. Primo versionamento di `AGENTS.md` risolto per GitHub. | File tracciato e pubblicato in `0f2fb65`. L'eventuale registrazione specifica della procedura nel Coordinamento resta da valutare secondo pertinenza. | Titolare. Valutare l'eventuale registrazione. | Se pertinente e autorizzata, verificare la registrazione dopo il salvataggio. Pubblicazione GitHub già verificata. |
+| S048 · STEP 275. Pubblicazione documentale residua aperta. | Gli 11 documenti classificati sotto sono fuori da `0f2fb65`. Staging vuoto, commit e push residui. Sincronizzazione delle singole evidenze da verificare dove pertinente. | Codex. Proporre il perimetro dei blocchi da versionare e verificare le registrazioni pertinenti. | Alla successiva attività autorizzata. Verificare per ciascun blocco la coerenza delle evidenze e la pubblicazione, oppure la destinazione alternativa documentata e approvata. Un rinvio resta visibile nel checkpoint. |
+| S048 · RC10. Osservazione Aiuole aperta. | INF-CAT-001 §2.14 è pubblicato in `1cd7df5`. Il Coordinamento registra la conclusione tecnica di RC10. Riproducibilità e causa sono NV. | Codex. Acquisire evidenze sulla riproducibilità e sulla causa. | Quando autorizzato, documentare il contesto di riproduzione, l'esito e le verifiche residue. |
+| S048 · RC02.08. NC-RC01-001 aperta, P1. | Il diff locale di NC-RC01-001 contiene l'approfondimento statico E3. Collaudo specifico e verifica remota sono NV. Sincronizzazione dell'approfondimento da verificare dove pertinente. | Codex. Proporre le verifiche residue per la criticità. | Dopo autorizzazione, documentare gli esiti del collaudo specifico e della verifica remota. Chiudere la criticità solo con evidenze adeguate e approvazione. |
+| S048 · STEP 275. Accettazione operativa aperta dove pertinente e riconciliazione quantitativa a 0/18. | RC-REG-001 e checkpoint S048 pubblicati in `671b09a`. Il Coordinamento conferma il riepilogo tecnico. Decisioni operative ed esiti quantitativi da registrare quando acquisiti. | Titolare. Approvare le decisioni e gli esiti applicabili. | Quando le evidenze sono disponibili, verificare l'accettazione esplicita dove applicabile e l'esito quantitativo approvato, con criterio e fonte. |
+
+Classificazione degli 11 documenti residui:
+
+- **Attestazioni RC03–RC06:** `DB-SEC-001`, `DB-VER-001`,
+  `PRC-002` e `DB-MIG-001` (§§3.1–3.3). Preservare limiti
+  delle prove, baseline e punti di ripresa storici.
+- **Inventari e collaudi Write Authority:** `INF-WA-001`,
+  `DB-WA-001`, `FLT-INV-001` e `TST-RC02-002`. Consolidare
+  i richiami alle schede già pubblicate INF-WA-003 e TST-RC02-003,
+  qualificare come storici il remoto 34/48 e gli stati intermedi
+  RC02.07, e mantenere i 33 test Stagioni inclusi nella suite generale.
+- **Criticità P1:** `NC-RC01-001`. Preservare l'evidenza statica
+  RC02.08 e lo stato aperto della criticità.
+- **Osservazioni e chiusura RC02:** `RC02-OBS-001` e
+  `RC02_Stato_Parziale`. Conservare OBS361–OBS410 e l'attestazione
+  10/10. Identificare gli stati parziali e il rinvio a RC03 come
+  fotografie storiche. Il punto di ripresa corrente è RC11.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.

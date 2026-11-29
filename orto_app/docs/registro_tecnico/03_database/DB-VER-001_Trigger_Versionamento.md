@@ -74,6 +74,34 @@ Non sono stati rilevati trigger
 INSERT non interni sulle tre
 tabelle esaminate.
 
+### 4.1. Verifica RC04 del catalogo PostgreSQL locale — S048
+
+Data: 27/11/2026. Baseline sorgenti:
+d1de8f659b52605aa52941ea33e920db5d684bd7.
+Il database locale registra 48 migrazioni, fino alla 20261125151100.
+La verifica ha interrogato pg_trigger, pg_class, pg_namespace, pg_proc
+e pg_attribute in una transazione di sola lettura terminata con ROLLBACK.
+
+Il catalogo contiene 27 trigger BEFORE UPDATE per riga nello schema
+public associati a public.set_updated_at_and_row_version(), tutti
+abilitati in modalità ordinaria (O). Il conteggio corrisponde alle
+30 dichiarazioni delle migrazioni, dedotti i tre trigger eliminati
+con le tabelle legacy del Catalogo. Il trigger di crops deriva dalla
+rinomina di catalog_crops_s030.
+
+La funzione installata è SECURITY INVOKER, con search_path vuoto.
+Imposta updated_at a now() e row_version al valore precedente più uno.
+
+season_plans e planned_plantings hanno una colonna row_version.
+Il catalogo non mostra trigger utente installati su queste due tabelle.
+Per planned_plantings, le definizioni SQL esaminate incrementano
+esplicitamente la versione in modifica, conferma, annullamento ed
+esecuzione.
+
+La verifica attesta le definizioni installate. Concorrenza effettiva,
+incrementi a runtime, rollback delle mutazioni e ambiente remoto
+restano NV.
+
 ## 5. Limiti del versionamento
 
 Incrementare row_version
@@ -117,6 +145,28 @@ non previsti dal contratto.
 Il comportamento effettivo delle RPC
 deve essere verificato nella RC04.
 
+### 6.1. Controllo della versione attesa nelle mutazioni — RC04, S048
+
+Confronto statico delle definizioni SQL nella baseline sorgenti
+d1de8f659b52605aa52941ea33e920db5d684bd7.
+
+| Perimetro | Mutazioni esaminate | Lock a livello di riga e confronto con expected_row_version | Predicato di versione anche nell'UPDATE |
+|---|---:|---:|---:|
+| Orti, Aiuole, Stagioni e Coltivazioni | 9 | 9/9 | 9/9 |
+| Catalogo | 18 | 18/18 | 6/18 |
+| Pianificazione | 4 | 4/4 | 4/4 |
+| Totale | 31 | 31/31 | 19/31 |
+
+Per Pianificazione sono state esaminate le funzioni che modificano le
+righe per aggiornamento, conferma, annullamento ed esecuzione, richiamate
+dai wrapper introdotti nella migrazione 20261125151000. Le altre dodici
+mutazioni del Catalogo verificano la versione nel corpo della funzione.
+
+I conteggi descrivono il perimetro esaminato. La verifica effettiva con
+transazioni concorrenti, gli incrementi a runtime, il rollback delle
+mutazioni e lo stato remoto restano NV. NC-RC01-001 resta aperta (P1)
+per le scritture dirette di profili e operatori.
+
 ## 7. Osservazioni aperte
 
 - Controllo delle versioni attese.
@@ -134,6 +184,40 @@ NC-RC01-001.
 La verifica strutturale del trigger
 non dimostra la protezione completa
 dalle scritture concorrenti.
+
+### 7.1. Collaudi riutilizzabili — RC04, S048
+
+Lo [script SQL S045](../../../supabase/tests/s045_planned_planting_mutation_lifecycle.sql)
+contiene asserzioni sul conflitto di versione in Pianificazione.
+Il caso attende version_conflict e verifica che il conteggio delle
+coltivazioni, la versione della pianificazione e il collegamento
+alla coltivazione già creata rimangano invariati. Il ROLLBACK finale
+ripulisce i dati di collaudo.
+
+I test Flutter dei repository di Aiuole, Stagioni, Pianificazione e
+Coltivazioni verificano la gestione di version_conflict con risposte
+simulate. Per Aiuole sono presenti anche asserzioni sull'assenza di
+un nuovo tentativo automatico.
+
+La ricognizione S048 ha esaminato le asserzioni esistenti. In questo
+passaggio non sono stati eseguiti test. Concorrenza tra transazioni,
+incrementi effettivi a runtime, atomicità e rollback di una mutazione
+fallita restano NV sulla baseline corrente. Lo stato remoto resta NV.
+
+### 7.2. Conclusione tecnica RC04 — S048
+
+Ricognizione tecnica conclusa e approvata il 27/11/2026.
+Le evidenze dei §§4.1, 6.1 e 7.1 comprendono i 27 trigger installati
+nel PostgreSQL locale, il confronto statico delle 31 mutazioni e le
+asserzioni di collaudo riutilizzabili. L'evidenza strutturale resta E3.
+
+Concorrenza tra transazioni, incrementi effettivi a runtime, atomicità,
+rollback delle mutazioni fallite e stato remoto restano NV.
+NC-RC01-001 resta aperta con priorità P1.
+
+Riconciliazioni tecniche concluse: 4/18. Riconciliazioni quantitative
+concluse: 0/18. Riconciliazione successiva alla chiusura di RC04: RC05, Journal, ricevute e
+riconciliazione.
 
 ## 8. Riutilizzo
 

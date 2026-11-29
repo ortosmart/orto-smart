@@ -2,9 +2,10 @@
 
 ## 1. Identificazione
 
-- Versione: 1.0.
+- Versione: 1.1.
 - Sessione: S047.
 - Data: 26/11/2026.
+- Aggiornamento documentale: S048, 27/11/2026.
 - Origine: RC02, controllo 06.
 - Macroblocco principale: V1-02.
 - Baseline Git: 39665b458221b69c469ebe1d16a686312af79320.
@@ -1127,6 +1128,10 @@ Nessuna variazione quantitativa PERT.
 Il consolidamento definitivo richiede
 verifica documentale, indicizzazione
 e versionamento Git.
+
+Le evidenze dei domini raccolte in S048 sono documentate in [TST-RC02-003](TST-RC02-003_Evidenze_Collaudi_Domini.md).
+I 33/33 test mirati Stagioni sono già inclusi nella suite generale
+Flutter da 1.956 test.
 
 ## 17. Tracciabilita dei sorgenti e ripetibilita
 

@@ -125,6 +125,65 @@ Ripristino funzionale completo: non ancora verificato.
 
 Non disponibile un hash precedente per confronto.
 
+### 3.1. Verifica di integrità RC06 — S048
+
+Il 27/11/2026 è stata verificata in sola lettura la copia del backup
+S045 indicata nel §3. La dimensione rilevata è 1.480.696 byte.
+Lo SHA-256 calcolato coincide con quello registrato il 26/11/2026:
+
+`7665D6FE737292625B5D18B0F1A3A662E4E86B0AA5B2959D4B603250048825E3`
+
+La leggibilità mediante pg_restore è documentata nella verifica
+precedente. Il ripristino funzionale resta NV. ACC-A03 richiede un
+collaudo di ripristino in ambiente isolato.
+
+### 3.2. Collaudo del ripristino PostgreSQL isolato — RC06, S048
+
+Il 27/11/2026 pg_restore 17.6 ha letto l'indice del backup S045
+(1.780 voci, 89 voci TABLE DATA). Il dump è stato prodotto da
+PostgreSQL 17.6.
+
+Il ripristino è stato eseguito in un cluster nuovo con l'immagine
+locale public.ecr.aws/supabase/postgres:17.6.1.127. Il container aveva
+dati temporanei separati, rete disabilitata e nessuna porta pubblicata.
+La preparazione ha richiesto ruoli locali e il precaricamento delle
+estensioni PostgreSQL. Il tentativo con ripristino dei proprietari
+si è fermato sul cambio di proprietario di un event trigger.
+
+L'esecuzione con --exit-on-error, --single-transaction e --no-owner
+ha completato il ripristino di schema e dati con codice di uscita 0.
+Le interrogazioni successive in sola lettura hanno rilevato:
+
+| Controllo | Valore |
+|---|---:|
+| Tabelle public | 38 |
+| Tabelle auth | 23 |
+| Tabelle storage | 10 |
+| Tabelle supabase_migrations | 2 |
+| Migrazioni registrate | 45 |
+| Ultima migrazione registrata | 20261105000000 |
+| Righe profiles | 1 |
+| Righe gardens | 1 |
+| Righe seasons | 0 |
+| Righe planned_plantings | 0 |
+
+Il container e lo spazio dati temporaneo sono stati rimossi.
+Il file di backup e lo stack Orto Smart sono rimasti invariati.
+Il ripristino PostgreSQL di schema e dati è verificato nel perimetro
+descritto. La fedeltà dei proprietari originali, il collaudo funzionale
+dell'app e della Data API restano NV. L'accettazione ACC-A03 resta aperta.
+
+### 3.3. Conclusione tecnica RC06 — S048
+
+Ricognizione tecnica conclusa e approvata il 27/11/2026.
+Le evidenze dei §§3.1–3.2 attestano integrità, leggibilità e ripristino
+PostgreSQL di schema e dati del backup S045 in ambiente isolato.
+La fedeltà dei proprietari originali e il funzionamento dell'app
+e della Data API restano NV. ACC-A03 resta aperta.
+
+Riconciliazioni tecniche concluse: 6/18. Riconciliazioni quantitative
+concluse: 0/18. Punto di ripresa alla conclusione di RC06: RC07 — Migrazioni e ambienti.
+
 ## 4. Procedura remota approvata come metodo
 
 Prima di qualsiasi applicazione:

@@ -2,16 +2,16 @@
 
 ## 1. Identificazione
 
-- Versione: 1.1.
+- Versione: 1.2.
 - Sessione originaria: S046.
-- Sessione aggiornamento: S047.
-- Data: 26/11/2026.
+- Sessione aggiornamento: S048.
+- Data: 27/11/2026.
 - Origine: RC02, controllo 01.
-- Aggiornamento: RC02, controllo 06.
+- Aggiornamento: RC02, consolidamento intermedio del controllo 07.
 - Macroblocco principale: V1-02.
 - Baseline Git originaria: 20649de7474765bd1c293b20bfcedab0a9493a14.
-- Baseline Git aggiornamento: 39665b458221b69c469ebe1d16a686312af79320.
-- Stato della ricognizione RC02: PARZIALE.
+- Baseline Git aggiornamento: d1de8f659b52605aa52941ea33e920db5d684bd7.
+- Stato della ricognizione RC02 alla fotografia intermedia del 27/11/2026: PARZIALE.
 - Evidenza strutturale complessiva: E3.
 - Evidenze specifiche collaudate: E4.
 - Collaudo integrato reale Flutter-PostgreSQL: NV.
@@ -23,6 +23,7 @@
 |---|---|---|---|
 | 1.0 | S046 | 26/11/2026 | Inventario originario Write Authority |
 | 1.1 | S047 | 26/11/2026 | Collegamento evidenze Flutter e correzione documentale RPC |
+| 1.2 | S048 | 27/11/2026 | Consolidamento intermedio RC02.07 per Orti, Aiuole e Stagioni |
 
 ## 2. Finalita
 
@@ -224,6 +225,15 @@ L'approfondimento dei percorsi
 autoritativi dei domini appartiene
 al controllo RC02.07.
 
+### 6.1. Evidenze S048 su Orti, Aiuole e Stagioni
+
+Nei tre domini esaminati sono state riconciliate 10 mutazioni SQL.
+Nove sono integrate nei repository Flutter e sei nell'interfaccia.
+Per le nove mutazioni integrate corrispondono 88 parametri su 88.
+Flutter copre 62 delle 73 combinazioni RPC-esito previste in SQL.
+
+La matrice e il dettaglio per dominio sono in INF-WA-003 (§11.4).
+
 ## 7. Migrazioni principali
 
 ### 7.1. Inventario originario
@@ -283,7 +293,7 @@ e approfondita in INF-WA-002.
 All'apertura della S047:
 
 - Migrazioni locali: 48/48.
-- Migrazioni remote: 34/48.
+- Migrazioni remote nella fotografia intermedia S048: 34/48. Per l'allineamento successivo vedere [DB-MIG-001 §2.1](../03_database/DB-MIG-001_Stato_Migrazioni.md#21-allineamento-supabase-remoto--rc10-s048).
 - Migrazioni non applicate al remoto: 14.
 
 Nessuna migrazione remota applicata
@@ -483,6 +493,16 @@ Non duplicare le attivita condivise
 con RC01, RC05 e le altre
 riconciliazioni pertinenti.
 
+### 10.4. Integrazioni e verifiche emerse in S048
+
+Resta da integrare update_garden in Flutter.
+Per Stagioni resta da integrare nell'interfaccia la creazione, la modifica
+e l'attivazione. Per Aiuole restano da approfondire tre combinazioni
+RPC-esito relative a blocked_by_plantings e blocked_by_confirmed_plans.
+
+Le verifiche trasversali WA-V01–WA-V15 rimangono aperte.
+La classificazione finale delle osservazioni compete a RC02.08.
+
 ## 11. Limiti
 
 ### 11.1. Consolidamento originario S046
@@ -535,7 +555,22 @@ formalmente approvata.
 
 Nessuna variazione quantitativa PERT.
 
-### 11.3. Riferimenti documentali
+### 11.3. Aggiornamento S048
+
+Il consolidamento riguarda Orti, Aiuole e Stagioni. RC02.07 è a 5/10.
+Il livello complessivo della ricognizione resta E3 e le evidenze
+specifiche collaudate sono E4. Il collaudo integrato reale e
+l'ambiente remoto restano NV.
+
+I 33 test mirati di SeasonRepository risultano superati e sono già
+compresi nella suite generale Flutter da 1.956 test. Le evidenze
+dei collaudi sono documentate in TST-RC02-003 (§11.4).
+La baseline quantitativa A/B resta invariata.
+
+### 11.4. Riferimenti documentali
+
+- [INF-WA-003](INF-WA-003_Integrazione_Write_Authority_Domini.md).
+- [TST-RC02-003](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md).
 
 - [INF-WA-002](INF-WA-002_Infrastruttura_Flutter_Write_Authority.md).
 - [DB-WA-001](../03_database/DB-WA-001_Inventario_RPC_Write_Authority.md).

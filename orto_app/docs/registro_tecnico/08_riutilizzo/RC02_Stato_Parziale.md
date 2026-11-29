@@ -3,14 +3,14 @@
 ## 1. Identificazione
 
 - Identificativo: RC02.
-- Versione: 1.2.
+- Versione: 1.3.
 - Sessione originaria: S046.
-- Sessione aggiornamento: S047.
-- Data: 26/11/2026.
+- Sessione aggiornamento: S048.
+- Data: 27/11/2026.
 - Macroblocco principale: V1-02.
 - Baseline Git originaria: 20649de7474765bd1c293b20bfcedab0a9493a14.
-- Baseline Git aggiornamento: 39665b458221b69c469ebe1d16a686312af79320.
-- Stato tecnico: IN CORSO.
+- Baseline Git aggiornamento: d1de8f659b52605aa52941ea33e920db5d684bd7.
+- Stato tecnico: CONCLUSO.
 - Stato quantitativo: APERTO.
 - Evidenza complessiva: E3.
 - Evidenze specifiche collaudate: E4.
@@ -23,6 +23,7 @@
 |---|---|---|
 | 1.1 | S046 | Consolidamento ricognizione SQL RC02.01-05 |
 | 1.2 | S047 | Consolidamento ricognizione Flutter RC02.06 |
+| 1.3 | S048 | Consolidamento intermedio RC02.07: Orti, Aiuole e Stagioni |
 
 ## 2. Oggetto
 
@@ -41,16 +42,14 @@ i relativi contratti e le verifiche ancora necessarie.
 | 03 | Helper, acquisizione e rilascio RPC | Concluso strutturalmente |
 | 04 | Heartbeat, scadenza e rinnovo | Concluso strutturalmente |
 | 05 | Lifecycle takeover | Concluso strutturalmente |
-| 06 | Controller, scheduler, scope e gate Flutter | Ricognizione conclusa; consolidamento finale pendente |
-| 07 | Integrazione nei domini | Da eseguire |
-| 08 | Approfondimento NC-RC01-001 | Da eseguire |
-| 09 | Test ed evidenze integrate | Da eseguire |
-| 10 | Conclusione tecnica | Da eseguire |
+| 06 | Controller, scheduler, scope e gate Flutter | Concluso |
+| 07 | Integrazione nei domini | Concluso: 10/10 sottoblocchi completati |
+| 08 | Approfondimento NC-RC01-001 | Ricognizione statica conclusa. Criticità P1 aperta |
+| 09 | Test ed evidenze integrate | Ricognizione documentale conclusa. Collaudo integrato corrente NV |
+| 10 | Conclusione tecnica | Concluso in S048 |
 
-Controlli formalmente conclusi: 5/10.
-Controlli con ricognizione acquisita: 6/10.
-
-Avanzamento previsto dopo la chiusura RC02.06: 60%.
+Controlli formalmente conclusi: 10/10 (100%).
+RC02.07: 10/10 sottoblocchi completati.
 
 Non costituisce percentuale di maturita della Write Authority.
 
@@ -234,6 +233,13 @@ Ambiente remoto: NV.
 - [RC02-OBS-001](RC02-OBS-001_Osservazioni_Tecniche.md).
 - [DB-WA-007](../03_database/DB-WA-007_Lifecycle_Contratti_RPC.md).
 
+### Evidenze S048 su Orti, Aiuole e Stagioni
+
+Il registro RC02-OBS-001 contiene 410 osservazioni, comprese le 360
+già acquisite in S047.
+Il dettaglio dei domini è in [INF-WA-003](../02_infrastrutture/INF-WA-003_Integrazione_Write_Authority_Domini.md).
+Le evidenze dei collaudi S048 sono in [TST-RC02-003](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md).
+
 ## 6. Dipendenze
 
 - INF-AUTH-001.
@@ -268,18 +274,11 @@ Incrementi approvati: 0 minuti.
 
 ### 8.1. Consolidamento corrente
 
-Completare RC02.06.10:
-
-- Aggiornamento dello stato e degli indici.
-- Verifiche cumulative di integrita.
-- Versionamento e chiusura.
-
-Non considerare formalmente concluso RC02.06
-prima del completamento di tali verifiche.
+DOC.09 e DOC.10 completati. Evidenze di Pianificazione e Coltivazioni consolidate in INF-WA-003 e TST-RC02-003.
 
 ### 8.2. Controllo tecnico successivo
 
-RC02.07 - Integrazione nei domini.
+RC03 — RLS, permessi e RPC.
 
 Obiettivo:
 
@@ -309,8 +308,7 @@ Verificare progressivamente:
 - Dipendenze condivise con RC03, RC04 e RC05.
 - Evidenze di collaudo gia disponibili.
 
-Il piano analitico del controllo RC02.07
-deve essere definito alla ripresa effettiva.
+Sono già acquisiti i sottoblocchi RC02.07.01–10: ricognizione documentale, inventario delle mutazioni, Orti, Aiuole, Stagioni, Pianificazione, Coltivazioni, altri domini e verifiche trasversali.
 
 Non ripetere la ricognizione strutturale
 SQL e Flutter gia acquisita.
@@ -318,25 +316,14 @@ SQL e Flutter gia acquisita.
 Conservare aperte le verifiche residue
 C01-C09 e WA-V01-WA-V15.
 
-NC-RC01-001 rimane aperta
-e sara approfondita nel controllo RC02.08.
+La ricognizione statica RC02.08 è conclusa. NC-RC01-001 resta aperta (P1).
 
 ## 9. Procedura successiva
 
-Prima della chiusura RC02.06:
-
-- Completare l'aggiornamento degli indici.
-- Verificare integrita e persistenza del Registro.
-- Ottenere autorizzazione al commit e al push.
-- Verificare la baseline Git risultante.
-
-Dopo la chiusura RC02.06:
-
-- Consultare le schede tecniche pertinenti.
-- Definire il piano analitico RC02.07.
-- Proseguire con RC02.07-10.
-- Sottoporre la conclusione tecnica ad approvazione.
-- Riconciliare separatamente la baseline quantitativa.
+Nel piano storico alla chiusura di RC02, consultare le schede
+pertinenti e proseguire da RC03.
+La conclusione tecnica è approvata. Riconciliare
+separatamente la baseline quantitativa.
 
 Procedere un comando alla volta.
 
@@ -352,7 +339,7 @@ senza autorizzazione esplicita.
 
 ## 10. Limiti e stato conclusivo
 
-La ricognizione RC02 non e conclusa.
+La ricognizione tecnica RC02 è conclusa in S048 (10/10).
 
 Il consolidamento documentale non aumenta
 la maturita tecnica della Write Authority.
@@ -370,6 +357,19 @@ Nessuna variazione quantitativa introdotta.
 Nessuna modifica applicativa introdotta.
 Nessuna modifica SQL introdotta.
 Nessuna migrazione remota applicata.
+
+### Conclusione tecnica RC02 — S048
+
+- Data: 27/11/2026.
+- Baseline sorgenti: d1de8f659b52605aa52941ea33e920db5d684bd7.
+- Controlli conclusi: 10/10. Riconciliazioni tecniche concluse: 2/18.
+- Evidenza complessiva: E3. Comportamenti specifici collaudati: E4.
+- Collaudo integrato sulla baseline corrente, ambiente remoto
+  e accettazione operativa: NV.
+- NC-RC01-001 resta aperta (P1). Restano aperte le verifiche C01–C09
+  e WA-V01–WA-V15.
+- Riconciliazioni quantitative concluse: 0/18. Baseline invariata.
+- Punto di ripresa alla conclusione di RC02: RC03 — RLS, permessi e RPC.
 
 ### Attestazione conclusiva RC02.06 - S047
 
