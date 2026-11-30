@@ -199,12 +199,12 @@ Riferimenti:
   tecnicamente. RC11: conclusa tecnicamente e approvata in S049.
   RC12: conclusa tecnicamente e approvata nel perimetro verificato.
   RC13: conclusa tecnicamente e approvata, INF-AGR-001 §11.10.
-  RC14: conclusa tecnicamente e approvata, TST-RC02-003 §6.1.
+  RC14: conclusa tecnicamente e approvata, TST-RC02-003 §6.3.
   RC15: conclusa tecnicamente e approvata, TST-RC02-003 §7.2.
   RC16: conclusa tecnicamente e approvata, TST-RC02-003 §8.2.
   RC17: conclusa tecnicamente e approvata, PRC-004 §5.1.
-  RC18: da eseguire.
-- Riconciliazioni tecniche concluse: 17/18 (94,44%).
+  RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
+- Riconciliazioni tecniche concluse: 18/18 (100%).
 - Riconciliazioni quantitative concluse: 0/18.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -534,7 +534,7 @@ Quella rilevazione precede la conclusione RC14.
 
 | Voce | Stato e riscontro |
 |---|---|
-| Conclusione tecnica | **Completato.** E4 nel perimetro verificato. Superati 159 test Flutter mirati, il collaudo SQL S045 e quello Flutter Web–Data API su Supabase isolato. Vedere TST-RC02-003 §6.1. |
+| Conclusione tecnica | **Completato.** E4 nel perimetro verificato. Superati 159 test Flutter mirati, il collaudo SQL S045 e quello Flutter Web–Data API su Supabase isolato. Vedere TST-RC02-003 §6.3. |
 | Approvazione del titolare | **Completato.** Conclusione tecnica approvata il 30/11/2026 in S049. |
 | Consolidamento documentale locale | **Completato.** Aggiornati TST-RC02-003, RC-REG-001, STATO_CORRENTE e README. |
 | Indici e riepiloghi | **Completato** in locale. 14/18 tecniche (77,78%), 0/18 quantitative, STEP 275 al 50%. |
@@ -625,6 +625,37 @@ rilegge la voce RC17 e l'indicatore a 17/18. Il titolare
 valuta l'accettazione operativa e il rilascio dopo le verifiche
 di destinazione.
 
+#### Verifica documentale RC18 — S049, 30/11/2026
+
+Su `b2eb261d57be8530cbf317fc519e8d25e953b5a0`, RC17 risulta
+pubblicata e riletta in Coordinamento. La verifica RC18 è
+registrata in ARC-REG-001 §12.1. Le rettifiche locali e le
+evidenze RC18 sono nel working tree, con staging vuoto.
+Il titolare ha approvato la conclusione tecnica il 30/11/2026.
+Commit, push e sincronizzazione RC18 restano pendenti.
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato.** E4 nel perimetro documentale di ARC-REG-001 §12.1. |
+| Approvazione del titolare | **Completato.** Approvata il 30/11/2026. |
+| Consolidamento documentale locale | **Completato.** Evidenze RC18 salvate e rettifiche RC12 e RC14 verificate. |
+| Indici e riepiloghi | **Completato** in locale. 18/18 tecniche (100%), 0/18 quantitative, STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente.** Cinque file del Registro nel working tree. Staging vuoto. |
+| Sincronizzazione con Coordinamento | **Pendente.** Dopo il push, registrare RC18 e l'indicatore, quindi rileggere entrambe le voci. |
+| Accettazione operativa | **Non applicabile** alla verifica documentale RC18. Accettazioni applicative precedenti aperte. |
+| Riconciliazione quantitativa | **Pendente.** 0/18, compresa DUP-A09. Stime A/B invariate. |
+| Pendenze precedenti | **Pendenti.** Riferimenti di Coordinamento, NC-RC01-001 P1, osservazione Aiuole, ACC-A03, accettazioni operative, consuntivo S049 e verifiche residue §7. |
+| Punto di ripresa | **Completato.** Pubblicare e sincronizzare RC18, poi effettuare il controllo cumulativo delle pendenze di S049 secondo §7.1. |
+
+| Riferimento | Riscontro | Prossima azione e verifica |
+|---|---|---|
+| RC01 · fonte di Coordinamento | Campo commit vuoto. La fonte cita la baseline `647f8c9`. | Codex verifica il commit pertinente all'attestazione e propone una rettifica se necessaria. Rilettura dopo autorizzazione. |
+| RC06 · fonte di Coordinamento | Fonte precedente e campo commit vuoto. Evidenze in DB-MIG-001 §§3.1–3.3, pubblicate in `79c6d03`. | Codex ripropone la rettifica dopo autorizzazione e rilegge fonte e commit. |
+| RC14 · rinvio di Coordinamento | La voce pubblicata con `5fafed6` cita TST-RC02-003 §6.1. Il riferimento corrente al collaudo RC14 diventa §6.3. | Codex propone l'aggiornamento del rinvio dopo la pubblicazione della rettifica RC18 e verifica la rilettura. |
+
+Restano aperte le verifiche e le accettazioni del §7, il
+consuntivo S049 e la riconciliazione quantitativa.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -652,10 +683,11 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa operativo S049: completare la pubblicazione e
-la sincronizzazione della conclusione di RC17, §7.1.
-Punto di ripresa tecnico: **RC18 — Conoscenza e documentazione**,
-voce RC18 di RC-REG-001.
+Punto di ripresa operativo S049: pubblicare e sincronizzare
+la conclusione tecnica di RC18, quindi verificare cumulativamente
+le pendenze di S049 secondo §7.1.
+Le riconciliazioni tecniche RC01–RC18 sono concluse.
+Riconciliazione quantitativa e accettazioni operative restano aperte.
 
 Riferimenti delle ricognizioni precedenti:
 

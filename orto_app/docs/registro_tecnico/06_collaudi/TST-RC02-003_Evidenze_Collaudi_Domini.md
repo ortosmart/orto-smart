@@ -486,7 +486,7 @@ corrente: NV.
 I 161 casi sono una riesecuzione mirata registrata separatamente.
 Il totale della suite generale di apertura resta 1.956 test.
 
-### 6.1. Conclusione tecnica RC14 — S049
+### 6.3. Conclusione tecnica RC14 — S049
 
 Baseline Git `1d53e844ed79709cfbbb4262f4688d0e43de2caa`.
 Conclusione tecnica approvata dal titolare il 30/11/2026.

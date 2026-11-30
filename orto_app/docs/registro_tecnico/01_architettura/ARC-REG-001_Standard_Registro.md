@@ -183,6 +183,35 @@ consultabile e utilizzabile nelle sessioni future.
 Il checkpoint di passaggio deve indicare la posizione
 del Registro e la baseline tecnica corrente.
 
+### 12.1. Verifica documentale RC18 — S049
+
+Verifica eseguita il 30/11/2026 sulla baseline
+`b2eb261d57be8530cbf317fc519e8d25e953b5a0`.
+Tutti i 53 documenti Markdown erano leggibili in UTF-8.
+L'indice comprendeva tutte le 52 schede, con il README come
+documento di accesso. Il controllo dei 261 collegamenti Markdown
+locali ha verificato le destinazioni e le ancore nei documenti
+del Registro. I riepiloghi correnti concordavano su 17/18
+riconciliazioni tecniche, 0/18 quantitative e STEP 275 al 50%.
+La rilettura dopo le rettifiche ha verificato 262 collegamenti
+locali, con zero errori.
+
+Il titolare ha approvato la conclusione tecnica di RC18 il
+30/11/2026. Il progressivo tecnico è 18/18.
+
+In Coordinamento erano presenti le 17 voci da RC01 a RC17.
+La fonte e il commit `af8eef1` di RC12 sono stati riscontrati
+nel Registro pubblicato e nella voce RC12. Il README è stato
+rettificato. In TST-RC02-003 la conclusione tecnica RC14 è ora
+al §6.3, distinta dalla riesecuzione storica al §6.1.
+I riferimenti correnti del Registro sono stati aggiornati.
+
+**E4** per i controlli documentali eseguiti. **RIUTILIZZARE**
+la scheda di competenza come fonte e l'indice come punto di accesso.
+**VERIFICARE** i riferimenti di Coordinamento per RC01, RC06
+e RC14 secondo STATO_CORRENTE §7.1. I Manuali storici sono
+conservati. DUP-A09 resta aperta sul piano quantitativo.
+
 ## 13. Vincoli operativi
 
 La gestione del Registro non autorizza automaticamente

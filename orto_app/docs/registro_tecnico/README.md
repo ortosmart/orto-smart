@@ -159,10 +159,9 @@ RC01: riconciliazione tecnica approvata.
 RC02.01–RC02.10: conclusi (10/10).
 RC02.07: concluso, 10/10 sottoblocchi completati.
 RC02: ricognizione tecnica conclusa.
-DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è
-RC18 — Conoscenza e documentazione, dopo il consolidamento di RC17.
-
-RC03–RC17: concluse tecnicamente. RC18: da eseguire.
+DOC.09 e DOC.10 completati. RC03–RC18 sono concluse
+tecnicamente. Il prossimo passaggio è pubblicare e
+sincronizzare la conclusione tecnica RC18.
 
 ### 8.2. Consistenza del Registro
 
@@ -238,9 +237,9 @@ l’integrazione Flutter sono pubblicate in `becb08a` e la voce RC11
 è stata riletta in Coordinamento con lo stesso commit.
 [Evidenze RC11](02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md#6-registri-unità-e-parametri--rc11-s049)
 
-RC12 è conclusa tecnicamente e approvata nel perimetro verificato in S049. Le
-evidenze sono consolidate in locale. Pubblicazione e sincronizzazione
-restano pendenti.
+RC12 è conclusa tecnicamente e approvata nel perimetro verificato
+in S049. Le evidenze sono pubblicate in `af8eef1`. La voce RC12
+è stata riletta in Coordinamento con lo stesso commit.
 [Evidenze RC12](02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md#5-resolver-e-acquisizione-conoscenza--rc12-s049)
 
 RC15 è conclusa tecnicamente e approvata in S049. Correzione,
@@ -259,12 +258,18 @@ evidenze, sincronizzazione, accettazione operativa e
 autorizzazione al rilascio restano aperte.
 [Evidenze RC17](05_processi/PRC-004_Dashboard_Impostazioni_Distribuzione.md#51-verifica-tecnica-locale-rc17--s049)
 
+RC18 è conclusa tecnicamente e approvata in S049. Dopo le
+rettifiche, il controllo locale ha confermato 53 documenti
+Markdown UTF-8, 52 schede indicizzate e 262 collegamenti locali
+senza errori. Pubblicazione e sincronizzazione restano pendenti.
+[Evidenze RC18](01_architettura/ARC-REG-001_Standard_Registro.md#121-verifica-documentale-rc18--s049)
+
 Per lo stato operativo aggiornato
 consultare STATO_CORRENTE.
 
 ### 8.5. Stato quantitativo
 
-- Riconciliazioni tecniche concluse: 17/18 (94,44%).
+- Riconciliazioni tecniche concluse: 18/18 (100%).
 - Riconciliazioni quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
