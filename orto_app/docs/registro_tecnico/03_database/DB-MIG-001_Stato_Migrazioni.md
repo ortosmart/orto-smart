@@ -273,6 +273,78 @@ e della Data API restano NV. ACC-A03 resta aperta.
 Riconciliazioni tecniche concluse: 6/18. Riconciliazioni quantitative
 concluse: 0/18. Punto di ripresa alla conclusione di RC06: RC07 — Migrazioni e ambienti.
 
+### 3.4. Ristima condizionata RC06 / V1-03 — S049
+
+Decisione del titolare del 30/11/2026. La stima misura il lavoro
+residuo; RC06 resta quantitativamente aperta. PERT originario e quote
+condivise NV. Valori in minuti, PERT = (O + 4M + P) / 6.
+
+| Pacchetto | Milestone | O | M | P | PERT |
+|---|---|---:|---:|---:|---:|
+| A1 · Ripetibilità del recupero storico S045 | A | 90 | 150 | 270 | 160 |
+| A2 · Campione rappresentativo, backup e fedeltà dei dati | A | 180 | 300 | 540 | 320 |
+| A3 · Proprietari, ruoli, privilegi, RLS e autorizzazioni | A | 90 | 180 | 390 | 200 |
+| A4 · Auth, Data API e Flutter sulla copia recuperata | A | 120 | 240 | 480 | 260 |
+| B1 · Recupero incrementale dei dati relazionali PostgreSQL | B | 180 | 360 | 720 | 390 |
+| B2 · Recupero degli allegati e riconciliazione dei riferimenti | B | 120 | 240 | 480 | 260 |
+
+- **A1.** O: immagine e prerequisiti S048 disponibili, ripetizione diretta.
+  M: ricostituzione dell'ambiente storico e confronto dei riscontri PostgreSQL.
+  P: diagnosi su estensioni o librerie da precaricare e ripetizione.
+  Riuso delle evidenze §§3.1–3.3, PostgreSQL e pg_restore 17.6.
+  La coppia 45 migrazioni / Flutter `5527aa8` resta NV dopo ripristino.
+  Il campione storico non documenta il recupero di stagioni e pianificazioni popolate.
+- **A2.** O: coppia a 51 migrazioni utilizzabile e procedura riusabile.
+  M: due istanze isolate, inventario prima del backup, ripristino e verifica
+  delle relazioni. P: adeguamento per dipendenze persistenti A, nuova
+  acquisizione e ripetizione. La coppia 51 migrazioni / Flutter `1d53e84`
+  riusa le prove RC14 nel perimetro di Pianificazione. Inventario effettivo,
+  recupero integrato e necessità di Storage o intenti persistiti restano NV.
+  I dati sintetici saranno confinati alle istanze isolate.
+- **A3.** O: mappa disponibile e confronto mirato. M: verifica di proprietà e
+  privilegi con identità autorizzata e senza accesso. P: analisi del problema
+  dell'event trigger, definizione di una mappa equivalente e ripetizione mirata.
+  Riuso del riscontro S048 e dei criteri RC01–RC03. Fedeltà dei proprietari
+  originali ed equivalenza funzionale sono esiti distinti, entrambi ancora NV
+  sulla copia rappresentativa.
+- **A4.** O: servizi e build compatibili, verifica diretta con nuove sessioni.
+  M: configurazione isolata e riscontro API, RPC e Flutter sui dati recuperati.
+  P: diagnosi di divergenze tra Auth, gateway, PostgREST o build e ripetizione.
+  Riuso dei contratti e delle prove RC14 nel perimetro documentato. Sessioni,
+  Data API e Flutter sulla copia recuperata NV.
+- **B1.** O: estensioni circoscritte e riuso della procedura A.
+  M: inventario incrementale, prova di recupero B e continuità dei dati A.
+  P: adeguamento della procedura e ripetizione per più dipendenze relazionali.
+  Dipende dal riuso effettivo della procedura PostgreSQL di A. Inventario
+  puntuale di schema e flussi B NV.
+- **B2.** O: copia e recupero direttamente supportati, riferimenti stabili
+  e riuso dell'inventario B1. M: procedure distinte per database e contenuti,
+  verifica di coerenza, integrità e accessi. P: adattamenti a riferimenti,
+  proprietà, autorizzazioni o coerenza delle copie, con ripetizione mirata.
+  Gli allegati sono un requisito B. Si assume un archivio privato e una
+  procedura utilizzabile di copia e recupero dei contenuti effettivi.
+  Servizio, bucket, riferimenti e modalità di recupero dei permessi NV.
+
+Totale A 940 min, B aggiuntiva 650 min, V1-03 1590 min (26 h 30 min).
+A2 comprende la preparazione comune del campione rappresentativo. A3 e A4
+riusano la copia recuperata. B2 riusa metadati, identità e ambiente di B1,
+che presidia il ripristino PostgreSQL. RC07 presidia eventuali migrazioni,
+V1-17 la compatibilità build–schema e V1-18 l'accettazione integrata.
+Le garanzie indispensabili al primo utilizzo restano in A.
+
+Rivalutare B1/B2 se emergono estensioni, servizi o meccanismi di recupero
+non coperti. Rivalutare anche in presenza di incompatibilità significative
+di ruoli, estensioni o schema–build. ACC-A03 resta aperta fino ai cinque
+controlli obbligatori, inclusi Data API e Flutter sui dati presenti nel
+backup. La rettifica tecnica RC06 in Coordinamento resta sospesa.
+
+Fonti: [prove RC14](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md),
+[autorizzazioni](DB-SEC-001_Autorizzazioni_Profilo.md),
+[sovrapposizioni backup](../08_riutilizzo/DUP-A-001_Sovrapposizioni_Milestone_A.md),
+[allegati B](../08_riutilizzo/DUP-B-001_Sovrapposizioni_Milestone_B.md),
+[condizioni di accettazione](../09_programmazione/V1-ACC-001_Condizioni_Accettazione.md)
+e [VAR-V1-003-A/B](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
+
 ## 4. Procedura remota approvata come metodo
 
 Prima di qualsiasi applicazione:

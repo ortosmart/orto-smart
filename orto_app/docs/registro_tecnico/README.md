@@ -272,10 +272,11 @@ consultare STATO_CORRENTE.
 - Riconciliazioni tecniche concluse: 18/18.
 - Riconciliazioni quantitative concluse: 5/18 (27,78%), RC01–RC05 per ristima S049.
 - STEP 275: 50%, ultimo valore formalizzato.
-- Residuo corrente locale: A 696 h 53 min, B aggiuntiva 2.037 h 35 min,
-  V1 2.734 h 28 min. Configurazione reale A separata: 43 h 20 min.
-- Ristima V1-02 pubblicata e sincronizzata. Chiusura quantitativa
-  RC02–RC05 registrata in locale, con pubblicazione e sincronizzazione pendenti.
+- Residuo corrente locale: A 698 h 53 min, B aggiuntiva 2.011 h 20 min,
+  V1 2.710 h 13 min. Configurazione reale A separata: 43 h 20 min.
+- Ristima e chiusura quantitativa V1-02 pubblicate e sincronizzate.
+- Ristima condizionata V1-03 applicata in locale. RC06 quantitativamente
+  aperta. Pubblicazione e sincronizzazione della ristima V1-03 pendenti.
 
 Fonti: [RC-REG-001](08_riutilizzo/RC-REG-001_Indice_Riconciliazioni.md)
 e [V1-EST-003](09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).

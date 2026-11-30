@@ -206,6 +206,7 @@ Riferimenti:
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
 - Riconciliazioni quantitative concluse: 5/18 (27,78%), RC01–RC05 per ristima S049.
+- RC06 quantitativamente aperta. Ristima condizionata V1-03 applicata in locale.
 - Ristima V1-02 pubblicata e sincronizzata. Chiusura quantitativa RC02–RC05 registrata in locale.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -729,6 +730,18 @@ restano distinte.
 | Pendenze precedenti | **Pendenti.** NC-RC01-001, rettifica RC06, consuntivo S049 e altre voci dei §§7–7.3. RC14/V1-10 A: 150 min, copertura storica NV, quota esclusa dai totali. |
 | Punto di ripresa | **Completato** come individuazione. Titolare verifica il consolidamento locale e autorizza separatamente commit, push e sincronizzazione. RC06 quantitativa resta da avviare dopo il consolidamento verificato. |
 
+### 7.5. Applicazione locale della ristima RC06 — S049, 30/11/2026
+
+VAR-V1-003-A/B applicate nei sei documenti locali. Verifica del titolare,
+chiusura quantitativa, pubblicazione e sincronizzazione pendenti.
+B1 dipende dal riuso della procedura PostgreSQL A. B2 richiede un archivio
+privato e una procedura utilizzabile di copia e recupero dei contenuti.
+Servizio di archiviazione e compatibilità post-ripristino NV.
+ACC-A03, le altre accettazioni operative e la rettifica tecnica RC06
+restano aperte; la rettifica rimane sospesa.
+RC14/V1-10 A, 150 min, conserva copertura storica NV ed è esclusa dai totali.
+[Dettaglio della ristima RC06](../03_database/DB-MIG-001_Stato_Migrazioni.md).
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -737,17 +750,17 @@ Consultare le schede della directory 09_programmazione.
 - [Raggruppamenti operativi](../09_programmazione/V1-EST-002_Raggruppamenti_Operativi.md)
 - [Registro variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md)
 
-Le ristime V1-01 e V1-02 sono applicate nel riepilogo corrente locale di V1-EST-003.
+Le ristime V1-01, V1-02 e V1-03 sono applicate nel riepilogo corrente locale di V1-EST-003.
 Nessuna data definitiva di rilascio approvata.
 
-- Residuo A: 696 h 53 min.
-- Residuo B: 2.037 h 35 min.
-- Residuo V1: 2.734 h 28 min.
+- Residuo A: 698 h 53 min.
+- Residuo B: 2.011 h 20 min.
+- Residuo V1: 2.710 h 13 min.
 - Configurazione reale A separata: 43 h 20 min.
-- Residuo A con configurazione: 740 h 13 min.
-- Residuo V1 con configurazione: 2.777 h 48 min.
+- Residuo A con configurazione: 742 h 13 min.
+- Residuo V1 con configurazione: 2.753 h 33 min.
 
-Scenario prudenziale di pianificazione: 2.736 h 58 min, inclusa
+Scenario prudenziale dopo la sola ristima V1-02: 2.736 h 58 min, inclusa
 l'intera quota potenzialmente scoperta di V1-10 A. La quota resta
 una pendenza con copertura NV e il totale corrente la esclude.
 
@@ -760,9 +773,9 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049: verifica del titolare sulle attestazioni locali
-di chiusura quantitativa RC02–RC05 (§7.4), poi pubblicazione e
-sincronizzazione secondo le autorizzazioni applicabili.
+Punto di ripresa S049: verifica del titolare sull'applicazione locale
+della ristima RC06 (§7.5) e decisione separata sulla chiusura quantitativa.
+Le chiusure RC02–RC05 (§7.4) sono già pubblicate e sincronizzate.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

@@ -145,6 +145,8 @@ e i collaudi ancora necessari.
 | VAR-V1-001-B | S049 | V1-01 | B | DUP-B01, RC01 | RST | 695 | 0 | APPLICATA |
 | VAR-V1-002-A | S049 | V1-02 | A | DUP-A01, RC02–RC05 | RST | 0 | 1235 | APPLICATA |
 | VAR-V1-002-B | S049 | V1-02 | B | RC02–RC05 | RST | 395 | 0 | APPLICATA |
+| VAR-V1-003-A | S049 | V1-03 | A | DUP-A02, RC06 | RST | 0 | 120 | APPLICATA |
+| VAR-V1-003-B | S049 | V1-03 | B | DUP-B11, RC06 | RST | 1575 | 0 | APPLICATA |
 
 ### VAR-V1-001 — Ristima del residuo RC01
 
@@ -180,6 +182,19 @@ titolare del 30/11/2026, dopo verifica finale della ristima pubblicata
 e sincronizzata sul commit `77a2047`. La decisione riguarda le ore
 residue. Collaudi, riscontri NV e accettazioni operative restano aperti.
 
+### VAR-V1-003 — Ristima condizionata V1-03
+
+Sessione S049, 30/11/2026. Ristima approvata dal titolare e applicata in
+locale il 30/11/2026 previa autorizzazione distinta. A da 820 a 940 min,
+B aggiuntiva da 2225 a 650 min, saldo −1455 min. La variazione aggiorna
+la stima del lavoro residuo. PERT originario e quote condivise NV.
+
+I sei pacchetti e le condizioni B1/B2 sono in
+[DB-MIG-001 §3.4](../03_database/DB-MIG-001_Stato_Migrazioni.md).
+RC06 quantitativamente aperta. ACC-A03 e le accettazioni operative
+restano aperte. La quota RC14/V1-10 A di 150 min conserva copertura
+storica NV ed è esclusa dai totali.
+
 ## 9. Correzioni documentali
 
 COR-S046-001:
@@ -203,11 +218,11 @@ Impatto sulle stime approvate: 0 minuti.
 
 | Indicatore | Baseline | Riduzioni | Incrementi | Residuo corrente |
 |---|---:|---:|---:|---:|
-| A | 678:33 | 2:15 | 20:35 | 696:53 |
-| B | 2055:45 | 18:10 | 0:00 | 2037:35 |
-| V1 | 2734:18 | 20:25 | 20:35 | 2734:28 |
+| A | 678:33 | 2:15 | 22:35 | 698:53 |
+| B | 2055:45 | 44:25 | 0:00 | 2011:20 |
+| V1 | 2734:18 | 46:40 | 22:35 | 2710:13 |
 | Configurazione A | 43:20 | 0:00 | 0:00 | 43:20 |
-| V1 con configurazione A | 2777:38 | 20:25 | 20:35 | 2777:48 |
+| V1 con configurazione A | 2777:38 | 46:40 | 22:35 | 2753:33 |
 
 Configurazione aggiuntiva B: NV.
 

@@ -116,9 +116,9 @@ aritmetiche rilevate durante il trasferimento.
 ## 6. Stato
 
 Le tabelle §§1–2 riportano i gruppi della baseline storica.
-Dopo le ristime di V1-01 e V1-02 in S049, A1 è 68:33 e B1 è 98:45.
+Dopo le ristime di V1-01, V1-02 e V1-03 in S049, A1 è 70:33 e B1 è 72:30.
 Gli altri gruppi conservano i valori della baseline. I totali
-correnti A e B sono 696:53 e 2037:35. Fonte:
+correnti A e B sono 698:53 e 2011:20. Fonte:
 [V1-EST-003](V1-EST-003_Registro_Variazioni_Quantitative.md).
 
 Nessuna data definitiva approvata.
