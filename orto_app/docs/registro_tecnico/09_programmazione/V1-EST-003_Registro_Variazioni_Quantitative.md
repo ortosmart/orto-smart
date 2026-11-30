@@ -191,7 +191,9 @@ la stima del lavoro residuo. PERT originario e quote condivise NV.
 
 I sei pacchetti e le condizioni B1/B2 sono in
 [DB-MIG-001 §3.4](../03_database/DB-MIG-001_Stato_Migrazioni.md).
-RC06 quantitativamente aperta. ACC-A03 e le accettazioni operative
+RC06 conclusa esclusivamente sotto il profilo quantitativo su decisione
+del titolare del 30/11/2026. La ristima condizionata è pubblicata e
+sincronizzata sul commit `d4e0d80`. ACC-A03 e le accettazioni operative
 restano aperte. La quota RC14/V1-10 A di 150 min conserva copertura
 storica NV ed è esclusa dai totali.
 

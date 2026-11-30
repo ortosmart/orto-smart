@@ -205,8 +205,8 @@ Riferimenti:
   RC17: conclusa tecnicamente e approvata, PRC-004 §5.1.
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
-- Riconciliazioni quantitative concluse: 5/18 (27,78%), RC01–RC05 per ristima S049.
-- RC06 quantitativamente aperta. Ristima condizionata V1-03 applicata in locale.
+- Riconciliazioni quantitative concluse: 6/18 (33,33%), RC01–RC06 per ristima S049.
+- Ristima condizionata V1-03 pubblicata e sincronizzata. Chiusura quantitativa RC06 registrata in locale.
 - Ristima V1-02 pubblicata e sincronizzata. Chiusura quantitativa RC02–RC05 registrata in locale.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -742,6 +742,21 @@ restano aperte; la rettifica rimane sospesa.
 RC14/V1-10 A, 150 min, conserva copertura storica NV ed è esclusa dai totali.
 [Dettaglio della ristima RC06](../03_database/DB-MIG-001_Stato_Migrazioni.md).
 
+### 7.6. Uscita dalla riconciliazione quantitativa RC06 — S049, 30/11/2026
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato.** DB-MIG-001 §§3.1–3.3 attestano integrità, leggibilità e ripristino PostgreSQL di schema e dati nel perimetro provato. |
+| Approvazione del titolare | **Completato.** Chiusura esclusivamente quantitativa e scrittura locale autorizzate in S049. |
+| Consolidamento documentale locale | **Completato.** Attestazione in DB-MIG-001 §3.4 e riferimenti a VAR-V1-003-A/B. |
+| Indici e riepiloghi | **Completato** in locale. 6/18 quantitative (33,33%), 18/18 tecniche (100%), STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente** per la chiusura. Ristima pubblicata in `d4e0d80`. Dopo le autorizzazioni distinte a commit e push, Codex verifica riferimento remoto e documenti. |
+| Sincronizzazione con Coordinamento | **Pendente** per chiusura e indicatore. Ristima sincronizzata su `d4e0d80`. Dopo pubblicazione verificata e autorizzazione, Codex aggiorna e rilegge le due voci quantitative esistenti. |
+| Accettazione operativa | **Pendente.** ACC-A03 e le altre accettazioni restano aperte. Fedeltà dei proprietari, equivalenza funzionale e riscontri post-ripristino ancora privi di evidenza restano NV. |
+| Riconciliazione quantitativa | **Completato** per 940 min A e 650 min B (1590 min). RST già applicate. B1 dipende dal riuso effettivo della procedura PostgreSQL di A, B2 da un meccanismo utilizzabile di copia e recupero dei contenuti. Servizio di archiviazione, PERT originario e quote condivise NV. Rivalutare al variare delle condizioni. |
+| Pendenze precedenti | **Pendenti.** NC-RC01-001, rettifica tecnica RC06 sospesa, consuntivo S049 e altre pendenze ancora aperte. RC14/V1-10 A: 150 min con copertura NV, esclusi dai totali. |
+| Punto di ripresa | **Completato** come individuazione. Titolare verifica la registrazione locale e autorizza separatamente commit, push e sincronizzazione. |
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -773,8 +788,9 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049: verifica del titolare sull'applicazione locale
-della ristima RC06 (§7.5) e decisione separata sulla chiusura quantitativa.
+Punto di ripresa S049: verifica del titolare sull'attestazione locale
+di chiusura quantitativa RC06 (§7.6), poi pubblicazione e sincronizzazione
+secondo le autorizzazioni applicabili.
 Le chiusure RC02–RC05 (§7.4) sono già pubblicate e sincronizzate.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino

@@ -43,7 +43,7 @@ integrazione, collaudo e operativita.
 | RC03 | RLS, permessi e RPC | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
 | RC04 | Versioni e concorrenza | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
 | RC05 | Journal, ricevute e riconciliazione | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
-| RC06 | Backup e ripristino | V1-03 | Concluso | Aperto, RST condizionata applicata in locale |
+| RC06 | Backup e ripristino | V1-03 | Concluso | Concluso per RST condizionata (S049) |
 | RC07 | Migrazioni e ambienti | V1-04 | Conclusa tecnicamente e approvata, DB-MIG-001 §1.3 | Aperto |
 | RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Aperto |
 | RC09 | Stagioni e temporalita | V1-07 | Conclusa tecnicamente e approvata, PRC-001 §4.2 | Aperto |
@@ -185,9 +185,9 @@ PRC-002 §9 traccia la copertura NV della quota RC14/V1-10 A.
 
 ### 7.2. Ristima condizionata V1-03 — S049
 
-RC06 presidia il recupero comune secondo DUP-A02. Applicate in locale
-VAR-V1-003-A/B: 15:40 A e 10:50 B. Restano aperte la chiusura
-quantitativa e ACC-A03.
+RC06 presidia il recupero comune secondo DUP-A02. Pubblicate e sincronizzate
+VAR-V1-003-A/B: 15:40 A e 10:50 B. Chiusura quantitativa approvata
+dal titolare il 30/11/2026 e registrata in locale. ACC-A03 resta aperta.
 [Pacchetti RC06](../03_database/DB-MIG-001_Stato_Migrazioni.md) ·
 [Registro delle variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
@@ -344,7 +344,7 @@ rimangono le fonti tecniche autorevoli.
 - RC tecniche concluse: 18/18 (100%), da RC01 a RC18.
 - RC tecniche in corso: 0/18.
 - RC tecniche da concludere: 0/18.
-- RC quantitative concluse: 5/18 (27,78%), RC01–RC05 per ristima del residuo.
+- RC quantitative concluse: 6/18 (33,33%), RC01–RC06 per ristima del residuo.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
 - Riduzioni lorde per ristima applicate in locale: 2800 minuti.

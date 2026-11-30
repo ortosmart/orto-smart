@@ -276,7 +276,8 @@ concluse: 0/18. Punto di ripresa alla conclusione di RC06: RC07 — Migrazioni e
 ### 3.4. Ristima condizionata RC06 / V1-03 — S049
 
 Decisione del titolare del 30/11/2026. La stima misura il lavoro
-residuo; RC06 resta quantitativamente aperta. PERT originario e quote
+residuo. RC06 è conclusa esclusivamente sotto il profilo quantitativo
+su decisione del titolare del 30/11/2026, sessione S049. PERT originario e quote
 condivise NV. Valori in minuti, PERT = (O + 4M + P) / 6.
 
 | Pacchetto | Milestone | O | M | P | PERT |
