@@ -205,8 +205,8 @@ Riferimenti:
   RC17: conclusa tecnicamente e approvata, PRC-004 §5.1.
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
-- Riconciliazioni quantitative concluse: 6/18 (33,33%), RC01–RC06 per ristima S049.
-- RC07 quantitativamente aperta. Ristima condizionata V1-04 applicata in locale.
+- Riconciliazioni quantitative concluse: 7/18 (38,89%), RC01–RC07 per ristima S049.
+- Ristima condizionata V1-04 pubblicata e sincronizzata. Chiusura quantitativa RC07 registrata in locale.
 - Ristima condizionata V1-03 pubblicata e sincronizzata. Chiusura quantitativa RC06 registrata in locale.
 - Ristima V1-02 pubblicata e sincronizzata. Chiusura quantitativa RC02–RC05 registrata in locale.
 
@@ -770,6 +770,21 @@ ACC-A03, ACC-A04, NC-RC01-001 e osservazione Aiuole aperte.
 Rettifica tecnica RC06 sospesa. RC14/V1-10 A: 150 min a copertura storica NV,
 esclusi dai totali. [Dettaglio RC07](../03_database/DB-MIG-001_Stato_Migrazioni.md).
 
+### 7.8. Uscita dalla riconciliazione quantitativa RC07 — S049, 30/11/2026
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato.** DB-MIG-001 §1.3. Il §1.4 documenta il confronto 51/51 delle versioni sul candidato. |
+| Approvazione del titolare | **Completato.** Chiusura esclusivamente quantitativa e scrittura locale autorizzate in S049. |
+| Consolidamento documentale locale | **Completato.** [Attestazione RC07](../03_database/DB-MIG-001_Stato_Migrazioni.md) §1.4 e riferimenti a VAR-V1-004-A/B. |
+| Indici e riepiloghi | **Completato** in locale. 7/18 quantitative (38,89%), 18/18 tecniche (100%), STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente** per la chiusura. Ristima pubblicata in `7aceef6`. Dopo le autorizzazioni distinte a commit e push, Codex verifica riferimento remoto e documenti. |
+| Sincronizzazione con Coordinamento | **Pendente** per chiusura e indicatore. Ristima sincronizzata su `7aceef6`. Dopo pubblicazione verificata e autorizzazione, Codex aggiorna e rilegge le due voci esistenti. |
+| Accettazione operativa | **Pendente.** ACC-A03, ACC-A04 e le altre accettazioni restano aperte. Destinazione e release A sono da approvare. Equivalenza funzionale e contratti scoperti della release selezionata restano da verificare. |
+| Riconciliazione quantitativa | **Completato** per 215 min A e 270 min B (485 min). RST già applicate. A1 riutilizza il confronto acquisito, A2 dipende dalla release selezionata, A3 è inattivo ed escluso, B1 dipende dall'inventario B e dal riuso della procedura A. PERT originario e quote condivise NV. |
+| Pendenze precedenti | **Pendenti.** NC-RC01-001, osservazione Aiuole, rettifica tecnica RC06 sospesa e consuntivo S049. RC14/V1-10 A: 150 min con copertura NV, esclusi dai totali. |
+| Punto di ripresa | **Completato** come individuazione. Titolare verifica la registrazione locale e autorizza separatamente commit, push e sincronizzazione. |
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -801,10 +816,10 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049: verifica del titolare sull'applicazione locale
-della ristima RC07 (§7.7), poi pubblicazione e sincronizzazione secondo
-le autorizzazioni applicabili. Le chiusure RC02–RC06 sono già pubblicate
-e sincronizzate.
+Punto di ripresa S049: verifica del titolare sull'attestazione locale
+di chiusura quantitativa RC07 (§7.8), poi pubblicazione e sincronizzazione
+secondo le autorizzazioni applicabili. Le chiusure RC02–RC06 sono già
+pubblicate e sincronizzate.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

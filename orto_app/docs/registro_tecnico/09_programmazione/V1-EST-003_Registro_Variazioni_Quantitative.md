@@ -205,7 +205,9 @@ Sessione S049, 30/11/2026. Ristima approvata dal titolare e applicata in
 locale previa autorizzazione distinta. A da 748 a 215 min, B da 1560
 a 270 min, saldo −1823 min. A3 inattivo ed escluso dal residuo ordinario.
 La variazione riguarda la stima del lavoro residuo. PERT originario
-e quote condivise NV. RC07 quantitativamente aperta e ACC-A04 aperta.
+e quote condivise NV. RC07 conclusa esclusivamente sotto il profilo
+quantitativo per decisione del titolare in S049. Ristima pubblicata e
+sincronizzata sul commit `7aceef6`. ACC-A04 resta aperta.
 
 [DB-MIG-001 §1.4](../03_database/DB-MIG-001_Stato_Migrazioni.md)
 conserva i quattro PERT, il confronto acquisito e le condizioni.

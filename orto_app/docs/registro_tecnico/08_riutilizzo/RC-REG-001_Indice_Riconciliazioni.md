@@ -44,7 +44,7 @@ integrazione, collaudo e operativita.
 | RC04 | Versioni e concorrenza | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
 | RC05 | Journal, ricevute e riconciliazione | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
 | RC06 | Backup e ripristino | V1-03 | Concluso | Concluso per RST condizionata (S049) |
-| RC07 | Migrazioni e ambienti | V1-04 | Conclusa tecnicamente e approvata, DB-MIG-001 §1.3 | Aperto, RST condizionata applicata in locale |
+| RC07 | Migrazioni e ambienti | V1-04 | Conclusa tecnicamente e approvata, DB-MIG-001 §1.3 | Concluso per RST condizionata (S049) |
 | RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Aperto |
 | RC09 | Stagioni e temporalita | V1-07 | Conclusa tecnicamente e approvata, PRC-001 §4.2 | Aperto |
 | RC10 | Catalogo e identita canoniche | V1-08 | Conclusa tecnicamente (E4, S048), INF-CAT-001 §2.14 | Aperto |
@@ -193,8 +193,9 @@ dal titolare il 30/11/2026 e registrata in locale. ACC-A03 resta aperta.
 
 ### 7.3. Ristima condizionata V1-04 — S049
 
-Applicate in locale VAR-V1-004-A/B: 3:35 A e 4:30 B. RC07
-quantitativamente aperta. A3 resta inattivo ed escluso.
+Pubblicate e sincronizzate VAR-V1-004-A/B: 3:35 A e 4:30 B. Chiusura
+esclusivamente quantitativa RC07 approvata in S049 e registrata in locale.
+A3 resta inattivo ed escluso.
 [DB-MIG-001 §1.4](../03_database/DB-MIG-001_Stato_Migrazioni.md) ·
 [Registro delle variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
@@ -351,7 +352,7 @@ rimangono le fonti tecniche autorevoli.
 - RC tecniche concluse: 18/18 (100%), da RC01 a RC18.
 - RC tecniche in corso: 0/18.
 - RC tecniche da concludere: 0/18.
-- RC quantitative concluse: 6/18 (33,33%), RC01–RC06 per ristima del residuo.
+- RC quantitative concluse: 7/18 (38,89%), RC01–RC07 per ristima del residuo.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
 - Riduzioni lorde per ristima applicate in locale: 4623 minuti.

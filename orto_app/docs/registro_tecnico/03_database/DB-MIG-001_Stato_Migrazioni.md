@@ -72,7 +72,9 @@ concluse: 0/18. Punto di ripresa: RC08 — Geometrie e storico.
 ### 1.4. Ristima condizionata RC07 / V1-04 — S049
 
 Decisione del titolare del 30/11/2026. Residuo ordinario adottato in locale.
-RC07 resta quantitativamente aperta. Valori in minuti, PERT = (O + 4M + P) / 6.
+RC07 è conclusa esclusivamente sotto il profilo quantitativo per decisione
+del titolare in S049. La stima resta condizionata.
+Valori in minuti, PERT = (O + 4M + P) / 6.
 
 | Pacchetto | O | M | P | PERT | Attribuzione |
 |---|---:|---:|---:|---:|---|
