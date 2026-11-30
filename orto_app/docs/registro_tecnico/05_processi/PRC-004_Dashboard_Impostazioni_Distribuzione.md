@@ -179,6 +179,29 @@ Registrare:
 - Criticita residue.
 - Autorizzazione al rilascio.
 
+### 5.1. Verifica tecnica locale RC17 — S049
+
+Il titolare ha approvato la conclusione tecnica il 30/11/2026.
+La build Flutter Web release `0.1.21-alpha+6`, compilata dalla
+baseline `d13d8290836fd46b5d651d5e0723167867c7edbe`, ha prodotto
+HTML, bootstrap, bundle JavaScript, manifest, metadati di versione,
+favicon, quattro icone e service worker. Verificati i riferimenti
+HTML al manifest e al bootstrap e la base `/`.
+
+SHA-256 del bundle di prova `main.dart.js`:
+`a6b6a9e3c816d5078eca6154f25d31666337b0bb1c72c1dc3088e480fe7f088e`.
+La build usava un endpoint locale e una chiave fittizia. Gli
+artefatti temporanei sono stati rimossi dopo la verifica.
+Il collaudo di navigazione RC16 è riutilizzabile come evidenza
+locale dei percorsi provati.
+[Evidenze RC16](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md#82-conclusione-tecnica-rc16--s049)
+
+**E4** per compilazione e verifica degli artefatti locali.
+**RIUTILIZZARE** la procedura di build e identificazione del
+pacchetto. **VERIFICARE** hosting HTTPS, compatibilità con lo
+schema di destinazione, utilizzo su Edge per Windows e Safari
+per iPad. ACC-A13, ACC-A14 e ACC-A15 restano aperte.
+
 ## 6. Limiti
 
 Hosting definitivo: NV.

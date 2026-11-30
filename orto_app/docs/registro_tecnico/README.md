@@ -160,9 +160,9 @@ RC02.01–RC02.10: conclusi (10/10).
 RC02.07: concluso, 10/10 sottoblocchi completati.
 RC02: ricognizione tecnica conclusa.
 DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è
-RC17 — Collaudi e distribuzione, dopo il consolidamento di RC16.
+RC18 — Conoscenza e documentazione, dopo il consolidamento di RC17.
 
-RC03–RC16: concluse tecnicamente. RC17 e RC18: da eseguire.
+RC03–RC17: concluse tecnicamente. RC18: da eseguire.
 
 ### 8.2. Consistenza del Registro
 
@@ -253,12 +253,18 @@ sono consolidate in locale. Pubblicazione, sincronizzazione e
 accettazione operativa restano aperte.
 [Evidenze RC16](06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md#82-conclusione-tecnica-rc16--s049)
 
+RC17 è conclusa tecnicamente e approvata in S049 per la build
+Web e gli artefatti verificati in locale. Pubblicazione delle
+evidenze, sincronizzazione, accettazione operativa e
+autorizzazione al rilascio restano aperte.
+[Evidenze RC17](05_processi/PRC-004_Dashboard_Impostazioni_Distribuzione.md#51-verifica-tecnica-locale-rc17--s049)
+
 Per lo stato operativo aggiornato
 consultare STATO_CORRENTE.
 
 ### 8.5. Stato quantitativo
 
-- Riconciliazioni tecniche concluse: 16/18 (88,89%).
+- Riconciliazioni tecniche concluse: 17/18 (94,44%).
 - Riconciliazioni quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.

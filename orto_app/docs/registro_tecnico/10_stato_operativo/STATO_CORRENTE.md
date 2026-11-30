@@ -202,8 +202,9 @@ Riferimenti:
   RC14: conclusa tecnicamente e approvata, TST-RC02-003 §6.1.
   RC15: conclusa tecnicamente e approvata, TST-RC02-003 §7.2.
   RC16: conclusa tecnicamente e approvata, TST-RC02-003 §8.2.
-  RC17 e RC18: da eseguire.
-- Riconciliazioni tecniche concluse: 16/18 (88,89%).
+  RC17: conclusa tecnicamente e approvata, PRC-004 §5.1.
+  RC18: da eseguire.
+- Riconciliazioni tecniche concluse: 17/18 (94,44%).
 - Riconciliazioni quantitative concluse: 0/18.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -598,6 +599,32 @@ GitHub. Dopo autorizzazione alla scrittura in Coordinamento,
 rilegge la voce RC16 e l'indicatore a 16/18. Il titolare
 conferma l'accettazione operativa dopo i collaudi pertinenti.
 
+#### Controllo di uscita RC17 — S049, 30/11/2026
+
+Baseline `d13d8290836fd46b5d651d5e0723167867c7edbe`,
+verificata su GitHub. Su questo commit sono state rilette
+la voce RC16 e l'indicatore a 16/18 in Coordinamento.
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato.** Build Flutter Web release e artefatti verificati in locale. E4 per il perimetro di PRC-004 §5.1. |
+| Approvazione del titolare | **Completato.** Approvata il 30/11/2026. |
+| Consolidamento documentale locale | **Completato.** Evidenze e limiti in PRC-004 §5.1 con rinvio ai collaudi RC16. |
+| Indici e riepiloghi | **Completato** in locale. 17/18 tecniche (94,44%), 0/18 quantitative, STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente.** Quattro file documentali nel working tree e staging vuoto. Commit e push da autorizzare separatamente. |
+| Sincronizzazione con Coordinamento | **Pendente.** Dopo la pubblicazione, verificare la voce RC17 e aggiornare l'indicatore. |
+| Accettazione operativa | **Pendente.** Hosting HTTPS, schema di destinazione, Edge su Windows e Safari su iPad NV. ACC-A13, ACC-A14 e ACC-A15 aperte. |
+| Riconciliazione quantitativa | **Pendente.** 0/18. Stime A/B invariate. |
+| Pendenze precedenti | **Pendenti.** Rettifica RC06, NC-RC01-001 P1, osservazione Aiuole, ACC-A03, accettazioni operative, consuntivo S049 e verifiche residue §7. |
+| Punto di ripresa | **Completato.** Dopo pubblicazione e sincronizzazione RC17, riprendere da RC18 — Conoscenza e documentazione, voce RC18 di RC-REG-001. |
+
+Codex verifica il perimetro RC17, esegue commit e push dopo
+le rispettive autorizzazioni e verifica HEAD, `origin/main`
+e GitHub. Dopo autorizzazione alla scrittura in Coordinamento,
+rilegge la voce RC17 e l'indicatore a 17/18. Il titolare
+valuta l'accettazione operativa e il rilascio dopo le verifiche
+di destinazione.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -626,9 +653,9 @@ riconciliato è riportato nel checkpoint S048.
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
 Punto di ripresa operativo S049: completare la pubblicazione e
-la sincronizzazione della conclusione di RC16, §7.1.
-Punto di ripresa tecnico: **RC17 — Collaudi e distribuzione
-(V1-17/V1-18)**, voce RC17 di RC-REG-001.
+la sincronizzazione della conclusione di RC17, §7.1.
+Punto di ripresa tecnico: **RC18 — Conoscenza e documentazione**,
+voce RC18 di RC-REG-001.
 
 Riferimenti delle ricognizioni precedenti:
 

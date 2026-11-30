@@ -54,7 +54,7 @@ integrazione, collaudo e operativita.
 | RC14 | Lifecycle pianificazioni | V1-10 | Conclusa tecnicamente e approvata in S049 (E4 nel perimetro verificato), TST-RC02-003 §6.1. Accettazione operativa aperta. | Aperto |
 | RC15 | Lifecycle coltivazioni | V1-11 | Conclusa tecnicamente e approvata in S049. E4 nel perimetro locale collaudato, TST-RC02-003 §7.2. Accettazione operativa aperta. | Aperto |
 | RC16 | Flutter e navigazione | Trasversale | Conclusa tecnicamente e approvata in S049. E4 sui percorsi locali collaudati, TST-RC02-003 §8.2. Accettazione operativa aperta. | Aperto |
-| RC17 | Collaudi e distribuzione | V1-17/V1-18 | Da eseguire | Aperto |
+| RC17 | Collaudi e distribuzione | V1-17/V1-18 | Conclusa tecnicamente e approvata in S049. E4 per build e artefatti locali, PRC-004 §5.1. Accettazione e rilascio aperti. | Aperto |
 | RC18 | Conoscenza e documentazione | Trasversale | Da eseguire | Aperto |
 
 Lo stato Da eseguire riguarda la specifica
@@ -324,9 +324,9 @@ rimangono le fonti tecniche autorevoli.
 
 ## 11. Stato complessivo
 
-- RC tecniche concluse: 16/18 (88,89%), da RC01 a RC16.
+- RC tecniche concluse: 17/18 (94,44%), da RC01 a RC17.
 - RC tecniche in corso: 0/18.
-- RC tecniche da eseguire: 2/18, RC17 e RC18.
+- RC tecniche da eseguire: 1/18, RC18.
 - RC quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
