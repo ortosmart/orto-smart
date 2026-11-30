@@ -69,6 +69,56 @@ delle 14 migrazioni resta aperta e richiede autorizzazione separata.
 Riconciliazioni tecniche concluse: 7/18. Riconciliazioni quantitative
 concluse: 0/18. Punto di ripresa: RC08 — Geometrie e storico.
 
+### 1.4. Ristima condizionata RC07 / V1-04 — S049
+
+Decisione del titolare del 30/11/2026. Residuo ordinario adottato in locale.
+RC07 resta quantitativamente aperta. Valori in minuti, PERT = (O + 4M + P) / 6.
+
+| Pacchetto | O | M | P | PERT | Attribuzione |
+|---|---:|---:|---:|---:|---|
+| A1 · Conferma della baseline operativa | 10 | 20 | 30 | 20 | A ordinaria |
+| A2 · Verifica mirata dei contratti database A | 90 | 180 | 360 | 195 | A ordinaria |
+| A3 · Percorso di allineamento | 60 | 120 | 300 | 140 | Rischio inattivo, escluso |
+| B1 · Allineamento incrementale B | 120 | 240 | 540 | 270 | B aggiuntiva |
+
+- **A1.** O: associare il riscontro alla decisione già definita. M: verificare
+  riferimenti definitivi, registrare il criterio e controllare la tracciabilità.
+  P: chiarire riferimenti o limiti documentali. I 20 min sostituiscono i
+  70 min preliminari perché il confronto degli identificativi è acquisito.
+  L'esportazione da SQL Editor del candidato `szjcriybaioyzsyelrfo` coincide
+  con i 51 identificativi Git, da `20260817103916` a `20261129214500`,
+  senza differenze o duplicati. Il riscontro riguarda il registro delle
+  versioni. Equivalenza funzionale e approvazione operativa sono distinte.
+  Il residuo presuppone che destinazione e release confermate coincidano
+  con la baseline verificata; altrimenti va rivalutato.
+- **A2.** O: ampio riuso dei riscontri RC10/RC13. M: delimitare e verificare
+  i contratti ancora scoperti della release selezionata. P: analizzare
+  differenze di configurazione o dipendenza e ripetere i controlli mirati.
+  Dipende dalla scelta della release A. Le evidenze RC10/RC13 (§§2.1 e 2.5)
+  valgono per i perimetri collaudati; equivalenza funzionale generale NV.
+  Rivalutare se i contratti scoperti richiedono un perimetro più ampio.
+- **A3.** O: scostamento circoscritto e percorso documentato. M: definire
+  ordine e prerequisiti e verificare il percorso, con eventuale prova
+  isolata da autorizzare. P: rivedere il percorso per dipendenze incoerenti.
+  Inattivo; rivalutare solo dopo uno scostamento rilevante accertato.
+- **B1.** O: estensioni circoscritte e riuso del percorso A. M: inventario
+  incrementale, ordine, prerequisiti e verifica della continuità dei dati A.
+  P: percorso più articolato per dipendenze incrociate o divergenze di schema.
+  Subordinato al riuso della procedura A e all'inventario B, ancora NV.
+  Rivalutare per più ondate di rilascio, trasformazioni, incompatibilità
+  o ulteriori dipendenze strutturali.
+
+Totale ordinario: 215 min A, 270 min B, 485 min V1-04 (8 h 05 min).
+PERT originario e quote condivise NV. Le 17 migrazioni già attestate
+come applicate in RC10/RC13 sono evidenze acquisite. La ristima riguarda
+il residuo, distinto dal lavoro già eseguito e dal consuntivo.
+
+RC06 presidia backup e ripristino, V1-17 la compatibilità build–schema
+e la distribuzione, V1-18 il collaudo operativo integrato. RC08 presidia
+l'eventuale diagnosi applicativa dell'osservazione Aiuole, ancora aperta.
+ACC-A03, ACC-A04 e NC-RC01-001 restano aperte. Rettifica tecnica RC06 sospesa.
+[Registro delle variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
+
 ## 2. Migrazioni remote pendenti
 
 - 11 migrazioni provenienti dalla S039.

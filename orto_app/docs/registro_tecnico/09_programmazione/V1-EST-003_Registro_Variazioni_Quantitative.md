@@ -147,6 +147,8 @@ e i collaudi ancora necessari.
 | VAR-V1-002-B | S049 | V1-02 | B | RC02–RC05 | RST | 395 | 0 | APPLICATA |
 | VAR-V1-003-A | S049 | V1-03 | A | DUP-A02, RC06 | RST | 0 | 120 | APPLICATA |
 | VAR-V1-003-B | S049 | V1-03 | B | DUP-B11, RC06 | RST | 1575 | 0 | APPLICATA |
+| VAR-V1-004-A | S049 | V1-04 | A | RC07 | RST | 533 | 0 | APPLICATA |
+| VAR-V1-004-B | S049 | V1-04 | B | RC07 | RST | 1290 | 0 | APPLICATA |
 
 ### VAR-V1-001 — Ristima del residuo RC01
 
@@ -197,6 +199,18 @@ sincronizzata sul commit `d4e0d80`. ACC-A03 e le accettazioni operative
 restano aperte. La quota RC14/V1-10 A di 150 min conserva copertura
 storica NV ed è esclusa dai totali.
 
+### VAR-V1-004 — Ristima ordinaria condizionata V1-04
+
+Sessione S049, 30/11/2026. Ristima approvata dal titolare e applicata in
+locale previa autorizzazione distinta. A da 748 a 215 min, B da 1560
+a 270 min, saldo −1823 min. A3 inattivo ed escluso dal residuo ordinario.
+La variazione riguarda la stima del lavoro residuo. PERT originario
+e quote condivise NV. RC07 quantitativamente aperta e ACC-A04 aperta.
+
+[DB-MIG-001 §1.4](../03_database/DB-MIG-001_Stato_Migrazioni.md)
+conserva i quattro PERT, il confronto acquisito e le condizioni.
+RC14/V1-10 A: 150 min a copertura storica NV, esclusi dai totali.
+
 ## 9. Correzioni documentali
 
 COR-S046-001:
@@ -220,11 +234,11 @@ Impatto sulle stime approvate: 0 minuti.
 
 | Indicatore | Baseline | Riduzioni | Incrementi | Residuo corrente |
 |---|---:|---:|---:|---:|
-| A | 678:33 | 2:15 | 22:35 | 698:53 |
-| B | 2055:45 | 44:25 | 0:00 | 2011:20 |
-| V1 | 2734:18 | 46:40 | 22:35 | 2710:13 |
+| A | 678:33 | 11:08 | 22:35 | 690:00 |
+| B | 2055:45 | 65:55 | 0:00 | 1989:50 |
+| V1 | 2734:18 | 77:03 | 22:35 | 2679:50 |
 | Configurazione A | 43:20 | 0:00 | 0:00 | 43:20 |
-| V1 con configurazione A | 2777:38 | 46:40 | 22:35 | 2753:33 |
+| V1 con configurazione A | 2777:38 | 77:03 | 22:35 | 2723:10 |
 
 Configurazione aggiuntiva B: NV.
 
