@@ -141,9 +141,21 @@ e i collaudi ancora necessari.
 | ID | Sessione | Macroblocco | Milestone | DUP/RC | Tipo | Riduzione min | Incremento min | Stato |
 |---|---|---|---|---|---|---:|---:|---|
 
-Nessuna variazione quantitativa
-approvata o applicata alla data
-di istituzione del Registro.
+| VAR-V1-001-A | S049 | V1-01 | A | DUP-A01, RC01 | RST | 135 | 0 | APPLICATA |
+| VAR-V1-001-B | S049 | V1-01 | B | DUP-B01, RC01 | RST | 695 | 0 | APPLICATA |
+
+### VAR-V1-001 — Ristima del residuo RC01
+
+- Sessione S049, 30/11/2026. Ripartizione A/B e ristima approvate
+  dal titolare nella conversazione S049. Applicazione locale autorizzata
+  separatamente e registrata il 30/11/2026.
+- V1-01 A: da 785 a 650 minuti. V1-01 B: da 1735 a 1040 minuti.
+- I pacchetti PERT originari sono indisponibili secondo il titolare
+  e la loro composizione resta NV. Le differenze derivano dalla
+  ristima approvata del perimetro residuo.
+- [Scheda RC01 §8.1](../08_riutilizzo/RC01_Conclusione_Tecnica.md)
+  documenta pacchetti sostitutivi, evidenze, dipendenze e attribuzione univoca.
+- L'accettazione operativa e la NC-RC01-001 restano aperte.
 
 ## 9. Correzioni documentali
 
@@ -168,11 +180,11 @@ Impatto sulle stime approvate: 0 minuti.
 
 | Indicatore | Baseline | Riduzioni | Incrementi | Residuo corrente |
 |---|---:|---:|---:|---:|
-| A | 678:33 | 0:00 | 0:00 | 678:33 |
-| B | 2055:45 | 0:00 | 0:00 | 2055:45 |
-| V1 | 2734:18 | 0:00 | 0:00 | 2734:18 |
+| A | 678:33 | 2:15 | 0:00 | 676:18 |
+| B | 2055:45 | 11:35 | 0:00 | 2044:10 |
+| V1 | 2734:18 | 13:50 | 0:00 | 2720:28 |
 | Configurazione A | 43:20 | 0:00 | 0:00 | 43:20 |
-| V1 con configurazione A | 2777:38 | 0:00 | 0:00 | 2777:38 |
+| V1 con configurazione A | 2777:38 | 13:50 | 0:00 | 2763:48 |
 
 Configurazione aggiuntiva B: NV.
 
@@ -232,4 +244,4 @@ Non costituisce una nuova stima PERT.
 Non costituisce autorizzazione
 a modificare le stime approvate.
 
-Nessuna variazione quantitativa introdotta.
+Alla data di istituzione non risultavano variazioni quantitative.

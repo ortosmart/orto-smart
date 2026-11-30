@@ -38,7 +38,7 @@ integrazione, collaudo e operativita.
 
 | ID | Infrastruttura | Macroblocco principale | Stato tecnico | Stato quantitativo |
 |---|---|---|---|---|
-| RC01 | Autenticazione, identita e profilo | V1-01 | Concluso | Aperto |
+| RC01 | Autenticazione, identita e profilo | V1-01 | Concluso | Concluso per RST (S049) |
 | RC02 | Write Authority ed edit lock | V1-02 | Concluso | Aperto |
 | RC03 | RLS, permessi e RPC | V1-02 | Concluso | Aperto |
 | RC04 | Versioni e concorrenza | V1-02 | Concluso | Aperto |
@@ -183,7 +183,7 @@ e approvata nella sessione S046.
 - Infrastrutture individuate: 20.
 - Elementi residui o da verificare: 30.
 - NC-RC01-001: aperta, classificazione P1.
-- Riconciliazione quantitativa: aperta.
+- Riconciliazione quantitativa: conclusa per RST in S049. PERT originario NV.
 
 I trenta elementi residui non costituiscono
 automaticamente trenta nuovi pacchetti.
@@ -327,11 +327,11 @@ rimangono le fonti tecniche autorevoli.
 - RC tecniche concluse: 18/18 (100%), da RC01 a RC18.
 - RC tecniche in corso: 0/18.
 - RC tecniche da concludere: 0/18.
-- RC quantitative concluse: 0/18.
+- RC quantitative concluse: 1/18 (5,56%), RC01 per ristima del residuo.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
-- Riduzioni approvate: 0 minuti.
-- Incrementi approvati: 0 minuti.
+- Riduzioni per ristima applicate: 830 minuti (RC01).
+- Incrementi applicati: 0 minuti.
 
 ## 12. Collegamenti e limiti
 

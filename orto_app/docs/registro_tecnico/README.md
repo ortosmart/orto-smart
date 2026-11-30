@@ -269,16 +269,14 @@ consultare STATO_CORRENTE.
 
 ### 8.5. Stato quantitativo
 
-- Riconciliazioni tecniche concluse: 18/18 (100%).
-- Riconciliazioni quantitative concluse: 0/18.
-- DUP-A quantitative concluse: 0/9.
-- DUP-B quantitative concluse: 0/12.
-- Riduzioni approvate: 0 minuti.
-- Incrementi approvati: 0 minuti.
+- Riconciliazioni tecniche concluse: 18/18.
+- Riconciliazioni quantitative concluse: 1/18 (5,56%), RC01 per ristima S049.
+- STEP 275: 50%, ultimo valore formalizzato.
+- Residuo corrente: A 676 h 18 min, B aggiuntiva 2.044 h 10 min,
+  V1 2.720 h 28 min. Configurazione reale A separata: 43 h 20 min.
 
-La riconciliazione quantitativa rimane aperta.
-
-Nessuna variazione delle stime PERT.
+Fonti: [RC-REG-001](08_riutilizzo/RC-REG-001_Indice_Riconciliazioni.md)
+e [V1-EST-003](09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
 ## 9. Documentazione precedente
 

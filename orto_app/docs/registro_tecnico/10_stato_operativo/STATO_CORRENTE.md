@@ -205,7 +205,7 @@ Riferimenti:
   RC17: conclusa tecnicamente e approvata, PRC-004 §5.1.
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
-- Riconciliazioni quantitative concluse: 0/18.
+- Riconciliazioni quantitative concluse: 1/18 (5,56%), RC01 per ristima S049.
 
 RC02.01–RC02.10: conclusi formalmente.
 RC02.07: concluso, 10/10 sottoblocchi completati.
@@ -672,6 +672,21 @@ pubblicazione e delle rettifiche.
 Restano aperte le verifiche e le accettazioni del §7 e la
 riconciliazione quantitativa.
 
+### 7.2. Uscita dalla riconciliazione quantitativa RC01 — S049, 30/11/2026
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato.** Evidenze RC01 già acquisite, riferimento tecnico in Coordinamento `647f8c9`. |
+| Approvazione del titolare | **Completato.** Ristima e ripartizione approvate, scrittura locale autorizzata separatamente nella chat S049. |
+| Consolidamento documentale locale | **Completato.** Scheda RC01 §8.1 e VAR-V1-001-A/B. |
+| Indici e riepiloghi | **Completato** in locale. RC-REG-001, README, STATO_CORRENTE e V1-EST-002/003. |
+| Pubblicazione GitHub | **Pendente.** Modifiche nel working tree su HEAD `1738871`. Commit e push da autorizzare separatamente. Dopo il push verificare il riferimento remoto e i documenti pubblicati. |
+| Sincronizzazione con Coordinamento | **Pendente.** Titolare e Codex, dopo autorizzazione alla scrittura, registrare l'esito quantitativo e rileggerlo. La registrazione tecnica è già presente. |
+| Accettazione operativa | **Pendente.** Restano la NC-RC01-001 e i collaudi e riscontri integrati indicati in RC01. |
+| Riconciliazione quantitativa | **Completato** per ristima del residuo. PERT originario NV. A 650 minuti, B 1040 minuti, delta totale −830 minuti. |
+| Pendenze precedenti | **Pendenti.** Restano le voci dei §§7 e 7.1. Coordinamento conferma 316 minuti il 29/11 e 133 minuti provvisori il 30/11. L'intervallo dalle 19:28 resta aperto. |
+| Punto di ripresa | **Completato** come individuazione. Consolidare la pubblicazione e la sincronizzazione RC01 secondo le autorizzazioni disponibili. Il prossimo blocco quantitativo è RC02, da RC-REG-001 e V1-EST-003. |
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -680,15 +695,15 @@ Consultare le schede della directory 09_programmazione.
 - [Raggruppamenti operativi](../09_programmazione/V1-EST-002_Raggruppamenti_Operativi.md)
 - [Registro variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md)
 
-Nessuna variazione quantitativa approvata.
+La ristima RC01 è approvata e applicata in locale in V1-EST-003.
 Nessuna data definitiva di rilascio approvata.
 
-- Residuo A: 678 h 33 min.
-- Residuo B: 2.055 h 45 min.
-- Residuo V1: 2.734 h 18 min.
+- Residuo A: 676 h 18 min.
+- Residuo B: 2.044 h 10 min.
+- Residuo V1: 2.720 h 28 min.
 - Configurazione reale A separata: 43 h 20 min.
-- Residuo A con configurazione: 721 h 53 min.
-- Residuo V1 con configurazione: 2.777 h 38 min.
+- Residuo A con configurazione: 719 h 38 min.
+- Residuo V1 con configurazione: 2.763 h 48 min.
 
 Al trasferimento del 27/11/2026 alle 15:57 il checkpoint riportava
 2 h 54 min per S048 e 407 h 11 min complessive.
@@ -699,9 +714,9 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa operativo S049: riconciliare il consuntivo
-dall'intervallo aperto alle 15:39 del 30/11/2026 e proseguire
-sulle pendenze del §7.1. La rettifica RC06 resta sospesa fino
+Punto di ripresa S049: completare le pendenze di RC01 del §7.2.
+Al prossimo orario confermato, consuntivare il solo incremento
+dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.
 Le riconciliazioni tecniche RC01–RC18 sono concluse.
 Riconciliazione quantitativa e accettazioni operative restano aperte.

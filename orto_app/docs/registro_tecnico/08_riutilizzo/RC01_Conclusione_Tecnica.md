@@ -9,7 +9,7 @@
 - Macroblocco principale: V1-01.
 - Baseline Git: 20649de7474765bd1c293b20bfcedab0a9493a14.
 - Stato tecnico: CONCLUSO E APPROVATO.
-- Stato quantitativo: APERTO.
+- Stato quantitativo: CONCLUSO per ristima del residuo, applicata in S049.
 - Ambiente remoto: NV.
 
 ## 2. Oggetto della ricognizione
@@ -39,7 +39,7 @@ del macroblocco V1-01.
 | Test complessivi individuati | 31 |
 | Elementi residui o da verificare | 30 |
 | Non conformita P1 aperte | 1 |
-| Riconciliazione quantitativa | Aperta |
+| Riconciliazione quantitativa | Conclusa per RST in S049, PERT originario NV |
 
 I livelli E4 riguardano
 test unitari e widget.
@@ -156,6 +156,40 @@ Riduzioni approvate: 0 minuti.
 
 Incrementi approvati: 0 minuti.
 
+### 8.1. Ristima approvata S049 — 30/11/2026
+
+Evidenze riutilizzate: inventario RC01-INV-001 (11 E3, 9 E4),
+residui RC01-RES-001 §2, V1-ACC-001 §§4 e 6 e DUP-A01.
+Il controllo in S049 è documentale. Collaudi integrati e
+accettazione operativa restano pendenti.
+
+| Milestone | Pacchetto residuo | O (min) | M (min) | P (min) | PERT (min) |
+|---|---|---:|---:|---:|---:|
+| A | Accesso, uscita ed errori essenziali, M01, M04–M07 | 60 | 120 | 240 | 130 |
+| A | Identità client e continuità della sessione essenziale, M08–M13 | 60 | 120 | 240 | 130 |
+| A | Verifiche essenziali di accesso, revoca e cambio di contesto, M14, M25–M26 | 60 | 120 | 240 | 130 |
+| A | Nome profilo e minimo operativo operatori, verifica specifica delle scritture, M16–M21, M27–M28 | 120 | 240 | 480 | 260 |
+| B | Recupero e modifica della password, M02–M03 | 120 | 240 | 480 | 260 |
+| B | Interfacce profilo e operatori oltre il minimo A, M15, M17–M18 | 180 | 360 | 720 | 390 |
+| B | Titolare come operatore, omonimie e storico, M22–M24 | 120 | 240 | 480 | 260 |
+| B | Regressioni delle estensioni B e continuità dei dati A, M25–M27 | 60 | 120 | 240 | 130 |
+
+Il calcolo usa (O + 4M + P) / 6. O assume riuso diretto e
+verifiche mirate, M integrazioni e correzioni circoscritte, P
+adeguamenti ulteriori a sessione, interfacce o storico.
+I riferimenti M17–M18 e M25–M27 sono ripartiti tra percorsi
+essenziali A ed estensioni B.
+
+V1-01 comprende l'integrazione di dominio e le relative verifiche.
+V1-02 comprende i meccanismi comuni di autorizzazione e scrittura,
+V1-04 le verifiche di sicurezza sul remoto, V1-18 i collaudi integrati
+su PC e iPad e l'accettazione (M29–M30). L'integrazione di dominio
+relativa a NC-RC01-001 dipende da V1-02. La criticità resta aperta.
+
+Il titolare ha approvato 650 minuti A e 1040 minuti B aggiuntivi.
+Il PERT originario resta NV. Le variazioni applicate sono
+[VAR-V1-001-A e VAR-V1-001-B](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md#var-v1-001--ristima-del-residuo-rc01).
+
 ## 9. Procedura di riutilizzo futuro
 
 Prima di sviluppare componenti
@@ -230,7 +264,7 @@ S046, STEP 275.R.06.
 
 Riconciliazione quantitativa:
 
-APERTA.
+CONCLUSA per ristima applicata in S049 (§8.1).
 
 Non conformita NC-RC01-001:
 
@@ -240,7 +274,7 @@ Prossima ricognizione:
 
 RC02, dal punto di sospensione 03.2.
 
-Nessuna variazione quantitativa introdotta.
+La variazione S049 è registrata in V1-EST-003 (§8).
 
 <!-- RACCORDO OPERATIVO RC02 S046 -->
 
