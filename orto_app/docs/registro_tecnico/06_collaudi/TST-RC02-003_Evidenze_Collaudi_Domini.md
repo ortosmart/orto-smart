@@ -536,6 +536,36 @@ con Supabase sulla baseline corrente: NV.
 Gli 85 casi sono registrati come riesecuzione mirata separata.
 Il totale della suite generale di apertura resta 1.956 test.
 
+### 7.2. Conclusione tecnica RC15 — S049
+
+Il titolare ha approvato la conclusione tecnica il 30/11/2026.
+Baseline Git `5fafed6b2d07bc11d71ecfb5e56ef4b416400699`.
+Le prove integrate hanno usato dati sintetici e istanze Supabase
+locali isolate con 51 migrazioni applicate.
+
+| Verifica | Esito |
+|---|---|
+| Suite Flutter mirata sulla baseline | 96/96 PASS. |
+| Prova SQL locale | Creazione in `sown` a 100 cm, aggiornamento a 120 cm, rifiuto di versione obsoleta e transizione non ammessa. Percorso fino a `finished`, con controlli di data e versione. Rollback e assenza di righe di prova verificati. |
+| Flutter Web e Data API sulla baseline | Creazione da Aiuola a 100 cm, modifica a 120 cm e quattro transizioni fino a Terminata. Data API con una riga `finished`, 120 cm, fine 30/11/2026 e `row_version = 6`. Il riepilogo continuava a mostrare 120 cm occupati anche dopo Aggiorna. |
+| Regressione Flutter dopo la correzione | 33/33 PASS nella suite `test/pages/bed_page_test.dart`. Verificati Raccolta, chiusura con ricaricamento e rimozione. |
+| Flutter Web e Data API dopo la correzione | Da una coltivazione sintetica in Raccolta, 120 cm su 500, a Terminata. Mappa vuota, 0 cm occupati e 500 cm liberi anche dopo Aggiorna. Scheda Terminata consultabile. Data API con una riga `finished`, lunghezza 120 cm, fine 30/11/2026 e `row_version = 6`. |
+| Pulizia del collaudo finale | Server di prova arrestato. Database e directory temporanea rimossi. Verificati zero container, volumi e reti residui del progetto di prova. |
+
+La causa del rilievo era il conteggio di tutte le coltivazioni
+nel widget della mappa. La correzione in
+`orto_app/lib/widgets/bed_layout_widget.dart` esclude gli stati
+`finished` e `removed` dalla mappa e dal conteggio.
+La scheda storica conserva la dicitura «120 cm occupati» riferita
+alla posizione originaria.
+
+**E4** per i comportamenti collaudati in locale.
+**RIUTILIZZARE** il percorso di scrittura e rilettura con controllo
+di versione. **INTEGRARE** la chiarezza della dicitura storica.
+**VERIFICARE** app e Data API in ambiente remoto e acquisire
+l'accettazione operativa. Prova integrata della rimozione **NV**.
+Riconciliazione quantitativa aperta.
+
 ## 8. Altri domini
 
 ### 8.1. Catalogo e Impostazioni, riesecuzione mirata S048

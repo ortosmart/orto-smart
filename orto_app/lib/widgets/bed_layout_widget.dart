@@ -24,7 +24,16 @@ class BedLayoutWidget extends StatelessWidget {
       return const Text('La lunghezza dell’aiuola non è valida.');
     }
 
-    final occupiedLengthCm = _calculateOccupiedLength(bedLengthCm);
+    final occupyingPlantings = plantings
+        .where(
+          (planting) =>
+              planting.status != 'finished' && planting.status != 'removed',
+        )
+        .toList();
+    final occupiedLengthCm = _calculateOccupiedLength(
+      bedLengthCm,
+      occupyingPlantings,
+    );
 
     final freeLengthCm = (bedLengthCm - occupiedLengthCm).clamp(
       0.0,
@@ -55,7 +64,7 @@ class BedLayoutWidget extends StatelessWidget {
               child: Stack(
                 clipBehavior: Clip.hardEdge,
                 children: [
-                  for (final planting in plantings)
+                  for (final planting in occupyingPlantings)
                     _buildPlantingBlock(
                       planting: planting,
                       bedLengthCm: bedLengthCm,
@@ -71,7 +80,7 @@ class BedLayoutWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [const Text('0 cm'), Text('${bed.lengthCm} cm')],
         ),
-        if (plantings.isEmpty) ...[
+        if (occupyingPlantings.isEmpty) ...[
           const SizedBox(height: 12),
           const Text('Nessuna coltura presente in questa aiuola.'),
         ],
@@ -158,10 +167,13 @@ class BedLayoutWidget extends StatelessWidget {
     );
   }
 
-  double _calculateOccupiedLength(double bedLengthCm) {
+  double _calculateOccupiedLength(
+    double bedLengthCm,
+    List<Planting> occupyingPlantings,
+  ) {
     final intervals = <_BedInterval>[];
 
-    for (final planting in plantings) {
+    for (final planting in occupyingPlantings) {
       final start = planting.startPositionCm.toDouble().clamp(0.0, bedLengthCm);
 
       final end = (planting.startPositionCm + planting.lengthCm)

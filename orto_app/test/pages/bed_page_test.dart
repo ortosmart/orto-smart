@@ -2327,6 +2327,9 @@ void main() {
           required status,
           endDate,
         }) async {
+          plantings.plantings = [
+            _planting(status: status, rowVersion: 12, endDate: endDate),
+          ];
           return PlantingStatusUpdated(
             plantingId: plantingId,
             gardenId: _gardenId,
@@ -2366,6 +2369,12 @@ void main() {
 
     await tester.pumpAndSettle();
 
+    final layout = find.byType(BedLayoutWidget);
+    expect(
+      find.descendant(of: layout, matching: find.text('100 cm')),
+      findsOneWidget,
+    );
+
     final menuFinder = find.byTooltip('Azioni coltura');
 
     await tester.ensureVisible(menuFinder);
@@ -2394,6 +2403,23 @@ void main() {
     expect(call['endDate'], expectedToday);
 
     expect(find.text('Coltura terminata correttamente.'), findsOneWidget);
+    expect(
+      find.descendant(of: layout, matching: find.text('0.0%')),
+      findsOneWidget,
+    );
+    expect(find.text('Terminata'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Aggiorna'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.descendant(of: layout, matching: find.text('0.0%')),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Nessuna coltura presente in questa aiuola.'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
   testWidgets('sown passa a removed con data di fine esplicita', (
@@ -2442,6 +2468,9 @@ void main() {
           required status,
           endDate,
         }) async {
+          plantings.plantings = [
+            _planting(status: status, rowVersion: 10, endDate: endDate),
+          ];
           return PlantingStatusUpdated(
             plantingId: plantingId,
             gardenId: _gardenId,
@@ -2508,6 +2537,8 @@ void main() {
     expect(call['endDate'], expectedToday);
 
     expect(find.text('Coltura rimossa correttamente.'), findsOneWidget);
+    expect(find.text('0.0%'), findsOneWidget);
+    expect(find.text('Rimossa'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets('version conflict aggiorna i dati della coltura', (tester) async {

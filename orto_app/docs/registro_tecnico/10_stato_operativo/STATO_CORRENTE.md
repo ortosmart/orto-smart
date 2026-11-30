@@ -200,8 +200,9 @@ Riferimenti:
   RC12: conclusa tecnicamente e approvata nel perimetro verificato.
   RC13: conclusa tecnicamente e approvata, INF-AGR-001 §11.10.
   RC14: conclusa tecnicamente e approvata, TST-RC02-003 §6.1.
-  RC15–RC18: da eseguire.
-- Riconciliazioni tecniche concluse: 14/18 (77,78%).
+  RC15: conclusa tecnicamente e approvata, TST-RC02-003 §7.2.
+  RC16–RC18: da eseguire.
+- Riconciliazioni tecniche concluse: 15/18 (83,33%).
 - Riconciliazioni quantitative concluse: 0/18.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -546,6 +547,30 @@ Codex e titolare completano il versionamento con autorizzazioni
 distinte. Il consolidamento si verifica sui documenti pubblicati
 e rileggendo la voce RC14 e l’indicatore 14/18 in Coordinamento.
 
+#### Controllo di uscita RC15 — S049, 30/11/2026
+
+Baseline del collaudo `5fafed6b2d07bc11d71ecfb5e56ef4b416400699`.
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato.** E4 per il perimetro locale collaudato, TST-RC02-003 §7.2. |
+| Approvazione del titolare | **Completato.** Approvata il 30/11/2026. |
+| Consolidamento documentale locale | **Completato.** Evidenze in TST-RC02-003 §7.2 e processo in PRC-002 §7. |
+| Indici e riepiloghi | **Completato** in locale. RC-REG-001 e README aggiornati a 15/18 tecniche (83,33%), 0/18 quantitative e STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente.** Correzione Flutter, test e documentazione nel working tree. Staging vuoto. Commit e push da autorizzare separatamente. |
+| Sincronizzazione con Coordinamento | **Pendente.** Dopo la pubblicazione aggiornare e rileggere la voce RC15 e l'indicatore generale. |
+| Accettazione operativa | **Pendente.** App e Data API remote NV per RC15. Anche la prova integrata della rimozione è NV. |
+| Riconciliazione quantitativa | **Pendente.** 0/18. Stime A/B invariate. |
+| Pendenze precedenti | **Pendenti.** Rettifica RC06, NC-RC01-001 P1, osservazione Aiuole pregressa, ACC-A03, accettazioni operative RC13 e RC14, consuntivo S049 e verifiche residue §7. |
+| Punto di ripresa | **Completato.** Prima pubblicazione e sincronizzazione RC15, poi RC16 — Flutter e navigazione, voce RC16 di RC-REG-001. |
+
+Codex verifica il perimetro locale, riprende con commit e push
+dopo le rispettive autorizzazioni e controlla la corrispondenza
+tra HEAD, `origin/main` e GitHub. Dopo autorizzazione alla scrittura
+in Coordinamento, rilegge la voce RC15 e l'indicatore a 15/18.
+Il titolare conferma l'accettazione operativa dopo i collaudi
+pertinenti. Resta da chiarire «cm occupati» nella scheda storica.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -574,9 +599,9 @@ riconciliato è riportato nel checkpoint S048.
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
 Punto di ripresa operativo S049: completare la pubblicazione e
-la sincronizzazione della conclusione di RC14, §7.1.
-Punto di ripresa tecnico: **RC15 — Lifecycle coltivazioni
-(V1-11)**, voce RC15 di RC-REG-001.
+la sincronizzazione della conclusione di RC15, §7.1.
+Punto di ripresa tecnico: **RC16 — Flutter e navigazione**,
+voce RC16 di RC-REG-001.
 
 Riferimenti delle ricognizioni precedenti:
 

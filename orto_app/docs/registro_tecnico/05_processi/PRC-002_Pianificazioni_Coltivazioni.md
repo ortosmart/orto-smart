@@ -196,8 +196,20 @@ PlantingCard esaminata:
 - Stato.
 - Note.
 
-Le transizioni esatte e le firme RPC
-devono essere consolidate in RC15.
+Il percorso collaudato in RC15 per la semina diretta a file segue
+`sown → growing → harvest_ready → harvested → finished`.
+La pagina Aiuola usa `create_planting` per la creazione,
+`update_planting` per la modifica e `set_planting_status` per le
+transizioni. Il passaggio a `finished` o `removed` richiede la
+data di fine. Le scritture su una coltivazione esistente usano
+la versione attesa.
+
+Mappa e riepilogo dell'occupazione corrente escludono le
+coltivazioni terminate o rimosse. Le schede restano consultabili
+nell'elenco con la posizione e la lunghezza originarie. La
+dicitura «cm occupati» sulla scheda storica resta da chiarire.
+Per le evidenze e i limiti del collaudo vedere
+[TST-RC02-003 §7.2](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md#72-conclusione-tecnica-rc15--s049).
 
 ## 8. Occupazione spaziale e temporale
 
@@ -229,8 +241,7 @@ Non duplicare le infrastrutture comuni.
 
 ## 10. Limiti
 
-Le evidenze integrate disponibili riguardano
-principalmente le pianificazioni in ambiente locale.
+Le evidenze integrate riguardano i perimetri locali di RC14 e RC15.
 
 Operativita remota e accettazione reale: NV.
 
