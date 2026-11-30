@@ -270,6 +270,44 @@ Riconciliazione PERT originaria: aperta.
 Riduzioni approvate: 0 minuti.
 Incrementi approvati: 0 minuti.
 
+### 7.1. Ristima del residuo RC02 — S049
+
+| Milestone | Pacchetto | O (min) | M (min) | P (min) | PERT (min) |
+|---|---|---:|---:|---:|---:|
+| A | Acquisizione, rinnovo e scadenza del lease (WA-V01, V03, C02–C04) | 60 | 120 | 240 | 130 |
+| A | Handoff e invalidazione del lease precedente (WA-V02, V05–V08, C06) | 90 | 180 | 360 | 195 |
+| A | Recupero dello stato del lock e contratto Flutter (WA-V04, V11, V13, C01, C05, C08–C09) | 60 | 120 | 300 | 140 |
+| A | Prova integrata del lifecycle comune (WA-V15, C07) | 90 | 180 | 330 | 190 |
+| B | Integrazione Flutter del silenziamento (WA-V09) | 60 | 120 | 240 | 130 |
+| B | Regressioni aggiuntive su lease riciclati (WA-V10) | 60 | 120 | 300 | 140 |
+| B | Prova integrata delle estensioni comuni (WA-V15) | 60 | 90 | 180 | 100 |
+
+Motivazioni e riscontri per pacchetto
+
+- **Acquisizione, rinnovo e scadenza del lease (WA-V01, V03, C02–C04).** O: Riuso delle prove esistenti. M: copertura delle generazioni e correzione locale. P: adeguamento del coordinamento scheduler/controller. Repository e scheduler implementati, scadenze parzialmente verificate. Restano da verificare heartbeat obsoleti, generazioni concorrenti e perdita di autorità. RC04 copre la concorrenza delle righe.
+- **Handoff e invalidazione del lease precedente (WA-V02, V05–V08, C06).** O: Verifica dei percorsi esistenti. M: completamento degli stati e delle prove. P: adeguamento del contratto di handoff e regressioni. Contratti di takeover censiti e invalidazione parzialmente verificata. Restano integrazione Flutter e prove su trasferimento, scadenza e lease precedente. RC03 copre le regole di membership.
+- **Recupero dello stato del lock e contratto Flutter (WA-V04, V11, V13, C01, C05, C08–C09).** O: Prove mirate. M: correzione circoscritta di repository o controller. P: adeguamento del contratto comune e delle regressioni. Serializzazione ed esiti già gestiti, con copertura parziale. Restano risposta persa, transfer_pending, verifica pendente e validazione del campo versione. Semantica delle versioni in RC04 e ricevute in RC05.
+- **Prova integrata del lifecycle comune (WA-V15, C07).** O: Ambiente pronto e prova diretta. M: preparazione e ripetizione mirata. P: diagnosi di divergenze e nuova prova. Prova Flutter–PostgreSQL e riscontro nell’ambiente di destinazione NV. Dipende da ambiente, sessioni e contratti precedenti. Logout in V1-01, sicurezza remota in V1-04, accettazione in V1-18.
+- **Integrazione Flutter del silenziamento (WA-V09).** O: Collegamento allo stato disponibile. M: gestione delle transizioni e prove. P: revisione della sincronizzazione dello stato. Integrazione Flutter residua documentata. B solo se autorità e trasferimento funzionano correttamente in A senza silenziamento.
+- **Regressioni aggiuntive su lease riciclati (WA-V10).** O: Estensione delle prove esistenti. M: copertura del riuso e riallineamento circoscritto. P: correzione del coordinamento client e ulteriori regressioni. Verifica aperta. Dipende dal contratto di versione RC04. B solo per percorsi aggiuntivi.
+- **Prova integrata delle estensioni comuni (WA-V15).** O: Esecuzione su ambiente pronto. M: verifica delle transizioni e ripetizione mirata. P: diagnosi di divergenze e regressione. Prova NV. Dipende dai due pacchetti B e dall’ambiente predisposto in A. Accettazione in V1-18.
+
+Contributo a V1-02: **655 min A e 370 min B**. Il silenziamento è
+differibile se autorità e trasferimento funzionano correttamente in A.
+Le prove sul riciclo sono B per i soli percorsi aggiuntivi. I controlli
+Flutter sono compresi nelle rispettive famiglie WA.
+
+Fonti: §§5.3–5.5 e 6. RC03 presidia autorizzazioni e letture dirette
+(WA-V12), RC04 la concorrenza delle mutazioni, RC05 il recupero dei loro
+esiti. RC02 presidia le generazioni del lease e il rilascio effettivo.
+Profili, operatori e flusso di logout restano in V1-01.
+
+Riutilizzo mirato nello scenario O, integrazioni e regressioni circoscritte
+in M, divergenze di contratto o coordinamento in P. Evidenze E3/E4 nei
+perimetri acquisiti, collaudo integrato e ambiente remoto NV.
+Ristima applicata a V1-02. Chiusura quantitativa RC02 pendente.
+[Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
+
 ## 8. Punto esatto di ripresa
 
 ### 8.1. Consolidamento corrente

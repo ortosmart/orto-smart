@@ -143,6 +143,8 @@ e i collaudi ancora necessari.
 
 | VAR-V1-001-A | S049 | V1-01 | A | DUP-A01, RC01 | RST | 135 | 0 | APPLICATA |
 | VAR-V1-001-B | S049 | V1-01 | B | DUP-B01, RC01 | RST | 695 | 0 | APPLICATA |
+| VAR-V1-002-A | S049 | V1-02 | A | DUP-A01, RC02–RC05 | RST | 0 | 1235 | APPLICATA |
+| VAR-V1-002-B | S049 | V1-02 | B | RC02–RC05 | RST | 395 | 0 | APPLICATA |
 
 ### VAR-V1-001 — Ristima del residuo RC01
 
@@ -156,6 +158,24 @@ e i collaudi ancora necessari.
 - [Scheda RC01 §8.1](../08_riutilizzo/RC01_Conclusione_Tecnica.md)
   documenta pacchetti sostitutivi, evidenze, dipendenze e attribuzione univoca.
 - L'accettazione operativa e la NC-RC01-001 restano aperte.
+
+### VAR-V1-002 — Ristima cumulativa V1-02
+
+Sessione S049, 30/11/2026. Ristima approvata dal titolare e applicata
+localmente il 30/11/2026 previa autorizzazione distinta.
+A da 660 a 1895 minuti, B da 1495 a 1100 minuti. Saldo +840 minuti.
+PERT originario per pacchetto NV. Quote condivise per ambiente, dati,
+preparazione ed esecuzione dei collaudi NV, senza deduzioni.
+
+Pacchetti sostitutivi ed evidenze:
+[RC02 §7.1](../08_riutilizzo/RC02_Stato_Parziale.md),
+[RC03 §11.4](../03_database/DB-SEC-001_Autorizzazioni_Profilo.md),
+[RC04 §7.3](../03_database/DB-VER-001_Trigger_Versionamento.md) e
+[RC05 §3.3](../05_processi/PRC-002_Pianificazioni_Coltivazioni.md).
+I 150 minuti A per la schermata di Pianificazione sono attribuiti a
+RC14/V1-10, con copertura NV e rinvio a PRC-002 §9.
+Scenario prudenziale di pianificazione: 2736:58.
+Chiusura quantitativa RC02–RC05 pendente.
 
 ## 9. Correzioni documentali
 
@@ -180,11 +200,11 @@ Impatto sulle stime approvate: 0 minuti.
 
 | Indicatore | Baseline | Riduzioni | Incrementi | Residuo corrente |
 |---|---:|---:|---:|---:|
-| A | 678:33 | 2:15 | 0:00 | 676:18 |
-| B | 2055:45 | 11:35 | 0:00 | 2044:10 |
-| V1 | 2734:18 | 13:50 | 0:00 | 2720:28 |
+| A | 678:33 | 2:15 | 20:35 | 696:53 |
+| B | 2055:45 | 18:10 | 0:00 | 2037:35 |
+| V1 | 2734:18 | 20:25 | 20:35 | 2734:28 |
 | Configurazione A | 43:20 | 0:00 | 0:00 | 43:20 |
-| V1 con configurazione A | 2777:38 | 13:50 | 0:00 | 2763:48 |
+| V1 con configurazione A | 2777:38 | 20:25 | 20:35 | 2777:48 |
 
 Configurazione aggiuntiva B: NV.
 

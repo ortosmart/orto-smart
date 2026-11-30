@@ -219,6 +219,37 @@ Riconciliazioni tecniche concluse: 4/18. Riconciliazioni quantitative
 concluse: 0/18. Riconciliazione successiva alla chiusura di RC04: RC05, Journal, ricevute e
 riconciliazione.
 
+### 7.3. Ristima del residuo RC04 — S049
+
+| Milestone | Pacchetto | O (min) | M (min) | P (min) | PERT (min) |
+|---|---|---:|---:|---:|---:|
+| A | Incremento della versione e metadati a runtime | 60 | 120 | 240 | 130 |
+| A | Conflitto di versione con transazioni concorrenti | 120 | 180 | 420 | 210 |
+| A | Atomicità e rollback delle mutazioni fallite | 60 | 150 | 240 | 150 |
+| B | Versionamento delle sole superfici aggiunte dopo A | 60 | 120 | 240 | 130 |
+| B | Regressione delle nuove mutazioni B sui dati acquisiti in A | 60 | 90 | 180 | 100 |
+
+Motivazioni e riscontri per pacchetto
+
+- **Incremento della versione e metadati a runtime.** O: Riuso delle asserzioni esistenti. M: copertura di trigger e incremento esplicito. P: adeguamento e regressione di uno dei contratti. Trigger e incrementi espliciti in Pianificazione documentati (§§4.1 e 6.1). Incrementi e metadati a runtime ancora NV.
+- **Conflitto di versione con transazioni concorrenti.** O: Estensione di un caso esistente. M: prove ripetibili su percorsi rappresentativi. P: diagnosi delle divergenze e nuova regressione. Caso SQL S045 e asserzioni Flutter simulate riutilizzabili (§§6.1 e 7.1). Concorrenza effettiva NV. RC02 copre le generazioni del lease.
+- **Atomicità e rollback delle mutazioni fallite.** O: Riuso delle asserzioni. M: copertura di un percorso con effetti correlati. P: correzione circoscritta e regressione. S045 documenta lo stato dopo un conflitto (§§7–7.2). Atomicità e rollback della mutazione fallita NV. RC05 copre le ricevute.
+- **Versionamento delle sole superfici aggiunte dopo A.** O: Applicazione del contratto già verificato. M: verifica delle nuove varianti. P: adeguamento per differenze tra trigger e incrementi espliciti. Contratti censiti (§§6.1 e 8). Inventario B NV e dipendente dai contratti dei macroblocchi B.
+- **Regressione delle nuove mutazioni B sui dati acquisiti in A.** O: Estensione dei casi A. M: dati rappresentativi e verifica delle interazioni. P: diagnosi di incompatibilità e ripetizione mirata. Asserzioni A riutilizzabili (§7.1, ACC-B01). Prova NV, limitata alle interazioni introdotte dalle nuove mutazioni B.
+
+Contributo a V1-02: **490 min A e 230 min B**. Riutilizzo dei 27
+trigger e delle evidenze sulle 31 mutazioni (§§4.1 e 6.1), delle
+asserzioni SQL S045 e dei test Flutter simulati (§7.1). Il collaudo
+RC14 S049 copre conflitti e rollback di pulizia nel perimetro documentato.
+Concorrenza effettiva, incrementi a runtime, atomicità e rollback
+delle mutazioni fallite ancora senza riscontro dedicato, e remoto, sono NV.
+
+O assume estensione dei casi esistenti, M prove ripetibili e copertura
+dei diversi contratti, P adeguamenti e regressioni. RC02 presidia le
+generazioni del lease, RC05 ricevute e journal. Ristima applicata a V1-02.
+Chiusura quantitativa RC04 pendente.
+[Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
+
 ## 8. Riutilizzo
 
 RIUTILIZZARE:

@@ -110,6 +110,38 @@ nella schermata.
 Riconciliazioni tecniche concluse: 5/18. Riconciliazioni quantitative
 concluse: 0/18. Punto di ripresa alla conclusione di RC05: RC06 — Backup e ripristino.
 
+### 3.3. Ristima del residuo RC05 — S049
+
+| Milestone | Pacchetto | O (min) | M (min) | P (min) | PERT (min) |
+|---|---|---:|---:|---:|---:|
+| A | Persistenza dell’intento e recupero dopo riapertura | 60 | 120 | 240 | 130 |
+| A | Ricevuta terminale e recupero dell’esito delle cinque mutazioni | 120 | 180 | 420 | 210 |
+| A (V1-10) | Chiusura dell’intento dalla schermata di Pianificazione | 60 | 150 | 240 | 150 |
+| B | Estensione del contratto comune alle sole nuove mutazioni B | 60 | 120 | 240 | 130 |
+| B | Regressione del recupero delle estensioni B sui dati acquisiti in A | 60 | 90 | 180 | 100 |
+
+Motivazioni e riscontri per pacchetto
+
+- **Persistenza dell’intento e recupero dopo riapertura.** O: Adattamento dei casi esistenti. M: prova di riapertura ed eventuale correzione locale. P: adeguamento della persistenza o del coordinatore. Journal e coordinatore implementati, E4 per i casi coperti. Prova integrata corrente NV su recupero, blocco del reinvio e conservazione delle voci illeggibili.
+- **Ricevuta terminale e recupero dell’esito delle cinque mutazioni.** O: Ambiente pronto e riuso diretto. M: prova delle cinque mutazioni e ripetizione mirata. P: diagnosi di divergenze tra trasporto, ricevuta e schermata. Prove S045/S048 e percorso ordinario RC14 S049 riutilizzabili. Recupero integrato degli esiti incerti sulla baseline pertinente NV, dipendente da Flutter e PostgreSQL.
+- **Chiusura dell’intento dalla schermata di Pianificazione.** O: Collegamento diretto al contratto esistente. M: gestione degli stati e prove. P: adeguamenti alla conferma e alla gestione degli esiti. RPC e trasporto già presenti, collegamento alla schermata mancante. Prova dalla schermata di CLOSED e riallineamento NV. Quota assegnata a RC14/V1-10 A, copertura storica NV (§9).
+- **Estensione del contratto comune alle sole nuove mutazioni B.** O: Riuso del contratto A. M: verifica delle nuove varianti. P: adeguamento comune e regressione. Contratto della Pianificazione riutilizzabile. Inventario e contratti delle mutazioni B NV. Schermate e regole specifiche ai rispettivi domini.
+- **Regressione del recupero delle estensioni B sui dati acquisiti in A.** O: Estensione dei casi A. M: preparazione di casi rappresentativi e verifica. P: diagnosi di incompatibilità e ripetizione mirata. Casi di recupero A riutilizzabili. Compatibilità delle ricevute e continuità del recupero NV, subordinate alle estensioni B effettive.
+
+Contributo a V1-02: **340 min A e 230 min B**. Il pacchetto della
+chiusura dalla schermata è attribuito a RC14/V1-10 A e tracciato in §9.
+
+O assume riuso di contratti e asserzioni, M prova integrata e correzioni
+circoscritte, P divergenze di persistenza, interfaccia o trasporto.
+Riutilizzare il recupero storico S045, i 182 test mirati S048 e il
+collaudo del percorso ordinario RC14 S049. Il recupero integrato
+degli esiti incerti sulla baseline pertinente e il riscontro remoto
+restano NV dove manca una prova dedicata. La quota di prova ordinaria
+compresa nelle stime è NV. RC02 presidia il recupero del lease,
+RC04 lo stato transazionale, RC05 journal, ricevuta e reinvio.
+Ristima applicata a V1-02. Chiusura quantitativa RC05 pendente.
+[Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
+
 ## 4. Evidenze S045
 
 Cinque mutazioni collaudate con Edge
@@ -227,6 +259,14 @@ Riutilizzare i motori spaziali e temporali
 del dominio V1-09.
 
 ## 9. Attivita residue
+
+**Pendenza RC14/V1-10 A — chiusura dell'intento, 150 minuti.**
+Collegare la RPC, già disponibile nel trasporto, alla schermata di
+Pianificazione e verificare lo stato `CLOSED` e il riallineamento del
+journal. Il collaudo S049 dello stato `cancelled` attesta l'annullamento
+del piano. Il collaudo integrato della chiusura dell'intento resta NV.
+Copertura nella baseline storica V1-10 NV. Quota da riconciliare in
+RC14 una sola volta, senza incremento automatico del residuo ufficiale.
 
 - Integrazione del Resolver.
 - Valutazioni agronomiche.

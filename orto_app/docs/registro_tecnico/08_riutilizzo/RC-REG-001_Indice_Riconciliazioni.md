@@ -39,10 +39,10 @@ integrazione, collaudo e operativita.
 | ID | Infrastruttura | Macroblocco principale | Stato tecnico | Stato quantitativo |
 |---|---|---|---|---|
 | RC01 | Autenticazione, identita e profilo | V1-01 | Concluso | Concluso per RST (S049) |
-| RC02 | Write Authority ed edit lock | V1-02 | Concluso | Aperto |
-| RC03 | RLS, permessi e RPC | V1-02 | Concluso | Aperto |
-| RC04 | Versioni e concorrenza | V1-02 | Concluso | Aperto |
-| RC05 | Journal, ricevute e riconciliazione | V1-02 | Concluso | Aperto |
+| RC02 | Write Authority ed edit lock | V1-02 | Concluso | Aperto, RST V1-02 applicata in locale |
+| RC03 | RLS, permessi e RPC | V1-02 | Concluso | Aperto, RST V1-02 applicata in locale |
+| RC04 | Versioni e concorrenza | V1-02 | Concluso | Aperto, RST V1-02 applicata in locale |
+| RC05 | Journal, ricevute e riconciliazione | V1-02 | Concluso | Aperto, RST V1-02 applicata in locale |
 | RC06 | Backup e ripristino | V1-03 | Concluso | Aperto |
 | RC07 | Migrazioni e ambienti | V1-04 | Conclusa tecnicamente e approvata, DB-MIG-001 §1.3 | Aperto |
 | RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Aperto |
@@ -173,6 +173,14 @@ piu macroblocchi.
 
 La ripartizione delle ore richiede
 la riconciliazione dei pacchetti originari.
+
+### 7.1. Ristima cumulativa V1-02 — S049
+
+Applicate localmente VAR-V1-002-A/B per un residuo di 31:35 A e
+18:20 B. Contributi dettagliati nelle schede RC02, DB-SEC-001,
+DB-VER-001 e PRC-002. Chiusura quantitativa RC02–RC05 pendente.
+PRC-002 §9 traccia la copertura NV della quota RC14/V1-10 A.
+[Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
 ## 8. Stato RC01
 
@@ -330,8 +338,8 @@ rimangono le fonti tecniche autorevoli.
 - RC quantitative concluse: 1/18 (5,56%), RC01 per ristima del residuo.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
-- Riduzioni per ristima applicate: 830 minuti (RC01).
-- Incrementi applicati: 0 minuti.
+- Riduzioni lorde per ristima applicate: 1225 minuti.
+- Incrementi lordi applicati: 1235 minuti. Saldo rispetto alla baseline: +10 minuti.
 
 ## 12. Collegamenti e limiti
 

@@ -206,6 +206,7 @@ Riferimenti:
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
 - Riconciliazioni quantitative concluse: 1/18 (5,56%), RC01 per ristima S049.
+- Ristima V1-02 applicata in locale. Chiusura quantitativa RC02–RC05 pendente.
 
 RC02.01–RC02.10: conclusi formalmente.
 RC02.07: concluso, 10/10 sottoblocchi completati.
@@ -687,6 +688,25 @@ riconciliazione quantitativa.
 | Pendenze precedenti | **Pendenti.** Restano le voci dei §§7 e 7.1. Coordinamento conferma 316 minuti il 29/11 e 133 minuti provvisori il 30/11. L'intervallo dalle 19:28 resta aperto. |
 | Punto di ripresa | **Completato** come individuazione. Consolidare la pubblicazione e la sincronizzazione RC01 secondo le autorizzazioni disponibili. Il prossimo blocco quantitativo è RC02, da RC-REG-001 e V1-EST-003. |
 
+### 7.3. Applicazione locale della ristima V1-02 — S049, 30/11/2026
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato** per RC02–RC05. Restano i limiti E3/E4 delle singole schede. |
+| Approvazione del titolare | **Completato** per ristima e scrittura locale. Chiusura quantitativa pendente per tutte e quattro le RC. |
+| Consolidamento documentale locale | **Completato** per VAR-V1-002-A/B e tracciamento dei pacchetti nelle schede competenti. |
+| Indici e riepiloghi | **Completato** in locale. Quantitative 1/18, tecniche 18/18 e STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente.** Nove documenti locali su HEAD `8e8b292`. Codex, dopo autorizzazioni distinte a commit e push, verifica il riferimento pubblicato. |
+| Sincronizzazione con Coordinamento | **Pendente.** Codex propone aggiornamenti dopo pubblicazione verificata, con conferma e rilettura. |
+| Accettazione operativa | **Pendente.** Restano NC-RC01-001, collaudi e riscontri NV. |
+| Riconciliazione quantitativa | **Pendente** per RC02–RC05. Ristima cumulativa applicata in locale, 1895 min A e 1100 min B. Quote condivise e PERT originario NV. |
+| Pendenze precedenti | **Pendenti** le voci aperte dei §§7–7.2. La quota RC14/V1-10 A di 150 min ha copertura storica NV. Codex e titolare verificano in RC14 secondo PRC-002 §9 prima di attribuire l'eventuale quota scoperta. |
+| Punto di ripresa | **Completato** come individuazione. Titolare verifica l'applicazione locale e decide sulla chiusura. RC06 quantitativa resta in attesa. |
+
+La pubblicazione e la sincronizzazione di RC01 sono state verificate in
+S049 sul commit `8e8b292`. Le rispettive voci tecniche e quantitative
+restano distinte.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -695,15 +715,19 @@ Consultare le schede della directory 09_programmazione.
 - [Raggruppamenti operativi](../09_programmazione/V1-EST-002_Raggruppamenti_Operativi.md)
 - [Registro variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md)
 
-La ristima RC01 è approvata e applicata in locale in V1-EST-003.
+Le ristime V1-01 e V1-02 sono applicate nel riepilogo corrente locale di V1-EST-003.
 Nessuna data definitiva di rilascio approvata.
 
-- Residuo A: 676 h 18 min.
-- Residuo B: 2.044 h 10 min.
-- Residuo V1: 2.720 h 28 min.
+- Residuo A: 696 h 53 min.
+- Residuo B: 2.037 h 35 min.
+- Residuo V1: 2.734 h 28 min.
 - Configurazione reale A separata: 43 h 20 min.
-- Residuo A con configurazione: 719 h 38 min.
-- Residuo V1 con configurazione: 2.763 h 48 min.
+- Residuo A con configurazione: 740 h 13 min.
+- Residuo V1 con configurazione: 2.777 h 48 min.
+
+Scenario prudenziale di pianificazione: 2.736 h 58 min, inclusa
+l'intera quota potenzialmente scoperta di V1-10 A. La quota resta
+una pendenza con copertura NV e il totale corrente la esclude.
 
 Al trasferimento del 27/11/2026 alle 15:57 il checkpoint riportava
 2 h 54 min per S048 e 407 h 11 min complessive.
@@ -714,7 +738,7 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049: completare le pendenze di RC01 del §7.2.
+Punto di ripresa S049: verifica del titolare sull'applicazione V1-02 (§7.3).
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

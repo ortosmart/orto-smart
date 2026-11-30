@@ -267,6 +267,37 @@ remoto restano NV. NC-RC01-001 resta aperta con priorità P1.
 Riconciliazioni tecniche concluse: 3/18. Riconciliazioni quantitative
 concluse: 0/18. Riconciliazione successiva alla chiusura di RC03: RC04, Versioni e concorrenza.
 
+### 11.4. Ristima del residuo RC03 — S049
+
+| Milestone | Pacchetto | O (min) | M (min) | P (min) | PERT (min) |
+|---|---|---:|---:|---:|---:|
+| A | Applicabilità di RLS e dei privilegi al primo rilascio, incluse letture dirette (WA-V12) | 60 | 120 | 240 | 130 |
+| A | Verifica funzionale delle autorizzazioni tramite Data API | 90 | 150 | 330 | 170 |
+| A | Coerenza delle regole comuni di membership e di accesso alle RPC (WA-V02) | 60 | 90 | 240 | 110 |
+| B | Copertura autorizzativa delle sole nuove superfici B | 90 | 150 | 330 | 170 |
+| B | Regressione Data API sugli accessi aggiunti in B e sui dati A | 60 | 90 | 180 | 100 |
+
+Motivazioni e riscontri per pacchetto
+
+- **Applicabilità di RLS e dei privilegi al primo rilascio, incluse letture dirette (WA-V12).** O: Confronto diretto con l’inventario. M: verifica delle differenze e adeguamento circoscritto. P: revisione di più concessioni e regressione. Catalogo locale verificato in S048 (§§8–11.1). Restano il confronto per i flussi A e la necessità delle letture dirette dell’edit lock.
+- **Verifica funzionale delle autorizzazioni tramite Data API.** O: Ambiente pronto e prove mirate. M: preparazione dei ruoli e verifica degli esiti principali. P: diagnosi di divergenze tra catalogo ed esposizione. Configurazione e raggiungibilità Data API acquisite (§§11.1–11.3). Verifica funzionale dei ruoli e delle RPC NV. RC02 copre il comportamento del lease.
+- **Coerenza delle regole comuni di membership e di accesso alle RPC (WA-V02).** O: Conferma dei contratti esistenti. M: verifica mirata con eventuale adeguamento puntuale. P: uniformazione di più punti di autorizzazione. Helper censiti (§12). Resta la verifica del criterio applicato dalle RPC comuni A. RC02 presidia la rivalidazione durante attesa e trasferimento.
+- **Copertura autorizzativa delle sole nuove superfici B.** O: Riuso delle regole A. M: verifica dei nuovi accessi e adeguamento mirato. P: revisione di più eccezioni ai contratti comuni. Modello riutilizzabile (§12). Inventario B NV, dipendente dai contratti di dominio. Integrazioni specifiche presso i rispettivi domini.
+- **Regressione Data API sugli accessi aggiunti in B e sui dati A.** O: Estensione dei casi esistenti. M: preparazione dei dati e verifica delle regressioni. P: diagnosi di interferenze con i permessi A. Prova NV (§§11.2–11.3, ACC-B01). Riuso di ambiente e casi A, limitando la prova alle modifiche B.
+
+Contributo a V1-02: **410 min A e 270 min B**.
+Riutilizzo del catalogo, della configurazione PostgREST e degli helper
+dei §§11.1–11.3 e 12. Verifica funzionale Data API, inventario puntuale
+delle superfici B e riscontro remoto NV. RC03 presidia la decisione
+di accesso, RC02 il momento in cui il lease rivalida la membership.
+Le prove specifiche di profili e operatori restano in V1-01.
+
+O assume riuso delle regole e dei casi, M verifiche funzionali e
+adeguamenti puntuali, P divergenze tra catalogo ed esposizione.
+NC-RC01-001 aperta. Ristima applicata a V1-02.
+Chiusura quantitativa RC03 pendente.
+[Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
+
 ## 12. Riutilizzo e collegamenti
 
 RIUTILIZZARE:
