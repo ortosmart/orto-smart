@@ -199,8 +199,9 @@ Riferimenti:
   tecnicamente. RC11: conclusa tecnicamente e approvata in S049.
   RC12: conclusa tecnicamente e approvata nel perimetro verificato.
   RC13: conclusa tecnicamente e approvata, INF-AGR-001 §11.10.
-  RC14–RC18: da eseguire.
-- Riconciliazioni tecniche concluse: 13/18 (72,22%).
+  RC14: conclusa tecnicamente e approvata, TST-RC02-003 §6.1.
+  RC15–RC18: da eseguire.
+- Riconciliazioni tecniche concluse: 14/18 (77,78%).
 - Riconciliazioni quantitative concluse: 0/18.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -522,6 +523,29 @@ verificare il perimetro Git, autorizzare distintamente commit e push
 e rileggere in Coordinamento la voce RC13 e l’indicatore 13/18 dopo
 gli aggiornamenti autorizzati.
 
+#### Controllo di uscita RC14 — S049, 30/11/2026
+
+La conclusione RC13 e il relativo indicatore 13/18 sono stati
+pubblicati e riletti in Coordinamento al commit `1d53e84`.
+Quella rilevazione precede la conclusione RC14.
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato.** E4 nel perimetro verificato. Superati 159 test Flutter mirati, il collaudo SQL S045 e quello Flutter Web–Data API su Supabase isolato. Vedere TST-RC02-003 §6.1. |
+| Approvazione del titolare | **Completato.** Conclusione tecnica approvata il 30/11/2026 in S049. |
+| Consolidamento documentale locale | **Completato.** Aggiornati TST-RC02-003, RC-REG-001, STATO_CORRENTE e README. |
+| Indici e riepiloghi | **Completato** in locale. 14/18 tecniche (77,78%), 0/18 quantitative, STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente.** Baseline `1d53e84` già verificata su GitHub. Alla rilevazione quattro schede modificate e staging vuoto. |
+| Sincronizzazione con Coordinamento | **Pendente.** Voce RC14 assente, indicatore riletto a 13/18. |
+| Accettazione operativa | **Pendente.** Lifecycle Flutter Web integrato sul remoto NV. |
+| Riconciliazione quantitativa | **Pendente.** Stime A/B invariate. |
+| Pendenze precedenti | **Pendenti.** Rettifica RC06, NC-RC01-001 P1, osservazione Aiuole, ACC-A03, accettazione operativa RC13, consuntivo S049 e verifiche residue §7. |
+| Punto di ripresa | **Completato.** Dopo il consolidamento RC14, riprendere da RC15 — Lifecycle coltivazioni (V1-11), voce RC15 di RC-REG-001. |
+
+Codex e titolare completano il versionamento con autorizzazioni
+distinte. Il consolidamento si verifica sui documenti pubblicati
+e rileggendo la voce RC14 e l’indicatore 14/18 in Coordinamento.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -550,9 +574,9 @@ riconciliato è riportato nel checkpoint S048.
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
 Punto di ripresa operativo S049: completare la pubblicazione e
-la sincronizzazione della conclusione di RC13, §7.1.
-Punto di ripresa tecnico: **RC14 — Lifecycle pianificazioni
-(V1-10)**, voce RC14 di RC-REG-001.
+la sincronizzazione della conclusione di RC14, §7.1.
+Punto di ripresa tecnico: **RC15 — Lifecycle coltivazioni
+(V1-11)**, voce RC15 di RC-REG-001.
 
 Riferimenti delle ricognizioni precedenti:
 

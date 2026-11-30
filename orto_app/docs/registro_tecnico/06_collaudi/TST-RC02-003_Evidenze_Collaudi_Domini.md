@@ -486,6 +486,37 @@ corrente: NV.
 I 161 casi sono una riesecuzione mirata registrata separatamente.
 Il totale della suite generale di apertura resta 1.956 test.
 
+### 6.1. Conclusione tecnica RC14 — S049
+
+Baseline Git `1d53e844ed79709cfbbb4262f4688d0e43de2caa`.
+Conclusione tecnica approvata dal titolare il 30/11/2026.
+**RIUTILIZZARE (E4 nel perimetro verificato).**
+
+- **Flutter, 29/11/2026.** 159/159 test mirati superati. La suite
+  include i 15 casi di integrazione della navigazione del §5.11,
+  la disponibilità di scrittura, la durata della route, la pagina
+  Pianificazioni e il contratto HTTP del repository con risposte
+  simulate.
+- **SQL, 29/11/2026.** Lo
+  [script S045](../../../supabase/tests/s045_planned_planting_mutation_lifecycle.sql)
+  è passato su Supabase locale isolato con 51 migrazioni, aggiungendo
+  un profilo sintetico nella stessa transazione di prova. Verificati
+  creazione, aggiornamento, conferma, annullamento, esecuzione, retry,
+  conflitti di versione, blocco della doppia esecuzione e rifiuto
+  della scrittura priva di autorità valida. Dopo il rollback erano
+  assenti profili, orti, pianificazioni, coltivazioni, lease e
+  operazioni di prova. Ambiente isolato rimosso.
+- **Flutter Web e Data API, 30/11/2026.** Su una seconda istanza
+  isolata, il percorso reale Orto → Stagioni → Pianificazioni ha
+  creato una bozza, variato la lunghezza da 100 a 120 cm, confermato
+  ed eseguito il piano. Una seconda bozza è stata creata e annullata.
+  La Data API autenticata ha restituito i due stati `executed` e
+  `cancelled` e una sola coltivazione di 120 cm collegata al piano
+  eseguito. Istanza, build e test temporaneo rimossi.
+
+**VERIFICARE (NV).** Lifecycle Flutter Web integrato sul remoto.
+Accettazione operativa e riconciliazione quantitativa aperte.
+
 ## 7. Evidenze Coltivazioni
 
 ### 7.1. Riesecuzione mirata S048

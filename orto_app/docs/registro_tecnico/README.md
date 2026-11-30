@@ -160,9 +160,9 @@ RC02.01–RC02.10: conclusi (10/10).
 RC02.07: concluso, 10/10 sottoblocchi completati.
 RC02: ricognizione tecnica conclusa.
 DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è
-RC14 — Lifecycle pianificazioni (V1-10), dopo il consolidamento di RC13.
+RC15 — Lifecycle coltivazioni (V1-11), dopo il consolidamento di RC14.
 
-RC03–RC13: concluse tecnicamente. RC14–RC18: da eseguire.
+RC03–RC14: concluse tecnicamente. RC15–RC18: da eseguire.
 
 ### 8.2. Consistenza del Registro
 
@@ -248,7 +248,7 @@ consultare STATO_CORRENTE.
 
 ### 8.5. Stato quantitativo
 
-- Riconciliazioni tecniche concluse: 13/18 (72,22%).
+- Riconciliazioni tecniche concluse: 14/18 (77,78%).
 - Riconciliazioni quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
