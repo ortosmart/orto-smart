@@ -205,8 +205,8 @@ Riferimenti:
   RC17: conclusa tecnicamente e approvata, PRC-004 §5.1.
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
-- Riconciliazioni quantitative concluse: 1/18 (5,56%), RC01 per ristima S049.
-- Ristima V1-02 applicata in locale. Chiusura quantitativa RC02–RC05 pendente.
+- Riconciliazioni quantitative concluse: 5/18 (27,78%), RC01–RC05 per ristima S049.
+- Ristima V1-02 pubblicata e sincronizzata. Chiusura quantitativa RC02–RC05 registrata in locale.
 
 RC02.01–RC02.10: conclusi formalmente.
 RC02.07: concluso, 10/10 sottoblocchi completati.
@@ -707,6 +707,28 @@ La pubblicazione e la sincronizzazione di RC01 sono state verificate in
 S049 sul commit `8e8b292`. Le rispettive voci tecniche e quantitative
 restano distinte.
 
+### 7.4. Uscita dalla riconciliazione quantitativa RC02–RC05 — S049, 30/11/2026
+
+| RC | Esito quantitativo registrato in locale | Residuo V1-02 |
+|---|---|---:|
+| RC02 | **Completato** per ristima del lifecycle e della Write Authority comune (§7.1 della scheda RC02). | 17 h 05 min |
+| RC03 | **Completato** per ristima di RLS, privilegi e autorizzazione RPC (DB-SEC-001 §11.4). | 11 h 20 min |
+| RC04 | **Completato** per ristima di versioni e concorrenza (DB-VER-001 §7.3). | 12 h 00 min |
+| RC05 | **Completato** per ristima di journal, ricevute e riconciliazione (PRC-002 §3.3). | 9 h 30 min |
+
+| Voce | Stato e riscontro per RC02–RC05 |
+|---|---|
+| Conclusione tecnica | **Completato.** Attestazioni delle schede di competenza, con limiti E3/E4. |
+| Approvazione del titolare | **Completato.** Decisione di chiusura esclusivamente quantitativa e autorizzazione distinta alla scrittura locale, S049. |
+| Consolidamento documentale locale | **Completato.** Quattro attestazioni e riferimenti a VAR-V1-002-A/B. |
+| Indici e riepiloghi | **Completato** in locale. 5/18 quantitative (27,78%), 18/18 tecniche (100%), STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente** per le attestazioni di chiusura. Ristima pubblicata in `77a2047`. Codex verifica commit, riferimento remoto e documenti dopo le autorizzazioni distinte a commit e push. |
+| Sincronizzazione con Coordinamento | **Pendente** per le quattro chiusure e l'indicatore. Ristima sincronizzata su `77a2047`. Dopo pubblicazione verificata e autorizzazione, Codex aggiorna le cinque voci esistenti e le rilegge. |
+| Accettazione operativa | **Pendente.** Restano aperti i collaudi integrati e remoti NV e le accettazioni delle schede competenti. |
+| Riconciliazione quantitativa | **Completato** per il residuo V1-02: 31 h 35 min A, 18 h 20 min B, 49 h 55 min totali. Le RST sono già applicate. PERT originario e quote condivise NV. |
+| Pendenze precedenti | **Pendenti.** NC-RC01-001, rettifica RC06, consuntivo S049 e altre voci dei §§7–7.3. RC14/V1-10 A: 150 min, copertura storica NV, quota esclusa dai totali. |
+| Punto di ripresa | **Completato** come individuazione. Titolare verifica il consolidamento locale e autorizza separatamente commit, push e sincronizzazione. RC06 quantitativa resta da avviare dopo il consolidamento verificato. |
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -738,7 +760,9 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049: verifica del titolare sull'applicazione V1-02 (§7.3).
+Punto di ripresa S049: verifica del titolare sulle attestazioni locali
+di chiusura quantitativa RC02–RC05 (§7.4), poi pubblicazione e
+sincronizzazione secondo le autorizzazioni applicabili.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

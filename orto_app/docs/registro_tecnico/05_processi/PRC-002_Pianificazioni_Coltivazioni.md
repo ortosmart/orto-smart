@@ -139,7 +139,10 @@ degli esiti incerti sulla baseline pertinente e il riscontro remoto
 restano NV dove manca una prova dedicata. La quota di prova ordinaria
 compresa nelle stime è NV. RC02 presidia il recupero del lease,
 RC04 lo stato transazionale, RC05 journal, ricevuta e reinvio.
-Ristima applicata a V1-02. Chiusura quantitativa RC05 pendente.
+Ristima applicata a V1-02. Riconciliazione quantitativa RC05 conclusa in S049 per ristima del residuo
+V1-02, su decisione del titolare del 30/11/2026. Totale: **9 h 30 min**.
+Riferimenti: VAR-V1-002-A/B. La quota RC14/V1-10 A di 150 min (§9)
+resta separata, con copertura storica NV ed esclusa dai totali correnti.
 [Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
 ## 4. Evidenze S045

@@ -39,10 +39,10 @@ integrazione, collaudo e operativita.
 | ID | Infrastruttura | Macroblocco principale | Stato tecnico | Stato quantitativo |
 |---|---|---|---|---|
 | RC01 | Autenticazione, identita e profilo | V1-01 | Concluso | Concluso per RST (S049) |
-| RC02 | Write Authority ed edit lock | V1-02 | Concluso | Aperto, RST V1-02 applicata in locale |
-| RC03 | RLS, permessi e RPC | V1-02 | Concluso | Aperto, RST V1-02 applicata in locale |
-| RC04 | Versioni e concorrenza | V1-02 | Concluso | Aperto, RST V1-02 applicata in locale |
-| RC05 | Journal, ricevute e riconciliazione | V1-02 | Concluso | Aperto, RST V1-02 applicata in locale |
+| RC02 | Write Authority ed edit lock | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
+| RC03 | RLS, permessi e RPC | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
+| RC04 | Versioni e concorrenza | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
+| RC05 | Journal, ricevute e riconciliazione | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
 | RC06 | Backup e ripristino | V1-03 | Concluso | Aperto |
 | RC07 | Migrazioni e ambienti | V1-04 | Conclusa tecnicamente e approvata, DB-MIG-001 §1.3 | Aperto |
 | RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Aperto |
@@ -176,9 +176,10 @@ la riconciliazione dei pacchetti originari.
 
 ### 7.1. Ristima cumulativa V1-02 — S049
 
-Applicate localmente VAR-V1-002-A/B per un residuo di 31:35 A e
+Pubblicate e sincronizzate VAR-V1-002-A/B per un residuo di 31:35 A e
 18:20 B. Contributi dettagliati nelle schede RC02, DB-SEC-001,
-DB-VER-001 e PRC-002. Chiusura quantitativa RC02–RC05 pendente.
+DB-VER-001 e PRC-002. RC02–RC05 concluse quantitativamente su
+decisione del titolare del 30/11/2026.
 PRC-002 §9 traccia la copertura NV della quota RC14/V1-10 A.
 [Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
@@ -335,7 +336,7 @@ rimangono le fonti tecniche autorevoli.
 - RC tecniche concluse: 18/18 (100%), da RC01 a RC18.
 - RC tecniche in corso: 0/18.
 - RC tecniche da concludere: 0/18.
-- RC quantitative concluse: 1/18 (5,56%), RC01 per ristima del residuo.
+- RC quantitative concluse: 5/18 (27,78%), RC01–RC05 per ristima del residuo.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
 - Riduzioni lorde per ristima applicate: 1225 minuti.

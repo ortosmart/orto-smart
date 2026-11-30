@@ -175,7 +175,10 @@ Pacchetti sostitutivi ed evidenze:
 I 150 minuti A per la schermata di Pianificazione sono attribuiti a
 RC14/V1-10, con copertura NV e rinvio a PRC-002 §9.
 Scenario prudenziale di pianificazione: 2736:58.
-Chiusura quantitativa RC02–RC05 pendente.
+Riconciliazioni quantitative RC02–RC05 concluse su decisione del
+titolare del 30/11/2026, dopo verifica finale della ristima pubblicata
+e sincronizzata sul commit `77a2047`. La decisione riguarda le ore
+residue. Collaudi, riscontri NV e accettazioni operative restano aperti.
 
 ## 9. Correzioni documentali
 

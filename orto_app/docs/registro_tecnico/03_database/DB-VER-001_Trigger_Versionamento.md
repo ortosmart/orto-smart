@@ -247,7 +247,9 @@ delle mutazioni fallite ancora senza riscontro dedicato, e remoto, sono NV.
 O assume estensione dei casi esistenti, M prove ripetibili e copertura
 dei diversi contratti, P adeguamenti e regressioni. RC02 presidia le
 generazioni del lease, RC05 ricevute e journal. Ristima applicata a V1-02.
-Chiusura quantitativa RC04 pendente.
+Riconciliazione quantitativa RC04 conclusa in S049 per ristima del residuo
+V1-02, su decisione del titolare del 30/11/2026. Totale: **12 h**.
+Riferimenti: VAR-V1-002-A/B.
 [Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
 ## 8. Riutilizzo

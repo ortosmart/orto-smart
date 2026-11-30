@@ -11,7 +11,7 @@
 - Baseline Git originaria: 20649de7474765bd1c293b20bfcedab0a9493a14.
 - Baseline Git aggiornamento: d1de8f659b52605aa52941ea33e920db5d684bd7.
 - Stato tecnico: CONCLUSO.
-- Stato quantitativo: APERTO.
+- Stato quantitativo: CONCLUSO per ristima del residuo S049 (§7.1).
 - Evidenza complessiva: E3.
 - Evidenze specifiche collaudate: E4.
 - Collaudo integrato reale: NV.
@@ -305,7 +305,9 @@ Profili, operatori e flusso di logout restano in V1-01.
 Riutilizzo mirato nello scenario O, integrazioni e regressioni circoscritte
 in M, divergenze di contratto o coordinamento in P. Evidenze E3/E4 nei
 perimetri acquisiti, collaudo integrato e ambiente remoto NV.
-Ristima applicata a V1-02. Chiusura quantitativa RC02 pendente.
+Ristima applicata a V1-02. Riconciliazione quantitativa RC02 conclusa in S049 per ristima del residuo
+V1-02, su decisione del titolare del 30/11/2026. Totale: **17 h 05 min**.
+Riferimenti: VAR-V1-002-A/B.
 [Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
 ## 8. Punto esatto di ripresa

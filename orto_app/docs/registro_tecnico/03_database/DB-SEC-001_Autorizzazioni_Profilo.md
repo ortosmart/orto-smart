@@ -295,7 +295,9 @@ Le prove specifiche di profili e operatori restano in V1-01.
 O assume riuso delle regole e dei casi, M verifiche funzionali e
 adeguamenti puntuali, P divergenze tra catalogo ed esposizione.
 NC-RC01-001 aperta. Ristima applicata a V1-02.
-Chiusura quantitativa RC03 pendente.
+Riconciliazione quantitativa RC03 conclusa in S049 per ristima del residuo
+V1-02, su decisione del titolare del 30/11/2026. Totale: **11 h 20 min**.
+Riferimenti: VAR-V1-002-A/B.
 [Registro della variazione](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
 
 ## 12. Riutilizzo e collegamenti
