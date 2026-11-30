@@ -653,8 +653,24 @@ Commit, push e sincronizzazione RC18 restano pendenti.
 | RC06 · fonte di Coordinamento | Fonte precedente e campo commit vuoto. Evidenze in DB-MIG-001 §§3.1–3.3, pubblicate in `79c6d03`. | Codex ripropone la rettifica dopo autorizzazione e rilegge fonte e commit. |
 | RC14 · rinvio di Coordinamento | La voce pubblicata con `5fafed6` cita TST-RC02-003 §6.1. Il riferimento corrente al collaudo RC14 diventa §6.3. | Codex propone l'aggiornamento del rinvio dopo la pubblicazione della rettifica RC18 e verifica la rilettura. |
 
-Restano aperte le verifiche e le accettazioni del §7, il
-consuntivo S049 e la riconciliazione quantitativa.
+#### Esito cumulativo dopo la pubblicazione RC18 — S049, 30/11/2026
+
+Il commit `6ae40306ddc7ab644df3f7b15bc672c951fc6c2b` è stato
+verificato su GitHub. In Coordinamento risultano presenti
+tutte le 18 voci RC01–RC18 e l'indicatore riporta lo stesso
+commit, 18/18 tecniche (100%), 0/18 quantitative e STEP 275
+al 50%. Le righe precedenti fotografano lo stato prima della
+pubblicazione e delle rettifiche.
+
+| Riferimento | Esito verificato | Azione residua |
+|---|---|---|
+| RC01 | **Risolta.** Rilettura integrale a confronto con l'anteprima. Il solo campo Commit riporta `647f8c9bc55683b41cee52074fbd61e591f96861`. | NC-RC01-001 P1 e riconciliazione quantitativa aperte. |
+| RC14 | **Risolta.** Rilettura integrale a confronto con l'anteprima. Il solo campo Fonte rinvia ora a TST-RC02-003 §6.3, rinumerato in `6ae4030`. Il commit della conclusione resta `5fafed6`. | Accettazione operativa e riconciliazione quantitativa aperte. |
+| RC06 | **Pendente.** La voce conserva la fonte precedente e il campo Commit vuoto. | Attendere il chiarimento del blocco precedente prima di riproporre la scrittura. ACC-A03 aperta. |
+| Consuntivo S049 | **Pendente.** Coordinamento non contiene un consuntivo S049. Il checkpoint delle 11:49 del 30/11 registra 6 h 25 min netti ricostruiti. La pausa 11:49–15:39 è esclusa. L'intervallo iniziato alle 15:39 resta aperto. | Codex riconcilia gli intervalli alla disponibilità dell'ora di sospensione o chiusura. Il titolare conferma i tempi prima della registrazione autorizzata in Coordinamento. |
+
+Restano aperte le verifiche e le accettazioni del §7 e la
+riconciliazione quantitativa.
 
 ## 8. Stato della programmazione V1
 
@@ -683,9 +699,10 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa operativo S049: pubblicare e sincronizzare
-la conclusione tecnica di RC18, quindi verificare cumulativamente
-le pendenze di S049 secondo §7.1.
+Punto di ripresa operativo S049: riconciliare il consuntivo
+dall'intervallo aperto alle 15:39 del 30/11/2026 e proseguire
+sulle pendenze del §7.1. La rettifica RC06 resta sospesa fino
+al chiarimento del blocco precedente.
 Le riconciliazioni tecniche RC01–RC18 sono concluse.
 Riconciliazione quantitativa e accettazioni operative restano aperte.
 
