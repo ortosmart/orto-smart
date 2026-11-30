@@ -160,9 +160,9 @@ RC02.01–RC02.10: conclusi (10/10).
 RC02.07: concluso, 10/10 sottoblocchi completati.
 RC02: ricognizione tecnica conclusa.
 DOC.09 e DOC.10 completati. La prossima riconciliazione tecnica è
-RC16 — Flutter e navigazione, dopo il consolidamento di RC15.
+RC17 — Collaudi e distribuzione, dopo il consolidamento di RC16.
 
-RC03–RC15: concluse tecnicamente. RC16–RC18: da eseguire.
+RC03–RC16: concluse tecnicamente. RC17 e RC18: da eseguire.
 
 ### 8.2. Consistenza del Registro
 
@@ -248,12 +248,17 @@ test e documentazione sono consolidati in locale. Pubblicazione,
 sincronizzazione e accettazione operativa restano aperte.
 [Evidenze RC15](06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md#72-conclusione-tecnica-rc15--s049)
 
+RC16 è conclusa tecnicamente e approvata in S049. Le evidenze
+sono consolidate in locale. Pubblicazione, sincronizzazione e
+accettazione operativa restano aperte.
+[Evidenze RC16](06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md#82-conclusione-tecnica-rc16--s049)
+
 Per lo stato operativo aggiornato
 consultare STATO_CORRENTE.
 
 ### 8.5. Stato quantitativo
 
-- Riconciliazioni tecniche concluse: 15/18 (83,33%).
+- Riconciliazioni tecniche concluse: 16/18 (88,89%).
 - Riconciliazioni quantitative concluse: 0/18.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.

@@ -201,8 +201,9 @@ Riferimenti:
   RC13: conclusa tecnicamente e approvata, INF-AGR-001 §11.10.
   RC14: conclusa tecnicamente e approvata, TST-RC02-003 §6.1.
   RC15: conclusa tecnicamente e approvata, TST-RC02-003 §7.2.
-  RC16–RC18: da eseguire.
-- Riconciliazioni tecniche concluse: 15/18 (83,33%).
+  RC16: conclusa tecnicamente e approvata, TST-RC02-003 §8.2.
+  RC17 e RC18: da eseguire.
+- Riconciliazioni tecniche concluse: 16/18 (88,89%).
 - Riconciliazioni quantitative concluse: 0/18.
 
 RC02.01–RC02.10: conclusi formalmente.
@@ -571,6 +572,32 @@ in Coordinamento, rilegge la voce RC15 e l'indicatore a 15/18.
 Il titolare conferma l'accettazione operativa dopo i collaudi
 pertinenti. Resta da chiarire «cm occupati» nella scheda storica.
 
+#### Controllo di uscita RC16 — S049, 30/11/2026
+
+Baseline verificata `8670ec66f0bc33e98f6eae654244bfa0b0df611f`.
+La pubblicazione e la sincronizzazione di RC15 sono state
+verificate su quella baseline. Coordinamento riporta RC15
+e il progressivo 15/18 con lo stesso commit.
+
+| Voce | Stato e riscontro |
+|---|---|
+| Conclusione tecnica | **Completato.** 79/79 test Flutter e collaudo Web locale superati. E4 sui percorsi provati, TST-RC02-003 §8.2. |
+| Approvazione del titolare | **Completato.** Approvata il 30/11/2026. |
+| Consolidamento documentale locale | **Completato.** PRC-004 §2.1 e TST-RC02-003 §8.2. |
+| Indici e riepiloghi | **Completato** in locale. 16/18 tecniche (88,89%), 0/18 quantitative, STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente.** Cinque file del Registro modificati localmente e staging vuoto. Commit e push da autorizzare separatamente. |
+| Sincronizzazione con Coordinamento | **Pendente.** Dopo la pubblicazione, aggiornare e rileggere la voce RC16 e l'indicatore generale. |
+| Accettazione operativa | **Pendente.** Cronologia del browser, ambienti e dispositivi di destinazione NV. |
+| Riconciliazione quantitativa | **Pendente.** 0/18. Stime A/B invariate. |
+| Pendenze precedenti | **Pendenti.** Rettifica RC06, NC-RC01-001 P1, osservazione Aiuole, ACC-A03, accettazioni operative RC13–RC15, consuntivo S049 e verifiche residue §7. |
+| Punto di ripresa | **Completato.** Dopo pubblicazione e sincronizzazione RC16, riprendere da RC17 — Collaudi e distribuzione (V1-17/V1-18), voce RC17 di RC-REG-001. |
+
+Codex verifica il perimetro, esegue commit e push dopo le
+rispettive autorizzazioni e confronta HEAD, `origin/main` e
+GitHub. Dopo autorizzazione alla scrittura in Coordinamento,
+rilegge la voce RC16 e l'indicatore a 16/18. Il titolare
+conferma l'accettazione operativa dopo i collaudi pertinenti.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -599,9 +626,9 @@ riconciliato è riportato nel checkpoint S048.
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
 Punto di ripresa operativo S049: completare la pubblicazione e
-la sincronizzazione della conclusione di RC15, §7.1.
-Punto di ripresa tecnico: **RC16 — Flutter e navigazione**,
-voce RC16 di RC-REG-001.
+la sincronizzazione della conclusione di RC16, §7.1.
+Punto di ripresa tecnico: **RC17 — Collaudi e distribuzione
+(V1-17/V1-18)**, voce RC17 di RC-REG-001.
 
 Riferimenti delle ricognizioni precedenti:
 

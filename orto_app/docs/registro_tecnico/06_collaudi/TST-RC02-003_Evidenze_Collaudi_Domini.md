@@ -588,6 +588,24 @@ collaudati. Collaudo integrato con Supabase: NV.
 I 251 casi sono registrati come riesecuzione mirata separata.
 Il totale della suite generale di apertura resta 1.956 test.
 
+### 8.2. Conclusione tecnica RC16 — S049
+
+Il titolare ha approvato la conclusione tecnica il 30/11/2026.
+Baseline Git `8670ec66f0bc33e98f6eae654244bfa0b0df611f`.
+
+| Verifica | Esito |
+|---|---|
+| Test Flutter mirati | 79/79 PASS in otto suite su contesto profilo, Impostazioni, Catalogo Agronomico, pagina Orto, mappa e dettaglio Aiuola. |
+| Accesso e schede Flutter Web | Accesso con profilo sintetico. Verificate le cinque destinazioni della barra principale e il ritorno a Home. |
+| Orto e Aiuola | Apertura del dettaglio e ritorno all'orto selezionato tramite la freccia dell'app. Orto e aiuola riletti via Data API locale. |
+| Documentazione | Impostazioni → Documentazione → Manuale utente → Introduzione. Ritorno verificato a ogni livello con la freccia dell'app. |
+| Ambiente e pulizia | Istanza Supabase locale isolata con 51 migrazioni applicate. Al termine verificati zero container, volumi, reti e listener Web del collaudo. Directory temporanea rimossa. |
+
+**E4** per i percorsi collaudati. Cronologia del browser,
+ambienti e dispositivi di destinazione **NV**. Accettazione
+operativa e riconciliazione quantitativa aperte.
+Il collaudo ha usato la build applicativa della baseline.
+
 ## 9. Collaudi trasversali riutilizzabili
 
 Riferimenti proprietari:

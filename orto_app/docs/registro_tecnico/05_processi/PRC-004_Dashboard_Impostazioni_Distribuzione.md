@@ -68,6 +68,25 @@ configurazioni tecniche e preferenze.
 Le operazioni amministrative devono utilizzare
 i contratti autoritativi dei domini.
 
+### 2.1. Navigazione verificata in RC16 — S049
+
+La barra principale collega Home, Orto, Irrigazione, Attività
+e Impostazioni. Home apre Dashboard. Dashboard, Irrigazione
+e Attività mostrano schermate segnaposto.
+
+Da Impostazioni si accede al Catalogo Agronomico e alla
+Documentazione. Il Manuale utente mostra dieci voci di indice.
+Introduzione apre un capitolo. Le altre nove voci sono prive
+di collegamento. Manuale tecnico e Diario di sviluppo mostrano
+un avviso di contenuto in preparazione.
+
+**RIUTILIZZARE** la barra principale, le rotte e il contesto
+profilo nei percorsi verificati. **SVILUPPARE** i contenuti
+funzionali dei segnaposto secondo i macroblocchi competenti.
+**VERIFICARE** la cronologia del browser e i percorsi sui
+dispositivi di destinazione.
+[Evidenze RC16](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md#82-conclusione-tecnica-rc16--s049)
+
 ## 3. Distribuzione - V1-17
 
 Applicazione Flutter Web.
