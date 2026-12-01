@@ -210,6 +210,8 @@ secondo DUP-A03 e DUP-B05; le integrazioni specifiche restano ai domini.
 
 VAR-V1-006-A incrementa A di 440 min. Residui V1-07: 1.445 min A e 1.215 min B, totale 2.660 min. B1 da 130 min è compreso in B. Ulteriori estensioni B e quote condivise NV. Restano aperte RC09 quantitativa, NC-RC09-001, NC-RC09-002 e ACC-A06. Stato complessivo: 18/18 tecniche, 8/18 quantitative (44,44%), STEP 275 al 50%.
 
+La ricognizione B è documentata in PRC-001 §4.4. Nell’attività 09 il titolare ha approvato il consolidamento della ricognizione con esito E3. B1 conserva O/M/P 60/120/240 min e PERT condizionato di 130 min, incluso nei 1.215 min B. Congruità definitiva, sufficienza complessiva B e quote storiche restano NV. I 1.085 min di differenza aritmetica restano non attribuiti. RC09 resta quantitativamente aperta. Il percorso procedurale B resta 9/10 fino al completamento verificato del consolidamento.
+
 ## 8. Stato RC01
 
 Ricognizione tecnica conclusa

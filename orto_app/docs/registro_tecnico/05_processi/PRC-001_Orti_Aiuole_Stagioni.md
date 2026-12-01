@@ -324,6 +324,39 @@ A1/A2 coprono UI e test widget, A3 i risultati attesi, A5 il contratto autoritat
 
 A 1.445 min, B 1.215 min, totale contabile 2.660 min. I pacchetti delimitati sommano 1.575 min, di cui 130 min B1 interni alla baseline B conservata. Nessuna RST B e nessuna deduzione per estensioni comuni NV.
 
+### 4.4. Ricognizione quantitativa B e verifica B1 — S049, 01/12/2026
+
+Le attività 01–08 hanno esaminato dodici macroblocchi consumatori, sei responsabilità comuni RC09 e nove aree di sovrapposizione, SOV-01–SOV-09. Sono state individuate sovrapposizioni funzionali, responsabilità complementari e possibilità di riuso delle prove. Le duplicazioni quantitative dimostrate sono zero. PERT originario e quote storiche per pacchetto restano NV. Il metodo M1, basato sulla deduzione di quote storiche documentate, non è applicabile con le evidenze disponibili.
+
+Il titolare ha approvato M2 parziale per verificare la congruità del solo B1. L’attività 07 ha esito **E3**. La congruità definitiva resta NV. Si conserva la terna **O/M/P 60/120/240 min**, con PERT **130 min**. B1 è l’unico pacchetto B attualmente delimitabile. Nessun ulteriore pacchetto comune risulta concretamente giustificato dalle evidenze consultate. La sufficienza complessiva B resta NV.
+
+Nell’attività 09 il titolare ha approvato l’alternativa A: consolidare documentalmente la ricognizione e l’esito E3, mantenendo la baseline B e RC09 quantitativamente aperta. B conserva **1.215 min**, inclusi i **130 min di B1**. I **1.085 min** di differenza aritmetica restano privi di attribuzione a un pacchetto, a una riserva approvata o a una riduzione.
+
+#### Perimetro funzionale B1
+
+B1 verifica il riuso incrementale del contratto stagionale V1-07. I riferimenti seguenti identificano le attività di verifica e non comportano assegnazioni di minuti per singola attività.
+
+| Riferimento | Verifica e risultato atteso |
+|---|---|
+| **B1.01 · Preparazione delle evidenze riutilizzabili** | Associare a ogni proprietà del contratto una prova riutilizzabile oppure un caso incrementale ancora scoperto. Registrare build, schema, ambiente, dati, asserzione ed esito. |
+| **B1.02 · Identità stagionale e appartenenza all’orto** | Verificare che il contesto trasmesso conservi `seasonId`, orto e periodo e distingua la stagione consultata da quella attiva. |
+| **B1.03 · Riuso in Pianificazioni** | Verificare i riferimenti stagionali nei flussi B documentati, inclusi i punti di scambio fra previsto ed effettivo. Calendario, lifecycle e confronto specifico appartengono a V1-10. |
+| **B1.04 · Riuso in Coltivazioni** | Verificare il riferimento pertinente nei casi B documentati, distinguendo stagione attiva, stagione del record e riferimento dal piano. Il lifecycle della coltivazione e le regole degli eventi appartengono ai domini proprietari. |
+| **B1.05 · Contratto stagionale utilizzabile dalla Dashboard** | Verificare se il contratto comune rappresenta la stagione consultata con identità, orto e periodo corretti. Selezione nella vista, composizione e integrazione delle sezioni appartengono a V1-15. |
+| **B1.06 · Registrazione degli esiti e delle lacune** | Registrare per ogni caso la prova riusata o incrementale, l’esito e il proprietario dell’eventuale lacuna. Distinguere il limite riproducibile del contratto comune dalle lacune del consumatore. |
+
+#### Validità, completamento e riesame
+
+L’esecuzione richiede i correttivi A1–A5 pertinenti, flussi B disponibili o evidenze equivalenti per le proprietà da verificare, esiti attesi documentati e una combinazione build–schema–ambiente compatibile e autorizzata. Le prove A4 sono riusabili quando disponibili e rappresentative della stessa proprietà, con dati e condizioni equivalenti. Il precedente RC14 vale per le proprietà effettivamente attestate. I criteri di prova sono in TST-RC02-003 §11.6.
+
+B1 si completa quando tutti i casi incrementali del perimetro hanno un esito tracciabile e ogni lacuna ha un proprietario identificato o esplicitamente NV. Sospendere il caso interessato se mancano il flusso o un riscontro equivalente, l’esito atteso, la coppia compatibile o l’evidenza indispensabile. L’attesa dei prerequisiti resta separata dal lavoro netto B1.
+
+Riesaminare il PERT B1 se cambia il perimetro adottato, il riuso effettivo è inferiore alle assunzioni oppure i casi scoperti eccedono le ripetizioni circoscritte previste dallo scenario pessimistico. Un ulteriore pacchetto comune B richiede un requisito B esplicito, un consumatore, un limite riproducibile di V1-07 e un risultato verificabile, con perimetro distinto da A1–A5, B1 e dai domini proprietari.
+
+RIS-RC09-008 resta aperto. Q01–Q06 conservano il ruolo di quesiti di lavoro: attribuzione degli eventi oltre periodo, propagazione della consultata, periodi di report e indicatori, confronto simultaneo, persistenza della selezione e regole comuni sull’attiva. Le questioni restano NV dove manca una decisione documentata e rinviabili al dominio proprietario quando il comportamento è specifico. Una scelta trasversale richiede decisione del titolare.
+
+La quadratura di 21 macroblocchi, 12 raggruppamenti e 11 RST è verificata. La ricognizione B lascia aperta la riconciliazione quantitativa RC09. Il riscontro di pubblicazione e sincronizzazione della ristima parziale A è in STATO_CORRENTE §7.12.
+
 ## 5. Riutilizzo futuro
 
 RIUTILIZZARE:

@@ -206,7 +206,7 @@ Riferimenti:
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
 - Riconciliazioni quantitative concluse: 8/18 (44,44%), RC01–RC08 per ristima S049.
-- RC09/V1-07 tecnicamente conclusa e quantitativamente aperta. Ristima condizionata parziale A formalizzata in locale. B conserva 1.215 min. Evidenze e pendenze in §7.11.
+- RC09/V1-07 tecnicamente conclusa nel perimetro attestato e quantitativamente aperta. Ristima condizionata parziale A pubblicata nel commit `3344c9780710a5f6b920a5c311a04e8b42f9f877` e sincronizzata in Coordinamento, come attestato in §7.12. B conserva 1.215 min, con B1 da 130 min incluso ed esito E3. Percorso procedurale B 9/10 fino al completamento verificato del consolidamento.
 - Ristima condizionata V1-06 e chiusura quantitativa RC08 pubblicate e sincronizzate. Evidenze della chiusura in §7.10. Accettazione operativa delle Aiuole aperta.
 - Ristima condizionata V1-04 e chiusura quantitativa RC07 pubblicate e sincronizzate.
 - Ristima condizionata V1-03 e chiusura quantitativa RC06 pubblicate e sincronizzate.
@@ -829,6 +829,18 @@ NC-RC09-001 e NC-RC09-002 aperte, P1 bloccanti per il rilascio A. RIS-RC09-001�
 
 Il consolidamento su GitHub e l'eventuale aggiornamento di Coordinamento richiedono autorizzazioni distinte.
 
+### 7.12. Riscontro della ristima parziale A e consolidamento della ricognizione B — S049, 01/12/2026
+
+La ristima parziale A di RC09 è pubblicata su GitHub nel commit `3344c9780710a5f6b920a5c311a04e8b42f9f877`. Codex ha verificato il riferimento effettivo `refs/heads/main` nell’attività 01.
+
+ChatGPT S049 ha effettuato e riletto direttamente la sincronizzazione della ristima parziale A in Orto Smart · Coordinamento. Registrazione quantitativa parziale RC09 `dac60c9b1892eac11b7501543d22d978`, indicatore quantitativo generale `5dcd61746f3032028c85d3560c94f2c1`. La registrazione tecnica RC09 preesistente `2a6f4c071f1e01a0a0742664ddb73ded` è preservata. La rilettura di Coordinamento è attestata da ChatGPT S049.
+
+Le attività 01–08 hanno delimitato il lavoro B identificabile e verificato la quadratura di 21 macroblocchi, 12 raggruppamenti e 11 RST. Con l’alternativa A approvata nell’attività 09, il consolidamento documentale registra E3: B1 conserva 130 min, già inclusi nei 1.215 min B. Congruità definitiva B1, sufficienza complessiva B e attribuzione dei 1.085 min di differenza restano NV. Il dettaglio è in PRC-001 §4.4, con i criteri di prova in TST-RC02-003 §11.6.
+
+RC09 resta quantitativamente aperta. Le decisioni D01–D07 restano approvate, con implementazione da realizzare. Restano aperte NC-RC09-001 e NC-RC09-002, P1 bloccanti per il rilascio A, e RIS-RC09-001–008. La copertura integrale di SEA-T01–SEA-T10 resta NV e ACC-A06 resta aperta. Restano aperte NC-RC01-001, l’osservazione sul caricamento Aiuole e le pendenze precedentemente registrate. La rettifica tecnica RC06 resta sospesa e i 150 min A di RC14/V1-10 con copertura NV restano esclusi dai totali.
+
+Indicatori vigenti: 18/18 tecniche, 8/18 quantitative concluse, 10/18 quantitative residue, STEP 275 al 50%. Il percorso procedurale B resta 9/10 fino al completamento effettivo e verificato del consolidamento. La verifica locale del consolidamento B è documentata nel rapporto della fase 2. Il riscontro della pubblicazione è registrato nel rapporto Git della fase 3. Un eventuale aggiornamento di Coordinamento compete a ChatGPT S049, previa autorizzazione del titolare.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -860,11 +872,9 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049, STEP 275: verifica e consolidamento della formalizzazione
-parziale RC09/V1-07 (§7.11), con autorizzazioni distinte per commit, pubblicazione
-ed eventuale sincronizzazione. RC09 resta quantitativamente aperta.
-Le chiusure quantitative RC02–RC08 sono pubblicate e sincronizzate. Per le
-evidenze di pubblicazione e sincronizzazione RC08, vedere §7.10.
+Punto di ripresa S049, STEP 275: completare il consolidamento documentale B di RC09/V1-07 (§7.12). Dopo la pubblicazione verificata, il punto di ripresa è la validazione del rapporto della fase 3 da parte di ChatGPT S049. L’eventuale aggiornamento di Coordinamento e la verifica conclusiva richiedono l’autorizzazione del titolare alla fase 4. RC09 resta quantitativamente aperta. Il riesame B richiede evidenze A4 rappresentative e flussi B disponibili con esiti attesi, oppure un limite comune documentato che richieda nuova delimitazione. Dopo il consolidamento il titolare decide se e con quale riconciliazione quantitativa residua proseguire.
+
+Le chiusure quantitative RC02–RC08 sono pubblicate e sincronizzate. Per le evidenze RC08, vedere §7.10. Per la pubblicazione e la sincronizzazione della ristima parziale A di RC09, vedere §7.12.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

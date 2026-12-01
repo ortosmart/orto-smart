@@ -275,9 +275,7 @@ consultare STATO_CORRENTE.
 - Residuo corrente locale: A 692 h 50 min, B aggiuntiva 1.971 h 45 min,
   V1 2.664 h 35 min. Configurazione reale A separata: 43 h 20 min.
   V1 con configurazione A: 2.707 h 55 min.
-- RC09/V1-07 quantitativamente aperta, con ristima condizionata parziale A
-  formalizzata in locale e baseline B conservata. NC-RC09-001,
-  NC-RC09-002 e ACC-A06 aperte.
+- RC09/V1-07 quantitativamente aperta. Ristima condizionata parziale A pubblicata nel commit `3344c9780710a5f6b920a5c311a04e8b42f9f877` e sincronizzata in Orto Smart · Coordinamento, con riscontri in STATO_CORRENTE §7.12. Baseline B conservata a 1.215 min, inclusi 130 min B1 con esito E3. La ricognizione B è descritta in PRC-001 §4.4. Il percorso procedurale B resta 9/10 fino al consolidamento verificato. NC-RC09-001, NC-RC09-002 e ACC-A06 aperte.
 - Ristima e chiusura quantitativa V1-02 pubblicate e sincronizzate.
 - Ristima V1-03 e chiusura quantitativa RC06 pubblicate e sincronizzate.
 - Ristima V1-04 e chiusura quantitativa RC07 pubblicate e sincronizzate.

@@ -844,6 +844,14 @@ I risultati S048, 33/33 repository e 7/7 widget, restano E4 per le asserzioni es
 
 I gruppi aggiuntivi D01–D07 sono compatibilità del periodo e record collegati, blocco del cambio anno e classificazione storica, eventi qualificanti e irreversibilità, concorrenza su una o più stagioni e visibilità dopo attesa, rollback/rifiuti/replay, writer supportati e recupero. A5 presidia invarianti e test del contratto, A1/A2 i widget e A4 le prove integrate. RC06 e RC07 forniscono i riscontri di recupero e destinazione. V1-17 verifica la coppia build–schema. V1-18 presidia ACC-A06, compresa la conferma del periodo reale 2027. Riutilizzare le prove pertinenti.
 
+### 11.6. RC09 — Criteri di riuso delle evidenze per B1, S049, 01/12/2026
+
+Il perimetro B1 è definito in PRC-001 §4.4. Le evidenze repository e widget S048 mantengono il livello documentato per le asserzioni eseguite. Il precedente RC14 del §6.3 è riutilizzabile per le proprietà attestate nel percorso isolato di Pianificazione e della coltivazione generata da piano. La verifica del contesto in Dashboard e dei flussi B incrementali resta da eseguire.
+
+Per ogni caso B1, registrare la proprietà verificata, il consumatore, l’esito atteso, build, schema, ambiente, dati rilevanti e riferimento alla prova. Un esito A4 può essere riutilizzato quando disponibile e rappresentativo della proprietà richiesta nel flusso B. Documentare le differenze che richiedono un caso incrementale. La prova specifica del dominio resta in carico a V1-10, V1-11 o V1-15. Configurazione reale e accettazione operativa restano in V1-18.
+
+La ricognizione B si è svolta in sola lettura. SEA-T01–SEA-T10 conservano identificativi e descrizioni ufficiali del §5.12. La copertura integrale resta NV. ACC-A06 resta aperta. L’esito E3 riguarda la congruità della stima B1.
+
 ## 12. Collegamenti alle altre schede
 
 - [Standard Registro](../01_architettura/ARC-REG-001_Standard_Registro.md)
