@@ -206,10 +206,10 @@ Riferimenti:
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
 - Riconciliazioni quantitative concluse: 8/18 (44,44%), RC01–RC08 per ristima S049.
-- Ristima condizionata V1-06 pubblicata e sincronizzata. Chiusura quantitativa RC08 registrata in locale.
-- Ristima condizionata V1-04 pubblicata e sincronizzata. Chiusura quantitativa RC07 registrata in locale.
-- Ristima condizionata V1-03 pubblicata e sincronizzata. Chiusura quantitativa RC06 registrata in locale.
-- Ristima V1-02 pubblicata e sincronizzata. Chiusura quantitativa RC02–RC05 registrata in locale.
+- Ristima condizionata V1-06 e chiusura quantitativa RC08 pubblicate e sincronizzate. Evidenze della chiusura in §7.10. Accettazione operativa delle Aiuole aperta.
+- Ristima condizionata V1-04 e chiusura quantitativa RC07 pubblicate e sincronizzate.
+- Ristima condizionata V1-03 e chiusura quantitativa RC06 pubblicate e sincronizzate.
+- Ristima V1-02 e chiusura quantitativa RC02–RC05 pubblicate e sincronizzate.
 
 RC02.01–RC02.10: conclusi formalmente.
 RC02.07: concluso, 10/10 sottoblocchi completati.
@@ -813,12 +813,12 @@ dai totali. [Dettaglio RC08](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md).
 | Approvazione del titolare | **Completato.** Approvata la sola conclusione quantitativa per ristima condizionata. |
 | Consolidamento documentale locale | **Completato.** Decisione formalizzata nei cinque documenti pertinenti. |
 | Indici e riepiloghi | **Completato** in locale. 8/18 quantitative (44,44%), 18/18 tecniche (100%), STEP 275 al 50%. |
-| Pubblicazione GitHub | **Pendente** per la chiusura. Ristima pubblicata in 80206e8fc821fc62aaff188a9659c2cad3f70e4a. |
-| Sincronizzazione con Coordinamento | **Pendente** per la chiusura e il conteggio. Sincronizzazione della ristima e rilettura confermate dal titolare. |
+| Pubblicazione GitHub | **Completato.** Chiusura quantitativa RC08 pubblicata su `main` nel commit `185047c3a5670e26318a98a903e8af9a58c5dfb6`, verificato sul riferimento effettivo `refs/heads/main`. La ristima era stata pubblicata nel commit `80206e8fc821fc62aaff188a9659c2cad3f70e4a`. |
+| Sincronizzazione con Coordinamento | **Completato.** ChatGPT S049 ha riletto in sola lettura la voce quantitativa RC08 `8f5e80b9fc8d74b953463d91ec3d7e59` e l’indicatore generale `5dcd61746f3032028c85d3560c94f2c1`. Entrambi sono sincronizzati con `185047c3a5670e26318a98a903e8af9a58c5dfb6`. Confermati chiusura quantitativa per ristima condizionata, residuo RC08 di 865 min, 8/18 quantitative, 18/18 tecniche, STEP 275 al 50% e residuo V1 di 159.435 min. |
 | Accettazione operativa | **Pendente.** ACC-A05 e collaudo integrato aperti. Le 15 aiuole reali ricadono in V1-18, con copertura puntuale nelle 43 h 20 min NV. |
 | Riconciliazione quantitativa | **Completato** per 555 min A e 310 min B (865 min). VAR-V1-005-A/B già applicate. B1: 170 min condizionati per il contratto comune, sufficienza per i sei consumatori B NV e rivalutazione se serve un'estensione comune sostanziale. A4: 100 min di sola diagnosi, causa e riproducibilità NV, eventuale correzione e collaudo da stimare dopo l'accertamento della causa. PERT originario e quote condivise NV. |
 | Pendenze precedenti | **Pendenti.** ACC-A03, ACC-A04, ACC-A05, NC-RC01-001 e osservazione Aiuole aperte. Rettifica tecnica RC06 sospesa. RC14/V1-10 A: 150 min con copertura NV, esclusi dai totali. |
-| Punto di ripresa | **Completato** come individuazione. Titolare verifica la registrazione locale e autorizza separatamente commit, push e sincronizzazione. |
+| Punto di ripresa | **Completato** come individuazione. Prossimo punto di ripresa RC09/V1-07 — Stagioni e temporalità (§9). Avvio della ricognizione quantitativa in attesa di autorizzazione esplicita. |
 
 ## 8. Stato della programmazione V1
 
@@ -851,10 +851,11 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049: verifica del titolare sulla formalizzazione locale
-della chiusura quantitativa RC08 (§7.10), poi commit, pubblicazione e
-sincronizzazione previa autorizzazione distinta per ciascuna operazione.
-Le chiusure RC02–RC07 sono pubblicate e sincronizzate.
+Punto di ripresa S049, STEP 275: RC09/V1-07 — Stagioni e temporalità.
+La prossima attività è la ricognizione quantitativa, da avviare previa
+autorizzazione esplicita. Le chiusure quantitative RC02–RC08 sono pubblicate
+e sincronizzate. Per le evidenze di pubblicazione e sincronizzazione RC08,
+vedere §7.10.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

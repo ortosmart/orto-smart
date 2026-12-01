@@ -278,8 +278,9 @@ consultare STATO_CORRENTE.
 - Ristima V1-03 e chiusura quantitativa RC06 pubblicate e sincronizzate.
 - Ristima V1-04 e chiusura quantitativa RC07 pubblicate e sincronizzate.
 - Ristima condizionata V1-06 pubblicata e sincronizzata. Chiusura quantitativa
-  RC08 formalizzata in locale. Pubblicazione e sincronizzazione della chiusura
-  pendenti. Accettazione operativa delle Aiuole aperta.
+  RC08 pubblicata nel commit `185047c3a5670e26318a98a903e8af9a58c5dfb6` e
+  sincronizzata in Orto Smart · Coordinamento. Verifiche in STATO_CORRENTE §7.10.
+  Accettazione operativa delle Aiuole aperta.
 
 Fonti: [RC-REG-001](08_riutilizzo/RC-REG-001_Indice_Riconciliazioni.md)
 e [V1-EST-003](09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
