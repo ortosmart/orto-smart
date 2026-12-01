@@ -205,8 +205,8 @@ Riferimenti:
   RC17: conclusa tecnicamente e approvata, PRC-004 §5.1.
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
-- Riconciliazioni quantitative concluse: 7/18 (38,89%), RC01–RC07 per ristima S049.
-- RC08 quantitativamente aperta. Ristima condizionata V1-06 applicata in locale.
+- Riconciliazioni quantitative concluse: 8/18 (44,44%), RC01–RC08 per ristima S049.
+- Ristima condizionata V1-06 pubblicata e sincronizzata. Chiusura quantitativa RC08 registrata in locale.
 - Ristima condizionata V1-04 pubblicata e sincronizzata. Chiusura quantitativa RC07 registrata in locale.
 - Ristima condizionata V1-03 pubblicata e sincronizzata. Chiusura quantitativa RC06 registrata in locale.
 - Ristima V1-02 pubblicata e sincronizzata. Chiusura quantitativa RC02–RC05 registrata in locale.
@@ -805,6 +805,21 @@ ACC-A03, ACC-A04, ACC-A05 e NC-RC01-001 restano aperte. Rettifica
 tecnica RC06 sospesa. RC14/V1-10 A: 150 min con copertura NV, esclusi
 dai totali. [Dettaglio RC08](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md).
 
+### 7.10. Uscita dalla riconciliazione quantitativa RC08 — S049, 01/12/2026
+
+| Controllo | Esito |
+|---|---|
+| Conclusione tecnica | **Completato.** Evidenze e decisione tecnica in PRC-001 §2.2. |
+| Approvazione del titolare | **Completato.** Approvata la sola conclusione quantitativa per ristima condizionata. |
+| Consolidamento documentale locale | **Completato.** Decisione formalizzata nei cinque documenti pertinenti. |
+| Indici e riepiloghi | **Completato** in locale. 8/18 quantitative (44,44%), 18/18 tecniche (100%), STEP 275 al 50%. |
+| Pubblicazione GitHub | **Pendente** per la chiusura. Ristima pubblicata in 80206e8fc821fc62aaff188a9659c2cad3f70e4a. |
+| Sincronizzazione con Coordinamento | **Pendente** per la chiusura e il conteggio. Sincronizzazione della ristima e rilettura confermate dal titolare. |
+| Accettazione operativa | **Pendente.** ACC-A05 e collaudo integrato aperti. Le 15 aiuole reali ricadono in V1-18, con copertura puntuale nelle 43 h 20 min NV. |
+| Riconciliazione quantitativa | **Completato** per 555 min A e 310 min B (865 min). VAR-V1-005-A/B già applicate. B1: 170 min condizionati per il contratto comune, sufficienza per i sei consumatori B NV e rivalutazione se serve un'estensione comune sostanziale. A4: 100 min di sola diagnosi, causa e riproducibilità NV, eventuale correzione e collaudo da stimare dopo l'accertamento della causa. PERT originario e quote condivise NV. |
+| Pendenze precedenti | **Pendenti.** ACC-A03, ACC-A04, ACC-A05, NC-RC01-001 e osservazione Aiuole aperte. Rettifica tecnica RC06 sospesa. RC14/V1-10 A: 150 min con copertura NV, esclusi dai totali. |
+| Punto di ripresa | **Completato** come individuazione. Titolare verifica la registrazione locale e autorizza separatamente commit, push e sincronizzazione. |
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -836,10 +851,10 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049: verifica del titolare sull'applicazione locale
-della ristima RC08 (§7.9), poi pubblicazione e sincronizzazione secondo
-le autorizzazioni applicabili. Le chiusure RC02–RC07 sono pubblicate
-e sincronizzate.
+Punto di ripresa S049: verifica del titolare sulla formalizzazione locale
+della chiusura quantitativa RC08 (§7.10), poi commit, pubblicazione e
+sincronizzazione previa autorizzazione distinta per ciascuna operazione.
+Le chiusure RC02–RC07 sono pubblicate e sincronizzate.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

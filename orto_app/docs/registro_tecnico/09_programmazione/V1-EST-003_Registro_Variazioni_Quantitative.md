@@ -221,7 +221,9 @@ S049, 30/11/2026. Ristima approvata dal titolare e applicata in locale
 previa autorizzazione distinta. A da 825 a 555 min, B da 1395 a 310 min,
 saldo −1355 min. Variazione della stima del residuo.
 [PRC-001 §2.3](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md) contiene i
-sei PERT, le condizioni e le dipendenze. RC08 quantitativamente aperta.
+sei PERT, le condizioni e le dipendenze. RC08 conclusa quantitativamente
+per ristima condizionata, con decisione del titolare del 01/12/2026.
+Le due RST restano APPLICATE agli importi registrati.
 PERT originario e quote condivise NV. RC14/V1-10 A: 150 min a copertura
 storica NV, esclusi dai totali.
 

@@ -117,7 +117,10 @@ concluse: 0/18. Punto di ripresa: RC09 — Stagioni e temporalità.
 ### 2.3. Ristima condizionata RC08 / V1-06 — S049
 
 Ristima approvata dal titolare e applicata in locale nella sessione S049.
-RC08 resta quantitativamente aperta. Valori in minuti, PERT = (O + 4M + P) / 6.
+Il 01/12/2026 il titolare ha approvato la conclusione quantitativa RC08
+per ristima condizionata. Le attività residue, il collaudo integrato e
+l'accettazione operativa delle Aiuole restano aperti.
+Valori in minuti, PERT = (O + 4M + P) / 6.
 
 | Pacchetto | Milestone | O | M | P | PERT |
 |---|---|---:|---:|---:|---:|

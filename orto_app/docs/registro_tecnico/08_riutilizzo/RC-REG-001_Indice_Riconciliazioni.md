@@ -45,7 +45,7 @@ integrazione, collaudo e operativita.
 | RC05 | Journal, ricevute e riconciliazione | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
 | RC06 | Backup e ripristino | V1-03 | Concluso | Concluso per RST condizionata (S049) |
 | RC07 | Migrazioni e ambienti | V1-04 | Conclusa tecnicamente e approvata, DB-MIG-001 §1.3 | Concluso per RST condizionata (S049) |
-| RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Aperto, RST condizionata applicata in locale |
+| RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Conclusa per ristima condizionata del residuo, PRC-001 §2.3 |
 | RC09 | Stagioni e temporalita | V1-07 | Conclusa tecnicamente e approvata, PRC-001 §4.2 | Aperto |
 | RC10 | Catalogo e identita canoniche | V1-08 | Conclusa tecnicamente (E4, S048), INF-CAT-001 §2.14 | Aperto |
 | RC11 | Registri, unità e parametri | V1-08 | Conclusa tecnicamente e approvata (E4, S049), INF-CAT-001 §6 | Aperto |
@@ -201,8 +201,8 @@ A3 resta inattivo ed escluso.
 
 ### 7.4. Ristima condizionata V1-06 — S049
 
-VAR-V1-005-A/B applicate in locale: 9:15 A e 5:10 B. RC08 resta
-quantitativamente aperta. V1-06 presidia geometrie e storico comuni
+VAR-V1-005-A/B applicate: 9:15 A e 5:10 B, totale 14:25. RC08 conclusa
+quantitativamente per ristima condizionata. V1-06 presidia geometrie e storico comuni
 secondo DUP-A03 e DUP-B05; le integrazioni specifiche restano ai domini.
 [Dettaglio RC08 §2.3](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md).
 
@@ -359,7 +359,7 @@ rimangono le fonti tecniche autorevoli.
 - RC tecniche concluse: 18/18 (100%), da RC01 a RC18.
 - RC tecniche in corso: 0/18.
 - RC tecniche da concludere: 0/18.
-- RC quantitative concluse: 7/18 (38,89%), RC01–RC07 per ristima del residuo.
+- RC quantitative concluse: 8/18 (44,44%), RC01–RC08 per ristima del residuo.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
 - Riduzioni lorde per ristima applicate in locale: 5978 minuti.
