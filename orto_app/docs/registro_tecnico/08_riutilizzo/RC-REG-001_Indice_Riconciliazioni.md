@@ -46,7 +46,7 @@ integrazione, collaudo e operativita.
 | RC06 | Backup e ripristino | V1-03 | Concluso | Concluso per RST condizionata (S049) |
 | RC07 | Migrazioni e ambienti | V1-04 | Conclusa tecnicamente e approvata, DB-MIG-001 §1.3 | Concluso per RST condizionata (S049) |
 | RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Conclusa per ristima condizionata del residuo, PRC-001 §2.3 |
-| RC09 | Stagioni e temporalita | V1-07 | Conclusa tecnicamente e approvata, PRC-001 §4.2 | Aperto |
+| RC09 | Stagioni e temporalita | V1-07 | Conclusa tecnicamente e approvata, PRC-001 §4.2 | Quantitativamente aperta. Ristima condizionata parziale A registrata, B conservata. PRC-001 §4.3 |
 | RC10 | Catalogo e identita canoniche | V1-08 | Conclusa tecnicamente (E4, S048), INF-CAT-001 §2.14 | Aperto |
 | RC11 | Registri, unità e parametri | V1-08 | Conclusa tecnicamente e approvata (E4, S049), INF-CAT-001 §6 | Aperto |
 | RC12 | Resolver e acquisizione conoscenza | V1-08 | Conclusa tecnicamente e approvata nel perimetro verificato (E4, S049), INF-CAT-001 §5 | Aperto |
@@ -205,6 +205,10 @@ VAR-V1-005-A/B applicate: 9:15 A e 5:10 B, totale 14:25. RC08 conclusa
 quantitativamente per ristima condizionata. V1-06 presidia geometrie e storico comuni
 secondo DUP-A03 e DUP-B05; le integrazioni specifiche restano ai domini.
 [Dettaglio RC08 §2.3](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md).
+
+### 7.5. Ristima condizionata parziale V1-07 — S049
+
+VAR-V1-006-A incrementa A di 440 min. Residui V1-07: 1.445 min A e 1.215 min B, totale 2.660 min. B1 da 130 min è compreso in B. Ulteriori estensioni B e quote condivise NV. Restano aperte RC09 quantitativa, NC-RC09-001, NC-RC09-002 e ACC-A06. Stato complessivo: 18/18 tecniche, 8/18 quantitative (44,44%), STEP 275 al 50%.
 
 ## 8. Stato RC01
 

@@ -825,6 +825,25 @@ della suite generale di apertura resta 1.956 test.
 Attivazione concorrente ed effetti del restringimento delle date sui
 record collegati: NV a runtime.
 
+### 11.5. RC09 — Copertura SEA e prove D01–D07, S049
+
+I risultati S048, 33/33 repository e 7/7 widget, restano E4 per le asserzioni eseguite. Tutti i SEA restano NV nel perimetro completo. ACC-A06 resta aperta.
+
+| Identificativo | Descrizione ufficiale | Evidenza acquisita e prova residua |
+|---|---|---|
+| SEA-T01 | Update senza lease | Rifiuto simulato nel repository. A1 verifica la gestione UI, A4 il rifiuto reale senza scrittura. |
+| SEA-T02 | Activate senza lease | Rifiuto simulato nel repository. A2 verifica la gestione UI, A4 l'invarianza delle stagioni. |
+| SEA-T03 | Scadenza e perdita del lease | Controlli SQL e riscontri Flutter trasversali. A4 prova la perdita dell'autorità nel flusso reale, riusando RC02. |
+| SEA-T04 | Identita delle risposte | Parametri ed esiti simulati verificati. A4 confronta stagione, orto, eventuale precedente e dati persistiti. |
+| SEA-T05 | Date e versioni non valide | Vincoli e mappatura disponibili. A4 verifica rifiuti e invarianza della persistenza. |
+| SEA-T06 | Assenza della stagione attiva | Lettura positiva e widget attestati. A3 definisce gli esiti, A4 verifica consultazione e chiamanti con zero stagioni attive. |
+| SEA-T07 | Atomicita e rollback attivazione | Sequenza SQL e decoder verificati nei rispettivi perimetri. A4 prova successo e rollback, incluso il marcatore A5. |
+| SEA-T08 | Concorrenza effettiva | Indice e lock documentati. A4 prova concorrenza, conflitti, unicità e stato finale. |
+| SEA-T09 | Risposte non determinabili | Decoder verificato su risposte non valide. A1/A2 gestiscono l'incertezza in UI, A4 distingue risposta persa dopo commit, rollback e rilettura. |
+| SEA-T10 | Integrazione reale Flutter-Supabase | Widget e precedente RC14 riutilizzabili. A4 prova le mutazioni Stagioni sulla coppia selezionata. V1-18 riusa le evidenze per ACC-A06. |
+
+I gruppi aggiuntivi D01–D07 sono compatibilità del periodo e record collegati, blocco del cambio anno e classificazione storica, eventi qualificanti e irreversibilità, concorrenza su una o più stagioni e visibilità dopo attesa, rollback/rifiuti/replay, writer supportati e recupero. A5 presidia invarianti e test del contratto, A1/A2 i widget e A4 le prove integrate. RC06 e RC07 forniscono i riscontri di recupero e destinazione. V1-17 verifica la coppia build–schema. V1-18 presidia ACC-A06, compresa la conferma del periodo reale 2027. Riutilizzare le prove pertinenti.
+
 ## 12. Collegamenti alle altre schede
 
 - [Standard Registro](../01_architettura/ARC-REG-001_Standard_Registro.md)

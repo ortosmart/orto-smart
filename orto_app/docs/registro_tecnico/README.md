@@ -272,8 +272,12 @@ consultare STATO_CORRENTE.
 - Riconciliazioni tecniche concluse: 18/18.
 - Riconciliazioni quantitative concluse: 8/18 (44,44%), RC01–RC08 per ristima S049.
 - STEP 275: 50%, ultimo valore formalizzato.
-- Residuo corrente locale: A 685 h 30 min, B aggiuntiva 1.971 h 45 min,
-  V1 2.657 h 15 min. Configurazione reale A separata: 43 h 20 min.
+- Residuo corrente locale: A 692 h 50 min, B aggiuntiva 1.971 h 45 min,
+  V1 2.664 h 35 min. Configurazione reale A separata: 43 h 20 min.
+  V1 con configurazione A: 2.707 h 55 min.
+- RC09/V1-07 quantitativamente aperta, con ristima condizionata parziale A
+  formalizzata in locale e baseline B conservata. NC-RC09-001,
+  NC-RC09-002 e ACC-A06 aperte.
 - Ristima e chiusura quantitativa V1-02 pubblicate e sincronizzate.
 - Ristima V1-03 e chiusura quantitativa RC06 pubblicate e sincronizzate.
 - Ristima V1-04 e chiusura quantitativa RC07 pubblicate e sincronizzate.
@@ -375,6 +379,8 @@ Consultare soltanto le schede pertinenti all'attivita.
 ### 07_criticita
 
 - [NC-RC01-001 - Scritture dirette profili e operatori](07_criticita/NC-RC01-001_Scritture_Dirette_Profili_Operatori.md)
+- [NC-RC09-001 — Compatibilità del periodo stagionale](07_criticita/NC-RC09-001_Compatibilita_Periodo_Stagionale.md)
+- [NC-RC09-002 — Modifica dell'anno di una stagione utilizzata](07_criticita/NC-RC09-002_Modifica_Anno_Stagione_Utilizzata.md)
 
 ### 08_riutilizzo
 

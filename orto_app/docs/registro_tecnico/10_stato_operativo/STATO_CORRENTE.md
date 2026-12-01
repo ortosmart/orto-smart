@@ -206,6 +206,7 @@ Riferimenti:
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
 - Riconciliazioni quantitative concluse: 8/18 (44,44%), RC01–RC08 per ristima S049.
+- RC09/V1-07 tecnicamente conclusa e quantitativamente aperta. Ristima condizionata parziale A formalizzata in locale. B conserva 1.215 min. Evidenze e pendenze in §7.11.
 - Ristima condizionata V1-06 e chiusura quantitativa RC08 pubblicate e sincronizzate. Evidenze della chiusura in §7.10. Accettazione operativa delle Aiuole aperta.
 - Ristima condizionata V1-04 e chiusura quantitativa RC07 pubblicate e sincronizzate.
 - Ristima condizionata V1-03 e chiusura quantitativa RC06 pubblicate e sincronizzate.
@@ -820,6 +821,14 @@ dai totali. [Dettaglio RC08](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md).
 | Pendenze precedenti | **Pendenti.** ACC-A03, ACC-A04, ACC-A05, NC-RC01-001 e osservazione Aiuole aperte. Rettifica tecnica RC06 sospesa. RC14/V1-10 A: 150 min con copertura NV, esclusi dai totali. |
 | Punto di ripresa | **Completato** come individuazione. Prossimo punto di ripresa RC09/V1-07 — Stagioni e temporalità (§9). Avvio della ricognizione quantitativa in attesa di autorizzazione esplicita. |
 
+### 7.11. Formalizzazione locale parziale RC09 — S049, 01/12/2026
+
+Il titolare ha approvato le decisioni RC09-D01–D07, il riuso dell'impostazione isolata RC14 come ipotesi A4 e la variazione parziale A VAR-V1-006-A di +440 min. RC09 resta quantitativamente aperta. A 1.445 min, B 1.215 min, totale 2.660 min. B1 da 130 min è compreso in B.
+
+NC-RC09-001 e NC-RC09-002 aperte, P1 bloccanti per il rilascio A. RIS-RC09-001–008 registrati in [PRC-001 §4.3](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md). SEA integrati e ACC-A06 aperti. Riconciliazioni tecniche 18/18, quantitative 8/18 (44,44%), STEP 275 al 50%.
+
+Il consolidamento su GitHub e l'eventuale aggiornamento di Coordinamento richiedono autorizzazioni distinte.
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -828,15 +837,15 @@ Consultare le schede della directory 09_programmazione.
 - [Raggruppamenti operativi](../09_programmazione/V1-EST-002_Raggruppamenti_Operativi.md)
 - [Registro variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md)
 
-Le ristime V1-01–V1-04 e V1-06 sono applicate nel riepilogo corrente locale di V1-EST-003.
+Le ristime V1-01–V1-04, V1-06 e la variazione parziale A di V1-07 sono riportate nel riepilogo locale di V1-EST-003.
 Nessuna data definitiva di rilascio approvata.
 
-- Residuo A: 685 h 30 min.
+- Residuo A: 692 h 50 min.
 - Residuo B: 1.971 h 45 min.
-- Residuo V1: 2.657 h 15 min.
+- Residuo V1: 2.664 h 35 min.
 - Configurazione reale A separata: 43 h 20 min.
-- Residuo A con configurazione: 728 h 50 min.
-- Residuo V1 con configurazione: 2.700 h 35 min.
+- Residuo A con configurazione: 736 h 10 min.
+- Residuo V1 con configurazione: 2.707 h 55 min.
 
 Scenario prudenziale dopo la sola ristima V1-02: 2.736 h 58 min, inclusa
 l'intera quota potenzialmente scoperta di V1-10 A. La quota resta
@@ -851,11 +860,11 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049, STEP 275: RC09/V1-07 — Stagioni e temporalità.
-La prossima attività è la ricognizione quantitativa, da avviare previa
-autorizzazione esplicita. Le chiusure quantitative RC02–RC08 sono pubblicate
-e sincronizzate. Per le evidenze di pubblicazione e sincronizzazione RC08,
-vedere §7.10.
+Punto di ripresa S049, STEP 275: verifica e consolidamento della formalizzazione
+parziale RC09/V1-07 (§7.11), con autorizzazioni distinte per commit, pubblicazione
+ed eventuale sincronizzazione. RC09 resta quantitativamente aperta.
+Le chiusure quantitative RC02–RC08 sono pubblicate e sincronizzate. Per le
+evidenze di pubblicazione e sincronizzazione RC08, vedere §7.10.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

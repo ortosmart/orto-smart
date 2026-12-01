@@ -282,6 +282,48 @@ sui record collegati restano NV a runtime.
 Riconciliazioni tecniche concluse: 9/18. Riconciliazioni quantitative
 concluse: 0/18. Punto di ripresa: RC10 — Catalogo e identità canoniche.
 
+### 4.3. Decisioni e ristima condizionata A di RC09/V1-07 — S049, 01/12/2026
+
+Il titolare ha approvato RC09-D01–D07 e la ristima di A da 1.005 a 1.445 min (+440 min). B conserva 1.215 min. RC09 resta quantitativamente aperta. L'attestazione tecnica S048 del §4.2 conserva il proprio perimetro. I collaudi integrati e ACC-A06 restano aperti. Riferimento architetturale: [ARC-003 §§2 e 4](../01_architettura/ARC-003_Principi_Gestione_Dati.md).
+
+| Decisione | Regola approvata |
+|---|---|
+| RC09-D01 · Periodo stagionale | Consentire ampliamento e restringimento compatibile. Rifiutare il restringimento incompatibile secondo le regole temporali di Coltivazioni e Pianificazioni. Preservare le coltivazioni con inizio compatibile che proseguono oltre la fine della stagione. Conservare identità, dati e riferimenti senza riscritture automatiche. Il controllo è autoritativo nel database e restituisce un esito gestibile dalla UI. |
+| RC09-D02 · Anno stagionale | Conservare l'unicità di (garden_id, year). Consentire il cambio d'anno soltanto per una stagione con mancato utilizzo accertato. Bloccarlo dopo l'uso o con storico NV. Preservare identità e storico. Una futura procedura amministrativa eccezionale resta fuori dal perimetro corrente. |
+| RC09-D03 · Eventi qualificanti e conservazione dell'uso | Costituiscono utilizzo l'attivazione esplicita, la creazione o riassegnazione di coltivazioni e la creazione di intestazioni o righe di pianificazione. Creazione della stagione, consultazione e modifica dei metadati lasciano invariato lo stato d'uso. Cancellazione, rimozione, disattivazione e perdita dei collegamenti preservano l'utilizzo acquisito. |
+| RC09-D04 · Atomicità e irreversibilità | Registrare l'uso nella stessa transazione dell'evento qualificante. Lo stato utilizzata è irreversibile attraverso le operazioni applicative ordinarie. Nessun reset ordinario del marcatore. |
+| RC09-D05 · Marcatore privato | Tabella privata separata, con una chiave per stagione e scrittura limitata ai percorsi autoritativi. Le scritture del marcatore non incrementano indirettamente row_version della stagione. Gli aggiornamenti effettivi della stagione mantengono il proprio versionamento. |
+| RC09-D06 · Classificazione dello storico | Distinguere mai_utilizzata, utilizzata e storico_nv. Classificare le stagioni preesistenti sulla base delle evidenze. L'assenza di collegamenti correnti lascia lo storico NV se manca prova di mancato utilizzo. In tal caso bloccare il cambio d'anno. Una data del primo uso sconosciuta resta assente. |
+| RC09-D07 · Protocollo comune di concorrenza | Usare il lock comune sulla riga della stagione per serializzare cambio d'anno, cambio di periodo ed eventi qualificanti. Nei flussi con ricevuta preservare l'ordine registro → Write Authority → lock di dominio. Bloccare le stagioni coinvolte in ordine deterministico. Dopo l'attesa rivalidare contesto, collegamenti, versioni e limiti e verificare la visibilità dello stato commesso al livello di isolamento effettivo. Il rifiuto lascia integri stagione, record collegati e marcatore. Il replay restituisce l'esito acquisito senza ripetere l'evento. Sicurezza runtime NV. |
+
+[NC-RC09-001](../07_criticita/NC-RC09-001_Compatibilita_Periodo_Stagionale.md) e [NC-RC09-002](../07_criticita/NC-RC09-002_Modifica_Anno_Stagione_Utilizzata.md) sono aperte, P1 bloccanti per il rilascio A. Gli scostamenti D01/D02 sono verificati staticamente. Il correttivo e le prove integrate restano da realizzare.
+
+| Rischio | Trattamento |
+|---|---|
+| RIS-RC09-001 · Inversione lock stagione–coltivazione | La riassegnazione blocca oggi la coltivazione prima della destinazione. A5 allinea il protocollo e A4 verifica l'effetto con scritture concorrenti. Deadlock effettivo NV. |
+| RIS-RC09-002 · Inversione lock stagione–registro | Pianificazione acquisisce il registro prima della stagione. A5 preserva l'ordine e mantiene il marcatore indipendente dal registro delle ricevute. |
+| RIS-RC09-003 · Visibilità dei dati dopo attesa del lock | A4 prova la rivalidazione per entrambi gli ordini di commit al livello di isolamento effettivo. Esito runtime NV. |
+| RIS-RC09-004 · Copertura writer privilegiati | Grant effettivi, strumenti esterni e uso storico restano NV. A5 definisce invarianti e writer supportati. RC07 verifica lo schema e i privilegi sulla destinazione autorizzata. |
+| RIS-RC09-005 · Atomicità, rifiuti e replay | A5 presidia l'esito atomico di evento e marcatore. A4 verifica rollback, rifiuti senza effetti parziali e replay dopo risposta persa. |
+| RIS-RC09-006 · Incompletezza dello storico d'uso | A5 classifica da evidenze. Le lacune restano storico_nv. RC06 presidia la recuperabilità del marcatore. |
+| RIS-RC09-007 · Build, schema e destinazione A4 | Il riuso dell'impostazione isolata RC14 è un'ipotesi di stima. Coppia finale e destinazione autorizzata NV. Rivalutare se il riuso viene meno, emergono incompatibilità o l'osservazione Aiuole ostacola il flusso. |
+| RIS-RC09-008 · Ulteriori estensioni comuni B | B1 verifica il riuso documentato. Rivalutare se emerge un limite concreto del contratto comune. Estensioni e quote condivise NV. |
+
+PERT in minuti, (O + 4M + P) / 6. Risultati interi, senza arrotondamento. PERT originario e quote storiche per pacchetto NV.
+
+| Pacchetto | O | M | P | PERT | Motivazione e risultato atteso |
+|---|---:|---:|---:|---:|---|
+| A1 · UI creazione e modifica | 120 | 195 | 360 | 210 | O: riuso diretto di repository e componenti. M: moduli, validazione, rifiuti e test widget. P: adeguamento dello stato e regressioni mirate. I due flussi devono essere raggiungibili e la vista deve gestire gli esiti. |
+| A2 · UI attivazione esplicita | 60 | 110 | 220 | 120 | O: riuso di azione e ricaricamento. M: conferma, aggiornamento della vista, rifiuti e test widget. P: sincronizzazione tra schermate o rilettura dopo un esito incerto. La consultazione conserva il proprio contesto. |
+| A3 · Continuità e compatibilità temporale | 60 | 120 | 270 | 135 | O: contratti e decisioni sufficienti. M: esiti per periodo, assenza di stagione attiva e lifecycle. P: chiarimenti su storico, piani confermati e cambio di metadati. Consegna i risultati attesi per A4/A5. |
+| A4 · Collaudi integrati Stagioni | 210 | 330 | 630 | 360 | O: impostazione isolata RC14 riutilizzabile e prove al primo passaggio. M: dati rappresentativi, SEA residui e casi D01–D07. P: diagnosi e ripetizioni per concorrenza, rollback, esito incerto o incompatibilità circoscritte. Identificare build, schema, ambiente e dati. L'ipotesi RC14 vale per la stima. L'esecuzione richiede autorizzazione distinta. |
+| A5 · Presidio autoritativo D01–D07 | 360 | 600 | 960 | 620 | O: presidio comune circoscritto ai writer censiti. M: marcatore, classificazione, protezioni, lock, esiti tipizzati e test mirati. P: revisione più ampia di lock e writer supportati con regressioni circoscritte. Le prove integrate restano in A4. |
+| B1 · Verifica incrementale del riuso | 60 | 120 | 240 | 130 | O: riuso diretto del contratto e delle prove A4. M: verifica del contesto consultato in Dashboard e dei riferimenti di Pianificazioni e Coltivazioni nei flussi B documentati. P: chiarire divergenze di selezione, periodo o attribuzione e documentare lacune. I 130 min sono compresi nei 1.215 min B. |
+
+A1/A2 coprono UI e test widget, A3 i risultati attesi, A5 il contratto autoritativo e i test mirati, A4 le [prove integrate](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md). RC02–RC05 forniscono infrastrutture condivise. RC06 presidia il recupero, RC07 schema e destinazione, V1-17 build e compatibilità, V1-18 configurazione reale e ACC-A06. V1-08/V1-09 mantengono finestre e regole agronomiche. V1-10/V1-11 mantengono regole e lifecycle dei record collegati. V1-15 e gli altri consumatori B mantengono integrazioni, filtri e aggregazioni proprie. Quote condivise NV.
+
+A 1.445 min, B 1.215 min, totale contabile 2.660 min. I pacchetti delimitati sommano 1.575 min, di cui 130 min B1 interni alla baseline B conservata. Nessuna RST B e nessuna deduzione per estensioni comuni NV.
+
 ## 5. Riutilizzo futuro
 
 RIUTILIZZARE:
