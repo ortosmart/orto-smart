@@ -45,7 +45,7 @@ integrazione, collaudo e operativita.
 | RC05 | Journal, ricevute e riconciliazione | V1-02 | Concluso | Concluso per RST V1-02 (S049) |
 | RC06 | Backup e ripristino | V1-03 | Concluso | Concluso per RST condizionata (S049) |
 | RC07 | Migrazioni e ambienti | V1-04 | Conclusa tecnicamente e approvata, DB-MIG-001 §1.3 | Concluso per RST condizionata (S049) |
-| RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Aperto |
+| RC08 | Geometrie e storico | V1-06 | Conclusa tecnicamente e approvata, PRC-001 §2.2 | Aperto, RST condizionata applicata in locale |
 | RC09 | Stagioni e temporalita | V1-07 | Conclusa tecnicamente e approvata, PRC-001 §4.2 | Aperto |
 | RC10 | Catalogo e identita canoniche | V1-08 | Conclusa tecnicamente (E4, S048), INF-CAT-001 §2.14 | Aperto |
 | RC11 | Registri, unità e parametri | V1-08 | Conclusa tecnicamente e approvata (E4, S049), INF-CAT-001 §6 | Aperto |
@@ -198,6 +198,13 @@ esclusivamente quantitativa RC07 approvata in S049 e registrata in locale.
 A3 resta inattivo ed escluso.
 [DB-MIG-001 §1.4](../03_database/DB-MIG-001_Stato_Migrazioni.md) ·
 [Registro delle variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
+
+### 7.4. Ristima condizionata V1-06 — S049
+
+VAR-V1-005-A/B applicate in locale: 9:15 A e 5:10 B. RC08 resta
+quantitativamente aperta. V1-06 presidia geometrie e storico comuni
+secondo DUP-A03 e DUP-B05; le integrazioni specifiche restano ai domini.
+[Dettaglio RC08 §2.3](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md).
 
 ## 8. Stato RC01
 
@@ -355,8 +362,8 @@ rimangono le fonti tecniche autorevoli.
 - RC quantitative concluse: 7/18 (38,89%), RC01–RC07 per ristima del residuo.
 - DUP-A quantitative concluse: 0/9.
 - DUP-B quantitative concluse: 0/12.
-- Riduzioni lorde per ristima applicate in locale: 4623 minuti.
-- Incrementi lordi applicati in locale: 1355 minuti. Saldo rispetto alla baseline: −3268 minuti.
+- Riduzioni lorde per ristima applicate in locale: 5978 minuti.
+- Incrementi lordi applicati in locale: 1355 minuti. Saldo rispetto alla baseline: −4623 minuti.
 
 ## 12. Collegamenti e limiti
 

@@ -149,6 +149,8 @@ e i collaudi ancora necessari.
 | VAR-V1-003-B | S049 | V1-03 | B | DUP-B11, RC06 | RST | 1575 | 0 | APPLICATA |
 | VAR-V1-004-A | S049 | V1-04 | A | RC07 | RST | 533 | 0 | APPLICATA |
 | VAR-V1-004-B | S049 | V1-04 | B | RC07 | RST | 1290 | 0 | APPLICATA |
+| VAR-V1-005-A | S049 | V1-06 | A | DUP-A03, RC08 | RST | 270 | 0 | APPLICATA |
+| VAR-V1-005-B | S049 | V1-06 | B | DUP-B05, RC08 | RST | 1085 | 0 | APPLICATA |
 
 ### VAR-V1-001 — Ristima del residuo RC01
 
@@ -213,6 +215,16 @@ sincronizzata sul commit `7aceef6`. ACC-A04 resta aperta.
 conserva i quattro PERT, il confronto acquisito e le condizioni.
 RC14/V1-10 A: 150 min a copertura storica NV, esclusi dai totali.
 
+### VAR-V1-005 — Ristima condizionata V1-06
+
+S049, 30/11/2026. Ristima approvata dal titolare e applicata in locale
+previa autorizzazione distinta. A da 825 a 555 min, B da 1395 a 310 min,
+saldo −1355 min. Variazione della stima del residuo.
+[PRC-001 §2.3](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md) contiene i
+sei PERT, le condizioni e le dipendenze. RC08 quantitativamente aperta.
+PERT originario e quote condivise NV. RC14/V1-10 A: 150 min a copertura
+storica NV, esclusi dai totali.
+
 ## 9. Correzioni documentali
 
 COR-S046-001:
@@ -236,11 +248,11 @@ Impatto sulle stime approvate: 0 minuti.
 
 | Indicatore | Baseline | Riduzioni | Incrementi | Residuo corrente |
 |---|---:|---:|---:|---:|
-| A | 678:33 | 11:08 | 22:35 | 690:00 |
-| B | 2055:45 | 65:55 | 0:00 | 1989:50 |
-| V1 | 2734:18 | 77:03 | 22:35 | 2679:50 |
+| A | 678:33 | 15:38 | 22:35 | 685:30 |
+| B | 2055:45 | 84:00 | 0:00 | 1971:45 |
+| V1 | 2734:18 | 99:38 | 22:35 | 2657:15 |
 | Configurazione A | 43:20 | 0:00 | 0:00 | 43:20 |
-| V1 con configurazione A | 2777:38 | 77:03 | 22:35 | 2723:10 |
+| V1 con configurazione A | 2777:38 | 99:38 | 22:35 | 2700:35 |
 
 Configurazione aggiuntiva B: NV.
 

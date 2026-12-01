@@ -206,6 +206,7 @@ Riferimenti:
   RC18: conclusa tecnicamente e approvata, ARC-REG-001 §12.1.
 - Riconciliazioni tecniche concluse: 18/18 (100%).
 - Riconciliazioni quantitative concluse: 7/18 (38,89%), RC01–RC07 per ristima S049.
+- RC08 quantitativamente aperta. Ristima condizionata V1-06 applicata in locale.
 - Ristima condizionata V1-04 pubblicata e sincronizzata. Chiusura quantitativa RC07 registrata in locale.
 - Ristima condizionata V1-03 pubblicata e sincronizzata. Chiusura quantitativa RC06 registrata in locale.
 - Ristima V1-02 pubblicata e sincronizzata. Chiusura quantitativa RC02–RC05 registrata in locale.
@@ -785,6 +786,25 @@ esclusi dai totali. [Dettaglio RC07](../03_database/DB-MIG-001_Stato_Migrazioni.
 | Pendenze precedenti | **Pendenti.** NC-RC01-001, osservazione Aiuole, rettifica tecnica RC06 sospesa e consuntivo S049. RC14/V1-10 A: 150 min con copertura NV, esclusi dai totali. |
 | Punto di ripresa | **Completato** come individuazione. Titolare verifica la registrazione locale e autorizza separatamente commit, push e sincronizzazione. |
 
+### 7.9. Applicazione locale della ristima RC08 — S049, 30/11/2026
+
+VAR-V1-005-A/B applicate nei sei documenti locali. Restano pendenti
+verifica del titolare, pubblicazione, sincronizzazione e decisione
+separata di chiusura quantitativa. RC08 resta quantitativamente aperta.
+Ristima locale condizionata: 9 h 15 min A + 5 h 10 min B = 14 h 25 min.
+B1 — 170 minuti costituiscono una stima condizionata del lavoro residuo relativo al contratto geometrico comune RC08. La sufficienza del contratto per tutti e sei i consumatori B resta NV. Un'eventuale estensione comune sostanziale richiederà una rivalutazione della stima.
+A4: 100 min per la sola diagnosi Aiuole. Causa e riproducibilità NV.
+Eventuale correzione e collaudo sono un rischio condizionato NV, escluso
+da A4, da stimare e attribuire dopo l'accertamento della causa.
+RC08 conserva la prova rappresentativa. Le 15 aiuole reali fanno capo
+a V1-18, con copertura specifica nelle 43 h 20 min NV da riconciliare
+in V1-18. Nessuna nuova attività quantificata. Accettazione operativa
+ancora aperta. B2 presidia il cambio di stato in B e va rivalutato in
+caso di adeguamenti sostanziali.
+ACC-A03, ACC-A04, ACC-A05 e NC-RC01-001 restano aperte. Rettifica
+tecnica RC06 sospesa. RC14/V1-10 A: 150 min con copertura NV, esclusi
+dai totali. [Dettaglio RC08](../05_processi/PRC-001_Orti_Aiuole_Stagioni.md).
+
 ## 8. Stato della programmazione V1
 
 Consultare le schede della directory 09_programmazione.
@@ -793,15 +813,15 @@ Consultare le schede della directory 09_programmazione.
 - [Raggruppamenti operativi](../09_programmazione/V1-EST-002_Raggruppamenti_Operativi.md)
 - [Registro variazioni](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md)
 
-Le ristime V1-01–V1-04 sono applicate nel riepilogo corrente locale di V1-EST-003.
+Le ristime V1-01–V1-04 e V1-06 sono applicate nel riepilogo corrente locale di V1-EST-003.
 Nessuna data definitiva di rilascio approvata.
 
-- Residuo A: 690 h 00 min.
-- Residuo B: 1.989 h 50 min.
-- Residuo V1: 2.679 h 50 min.
+- Residuo A: 685 h 30 min.
+- Residuo B: 1.971 h 45 min.
+- Residuo V1: 2.657 h 15 min.
 - Configurazione reale A separata: 43 h 20 min.
-- Residuo A con configurazione: 733 h 20 min.
-- Residuo V1 con configurazione: 2.723 h 10 min.
+- Residuo A con configurazione: 728 h 50 min.
+- Residuo V1 con configurazione: 2.700 h 35 min.
 
 Scenario prudenziale dopo la sola ristima V1-02: 2.736 h 58 min, inclusa
 l'intera quota potenzialmente scoperta di V1-10 A. La quota resta
@@ -816,10 +836,10 @@ riconciliato è riportato nel checkpoint S048.
 
 DOC.09 e DOC.10 completati. Ricognizioni tecniche RC02.07.06 Pianificazione e RC02.07.07 Coltivazioni concluse.
 
-Punto di ripresa S049: verifica del titolare sull'attestazione locale
-di chiusura quantitativa RC07 (§7.8), poi pubblicazione e sincronizzazione
-secondo le autorizzazioni applicabili. Le chiusure RC02–RC06 sono già
-pubblicate e sincronizzate.
+Punto di ripresa S049: verifica del titolare sull'applicazione locale
+della ristima RC08 (§7.9), poi pubblicazione e sincronizzazione secondo
+le autorizzazioni applicabili. Le chiusure RC02–RC07 sono pubblicate
+e sincronizzate.
 Al prossimo orario confermato, consuntivare il solo incremento
 dall'intervallo aperto alle 19:28 del 30/11/2026. La rettifica RC06 resta sospesa fino
 al chiarimento del blocco precedente.

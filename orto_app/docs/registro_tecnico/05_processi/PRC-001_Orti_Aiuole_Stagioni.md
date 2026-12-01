@@ -114,6 +114,84 @@ gli esiti blocked_by_plantings e blocked_by_confirmed_plans.
 Riconciliazioni tecniche concluse: 8/18. Riconciliazioni quantitative
 concluse: 0/18. Punto di ripresa: RC09 — Stagioni e temporalità.
 
+### 2.3. Ristima condizionata RC08 / V1-06 — S049
+
+Ristima approvata dal titolare e applicata in locale nella sessione S049.
+RC08 resta quantitativamente aperta. Valori in minuti, PERT = (O + 4M + P) / 6.
+
+| Pacchetto | Milestone | O | M | P | PERT |
+|---|---|---:|---:|---:|---:|
+| A1 · Prima configurazione, variazione e storico geometrico | A | 60 | 120 | 240 | 130 |
+| A2 · Correzione geometrica e aggiornamento della mappa | A | 60 | 120 | 240 | 130 |
+| A3 · Rifiuti per incompatibilità con piani e coltivazioni | A | 90 | 180 | 360 | 195 |
+| A4 · Diagnosi mirata del caricamento Aiuole | A | 60 | 90 | 180 | 100 |
+| B1 · Riuso delle geometrie storiche nei domini B | B | 90 | 150 | 330 | 170 |
+| B2 · Disattivazione, raggiungibilità e riattivazione | B | 60 | 120 | 300 | 140 |
+
+- **A1.** O: riuso diretto delle asserzioni e del caso di variazione.
+  M: caso rappresentativo con creazione, prima geometria, rilettura in
+  mappa e controllo della geometria pertinente dopo una variazione.
+  P: diagnosi delle divergenze sui confini temporali e ripetizione mirata.
+  Riutilizzare i vincoli e i trigger verificati localmente (§2.1).
+  Comportamento integrato NV. RC08 conserva la prova rappresentativa.
+  La configurazione delle 15 aiuole reali del §3 appartiene al perimetro
+  operativo V1-18. La copertura puntuale nelle 43 h 20 min separate è NV
+  e va riconciliata nell'esame quantitativo di V1-18. Nessuna aggiunta
+  o duplicazione di ore è autorizzata.
+- **A2.** O: riuso del percorso di correzione e verifica diretta.
+  M: controllo integrato di correzione, versione, storico e mappa.
+  P: diagnosi delle incoerenze tra persistenza e rilettura e ripetizione.
+  Riuso dei test Flutter locali e dei criteri comuni RC04 per versione
+  e atomicità. Riscontro integrato NV.
+- **A3.** O: completare i mapping usando i contratti SQL documentati.
+  M: integrare i tre mapping e verificare rifiuto determinato e
+  conservazione dei dati. P: adeguare il contratto repository–interfaccia
+  e ripetere i casi. Copre blocked_by_plantings e blocked_by_confirmed_plans
+  per change_bed_geometry e blocked_by_plantings per correct_bed_geometry.
+  L'effetto integrato resta NV. RC14 e RC15 presidiano i rispettivi lifecycle.
+- **A4.** O: una riproduzione autorizzata distingue richiesta e decodifica.
+  M: acquisire la risposta e verificare la cardinalità delle geometrie.
+  P: ripetere in modo mirato per distinguere sessione, Data API e dati.
+  RC10 documenta il sintomo remoto. Causa e riproducibilità NV.
+  I 100 min coprono esclusivamente la diagnosi. Eventuale correzione
+  indispensabile e relativo collaudo sono un rischio condizionato NV
+  escluso dal pacchetto. Il lavoro aggiuntivo sarà stimato e attribuito
+  dopo l'accertamento della causa. Nessuna correzione applicativa è
+  autorizzata in questa attività.
+- **B1.** O: riuso diretto del contratto geometrico alla data dell'evento.
+  M: inventario incrementale e controlli sui casi B rappresentativi.
+  P: adeguamento circoscritto del contratto comune e regressione.
+  I 170 min sono una stima condizionata del lavoro comune RC08.
+  DUP-B05 identifica sei ambiti: raccolti, lavoro, irrigazione,
+  fertilizzazioni, economia e produttività, Dashboard. Il contratto
+  comune completo per tutti i consumatori resta NV. Il riuso deve
+  preservare la geometria pertinente alla data o al periodo dell'evento.
+  Periodi con geometrie differenti o interventi su superfici parziali
+  possono richiedere estensioni. Rivalutare B1 se emerge un'estensione
+  comune sostanziale. Le regole applicative specifiche restano nei
+  rispettivi macroblocchi, senza duplicazioni.
+- **B2.** O: percorso utilizzabile, verifica integrata e documentazione.
+  M: completamento circoscritto della raggiungibilità delle aiuole inattive
+  o dell'aggiornamento della mappa, con verifica del ciclo.
+  P: adeguamento di navigazione o stato e più verifiche con piani,
+  coltivazioni e storico. La RPC e la riattivazione dal dettaglio sono
+  documentate. Raggiungibilità dopo l'uscita dal dettaglio ed effetti
+  sulle dipendenze operative restano NV. Rivalutare in caso di modifiche
+  sostanziali al percorso o alle regole. Il cambio di stato appartiene a B.
+
+Totale A 555 min, B aggiuntiva 310 min, V1-06 865 min (14 h 25 min).
+Attribuire una sola volta ad A1 la preparazione comune dei casi A.
+I 399 test locali restano riutilizzabili nei limiti E4 documentati.
+PERT originario e quote condivise NV. Le prove integrate e remote
+ancora prive di riscontro restano NV; le accettazioni operative
+restano aperte.
+
+Fonti: [prove Aiuole](../06_collaudi/TST-RC02-003_Evidenze_Collaudi_Domini.md),
+[contratti e cambio di stato](../02_infrastrutture/INF-WA-003_Integrazione_Write_Authority_Domini.md),
+[osservazione RC10](../02_infrastrutture/INF-CAT-001_Catalogo_Agronomico.md),
+[riuso B](../08_riutilizzo/DUP-B-001_Sovrapposizioni_Milestone_B.md) e
+[VAR-V1-005-A/B](../09_programmazione/V1-EST-003_Registro_Variazioni_Quantitative.md).
+
 ## 3. Configurazione reale prevista
 
 - Comune: Pasiano di Pordenone.
