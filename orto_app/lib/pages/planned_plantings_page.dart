@@ -147,6 +147,19 @@ class _PlannedPlantingsPageState extends State<PlannedPlantingsPage> {
       enabled: canStart,
       tooltip: 'Azioni pianificazione',
       onSelected: (action) async {
+        if ((action == 'confirm' || action == 'execute') &&
+            planting.startMethod == 'direct_rows' &&
+            (planting.rowsCount == null || planting.rowSpacingCm == null)) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Per la semina in file, usa Modifica e compila '
+                'Numero di file e Distanza tra file.',
+              ),
+            ),
+          );
+          return;
+        }
         if (action == 'edit') {
           await _openPlanningForm(planting);
         } else if (action == 'execute') {

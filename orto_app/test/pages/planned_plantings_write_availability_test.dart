@@ -475,6 +475,65 @@ void main() {
         await fixture.unmount(tester);
       });
     }
+    for (final (status, action, rowsCount, rowSpacing) in [
+      ('draft', 'Conferma', null, null),
+      ('draft', 'Conferma', 2, null),
+      ('draft', 'Conferma', null, 20),
+      ('confirmed', 'Esegui', null, null),
+    ]) {
+      testWidgets(
+        '$action spiega quali dati servono per la semina in file '
+        '(file: $rowsCount, distanza: $rowSpacing)',
+        (tester) async {
+          final fixture = _Fixture();
+          await fixture.acquire();
+          final availability = fixture.createAvailability();
+          final calls = <String>[];
+          final repository = PlannedPlantingRepository.withProviders(
+            (name, _) async {
+              calls.add(name);
+              throw StateError('RPC non attesa: $name');
+            },
+            fixture.authority.requireLeaseForWrite,
+            loadPlannedPlantings: (_) async => [
+              {
+                ...draft,
+                'status': status,
+                'rows_count': rowsCount,
+                'row_spacing_cm': rowSpacing,
+              },
+            ],
+          );
+
+          await fixture.showPage(
+            tester,
+            repository: repository,
+            availability: availability,
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.byType(PopupMenuButton<String>));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(action));
+          await tester.pumpAndSettle();
+
+          expect(calls, isEmpty);
+          expect(find.byType(DatePickerDialog), findsNothing);
+          expect(
+            find.text(
+              'Per la semina in file, usa Modifica e compila '
+              'Numero di file e Distanza tra file.',
+            ),
+            findsOneWidget,
+          );
+          expect(
+            find.text(status == 'draft' ? 'Stato: Bozza' : 'Stato: Confermata'),
+            findsOneWidget,
+          );
+          await fixture.unmount(tester);
+        },
+      );
+    }
+
     testWidgets('Verifica esito recupera la conferma senza riscrivere', (
       tester,
     ) async {

@@ -307,6 +307,14 @@ class _PlannedPlantingFormPageState extends State<PlannedPlantingFormPage> {
                 'Distanza tra piante (cm)',
                 planting?.plantSpacingCm,
               ),
+              if (_method == 'direct_rows')
+                const Padding(
+                  padding: EdgeInsets.only(top: 12),
+                  child: Text(
+                    'Numero di file e Distanza tra file sono obbligatori '
+                    'per la conferma. Puoi lasciarli vuoti in bozza.',
+                  ),
+                ),
               _integerField(
                 'rowSpacing',
                 'Distanza tra file (cm)',
