@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/config/supabase_config.dart';
@@ -20,6 +22,13 @@ import 'pages/login_page.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  LicenseRegistry.addLicense(() async* {
+    final license = await rootBundle.loadString(
+      'assets/fonts/Roboto-LICENSE.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const ['Roboto'], license);
+  });
+
   await Supabase.initialize(
     url: SupabaseConfig.url,
     anonKey: SupabaseConfig.anonKey,
@@ -36,7 +45,11 @@ class OrtoSmartApp extends StatelessWidget {
     return MaterialApp(
       title: 'Orto Smart',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.green, useMaterial3: true),
+      theme: ThemeData(
+        colorSchemeSeed: Colors.green,
+        useMaterial3: true,
+        fontFamily: kIsWeb ? 'OrtoRoboto' : null,
+      ),
       home: const AuthGate(),
     );
   }
